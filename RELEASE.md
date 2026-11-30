@@ -86,8 +86,10 @@ The public listing is a first-time submit, not just an upload, so it needs more 
 
 # Releasing Sauna Cockpit
 
-Sauna Cockpit has a **private beta listing**, and its public listing starts with 1.0.0 (first
-submit pending, see "Public steps" below). The beta was
+Sauna Cockpit has a **private beta listing** and a **public listing**, submitted with 1.0.0 on
+2026-11-30 and in Garmin's review then:
+[apps-developer.garmin.com/apps/c5f36f7b-e69a-4011-b20f-05c4dcfb1681](https://apps-developer.garmin.com/apps/c5f36f7b-e69a-4011-b20f-05c4dcfb1681)
+(a Store page id; the app id is the manifest's `12be28f6...`). The beta was
 created on 2026-10-18 with Garmin's "Beta App" option (only the developer account can install it;
 Garmin requires another app id for a public release):
 [apps-developer.garmin.com/apps/c322d003-bb45-41c0-9382-8f2aa579e777](https://apps-developer.garmin.com/apps/c322d003-bb45-41c0-9382-8f2aa579e777)
@@ -126,7 +128,7 @@ and every later upload to that listing must carry the same one. Signing uses the
    CHANGELOG section.
 2. `just package-public sauna-cockpit` validates the text (both What's New files) and builds
    `bin/sauna-cockpit.iq` with the manifest's own app id and the plain name.
-3. First submit only: in the dashboard, Upload an App with `bin/sauna-cockpit.iq` and **without**
+3. First submit only (done 2026-11-30): in the dashboard, Upload an App with `bin/sauna-cockpit.iq` and **without**
    "This app is for testing purposes only", category Health & Fitness / Other, the cover, hero and
    screenshots from `store/`, the description and `store/whats-new-public.txt`, keywords (sauna,
    heat, heart rate, HRV, recovery, timer). It goes through Garmin's manual review. Later
