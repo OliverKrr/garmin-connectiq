@@ -9,11 +9,10 @@ developer_key.pem
 developer_key.der
 *.der
 
-# Generated beta manifest (produced by `just package`)
-apps/run-cockpit/manifest-beta.xml
-apps/sauna-cockpit/manifest-beta.xml
-apps/voice-notes/manifest-beta.xml
+# Generated beta manifests (produced by `just package-beta <app>`)
+apps/*/manifest-beta.xml
 
 # Editor / OS
 .DS_Store
+.ruff_cache/
 .vscode/settings.local.json

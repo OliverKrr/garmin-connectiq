@@ -11,16 +11,10 @@ device  := env_var_or_default("CIQ_DEVICE", "fenix9pro51mm")
 # Signing key: the release key the Store listings were first signed with (restore it, never
 # regenerate it). CIQ_KEY points at another key, e.g. a throwaway key inside the simulator VM.
 key     := env_var_or_default("CIQ_KEY", "developer_key.der")
-# Store packaging/release recipes below (package, publish-assist, release, ...) are Run Cockpit's;
-# package-beta, bump and tag take an app name (bump/tag default to run-cockpit; see RELEASE.md);
-# build/run/dev/test/sideload take the app dir name under apps/ (default run-cockpit).
-jungle  := "apps/run-cockpit/monkey.jungle"
-
-# Connect IQ Store app ids (each binds an .iq to one listing; Garmin assigns them).
-# Both listings exist. A Store/dashboard URL id is NOT the app id (see RELEASE.md).
-# public_app_id must match the id in apps/run-cockpit/manifest.xml — change both together.
-public_app_id := "5f713bad3e2544559f1ba1cff9e59aa3"
-beta_app_id   := "2aa9eff51b0642519e6214de6db52342"
+# Every app recipe takes the app's directory name under apps/ and defaults to run-cockpit.
+# Each app keeps its Store files in apps/<app>/store/ and its changelog in apps/<app>/CHANGELOG.md.
+# Listing app ids: the public one is the id in apps/<app>/manifest.xml, the beta one is
+# apps/<app>/store/beta-app-id. A Store/dashboard URL id is NOT an app id (see RELEASE.md).
 
 # List recipes
 default:
@@ -61,7 +55,7 @@ dev app="run-cockpit":
 screenshot app="run-cockpit":
     tools/ciq-vm.sh screenshot {{app}}
 
-# Store screenshot choreography in the VM, fake patches included; PNGs land in bin/vm/
+# Run Cockpit's Store screenshot choreography in the VM, fake patches included; PNGs land in bin/vm/
 shoot:
     tools/ciq-vm.sh shoot
 
@@ -109,7 +103,7 @@ sim-fit:
 gap-check +args:
     uv run --script tools/gap_check.py {{args}}
 
-# Copy an app's built .prg to a USB-mounted watch, e.g. `just sideload sauna-timer`
+# Copy an app's built .prg to a USB-mounted watch, e.g. `just sideload sauna-cockpit`
 sideload app="run-cockpit" watch="/Volumes/GARMIN": (build app)
     test -d "{{watch}}/GARMIN/APPS" || { echo "No GARMIN/APPS at {{watch}} — MTP watches (e.g. Enduro 3, fenix 9) don't mount on macOS: copy bin/{{app}}.prg with OpenMTP (see README, Sideloading on macOS)"; exit 1; }
     cp bin/{{app}}.prg "{{watch}}/GARMIN/APPS/"
@@ -119,35 +113,28 @@ sideload app="run-cockpit" watch="/Volumes/GARMIN": (build app)
 clean:
     rm -rf bin
 
-# Regenerate Store listing images (PNG) from the SVG sources in store-assets/
-store-assets:
-    rsvg-convert -w 500 -h 500 store-assets/cover.svg -o store-assets/cover.png
-    rsvg-convert -w 1440 -h 720 store-assets/hero.svg -o store-assets/hero.png
-    @echo "store-assets/{cover,hero}.png regenerated"
+# Regenerate an app's Store listing images (cover 500x500, hero 1440x720) from apps/<app>/store/*.svg
+store-images app="run-cockpit":
+    rsvg-convert -w 500 -h 500 apps/{{app}}/store/cover.svg -o apps/{{app}}/store/cover.png
+    rsvg-convert -w 1440 -h 720 apps/{{app}}/store/hero.svg -o apps/{{app}}/store/hero.png
+    @echo "apps/{{app}}/store/{cover,hero}.png regenerated"
 
-# Validate Store text and refresh the copy-paste files: store-assets/description.txt and
-# store-assets/whats-new-public.txt are checked as-is (authored); store-assets/whats-new.txt is
-# regenerated from CHANGELOG.md's released history. All three must stay within the Store's
-# 4000-char plain-ASCII limit (no < or >). Fails the build when violated.
-validate-store-text:
-    python3 tools/validate_store_text.py
+# description.txt and whats-new-public.txt are checked as-is (authored); whats-new.txt is
+# regenerated from the app's CHANGELOG.md. All must stay within the Store's 4000-char
+# plain-ASCII limit (no < or >). Without an app it checks every app with a store/ dir.
+# Validate Store text and regenerate whats-new.txt, e.g. `just validate-store-text sauna-cockpit`
+validate-store-text app="":
+    python3 tools/validate_store_text.py {{app}}
 
-# Build BOTH signed Store packages (Public + Beta) at the current manifest version, so
-# the two listings never drift. The beta manifest is regenerated from manifest.xml each
-# time (same version; only the app id + name differ), then both are compiled.
-package: validate-store-text
-    mkdir -p bin
-    "{{sdk_bin}}/monkeyc" -e -r -o bin/run-cockpit.iq -f {{jungle}} -y {{key}}
-    python3 -c "s=open('apps/run-cockpit/manifest.xml').read(); s=s.replace('{{public_app_id}}','{{beta_app_id}}').replace('name=\"@Strings.AppName\"','name=\"@Strings.AppNameBeta\"'); open('apps/run-cockpit/manifest-beta.xml','w').write(s)"
-    "{{sdk_bin}}/monkeyc" -e -r -o bin/run-cockpit-beta.iq -f apps/run-cockpit/monkey-beta.jungle -y {{key}}
-    @echo "Public .iq -> bin/run-cockpit.iq       (app id {{public_app_id}} — public listing)"
-    @echo "Beta   .iq -> bin/run-cockpit-beta.iq  (app id {{beta_app_id}} — beta listing)"
+# Build both signed .iq of an app (beta, and public once it has whats-new-public.txt) at one version
+package app="run-cockpit": (package-beta app)
+    @if [ -f apps/{{app}}/store/whats-new-public.txt ]; then just package-public {{app}}; else echo "no public listing for {{app}}: beta .iq only"; fi
 
 # Validates the Store text, writes apps/<app>/manifest-beta.xml from manifest.xml with the beta
 # listing's app id (apps/<app>/store/beta-app-id) and the "(Beta)" name, and compiles for every
 # product in the manifest. Local only; the upload is a manual dashboard step.
 # Build the signed beta .iq of an app with Store files in apps/<app>/store/, e.g. `just package-beta sauna-cockpit`
-package-beta app:
+package-beta app="run-cockpit":
     python3 tools/validate_store_text.py {{app}}
     mkdir -p bin
     python3 -c "import re; d='apps/{{app}}'; s=open(d+'/manifest.xml').read(); bid=open(d+'/store/beta-app-id').read().strip(); s=re.sub(r'(<iq:application[^>]* id=\")[0-9a-f]+(\")', r'\g<1>'+bid+r'\g<2>', s, count=1); s=s.replace('name=\"@Strings.AppName\"','name=\"@Strings.AppNameBeta\"'); open(d+'/manifest-beta.xml','w').write(s)"
@@ -158,7 +145,7 @@ package-beta app:
 # Compiles apps/<app>/manifest.xml as it is: its app id is the public listing's, its name the plain
 # one. Needs apps/<app>/store/whats-new-public.txt (authored, one folded entry per public milestone).
 # Build the signed public .iq of an app with Store files in apps/<app>/store/, e.g. `just package-public sauna-cockpit`
-package-public app:
+package-public app="run-cockpit":
     test -f apps/{{app}}/store/whats-new-public.txt || { echo "apps/{{app}}/store/whats-new-public.txt missing: author the public milestone entry first"; exit 1; }
     python3 tools/validate_store_text.py {{app}}
     mkdir -p bin
@@ -171,22 +158,22 @@ bump VERSION app="run-cockpit":
     python3 -c "import re; p='apps/{{app}}/manifest.xml'; s=open(p).read(); s=re.sub(r'(<iq:application[^>]* version=\")[0-9.]+(\")', r'\g<1>{{VERSION}}\g<2>', s); open(p,'w').write(s)"
     @grep -oE '<iq:application[^>]* version="[0-9.]+"' apps/{{app}}/manifest.xml
 
-# Prepare the manual Store upload: print version, CHANGELOG notes, checklist, dashboard URL.
+# Prepare the manual Store upload: print version, paste files, checklist, dashboard URL.
 # Does NOT upload or open a browser — publishing is a manual, outward-facing step.
-publish-assist: validate-store-text
-    @echo "=== Connect IQ Store upload (MANUAL) ==="
-    @grep -oE 'iq:application[^>]* version="[0-9.]+"' apps/run-cockpit/manifest.xml | grep -oE 'version="[0-9.]+"'
+# Print the manual Store upload checklist for an app, e.g. `just publish-assist sauna-cockpit`
+publish-assist app="run-cockpit": (validate-store-text app)
+    @echo "=== {{app}} — Connect IQ Store upload (MANUAL) ==="
+    @grep -oE '<iq:application[^>]*' apps/{{app}}/manifest.xml | grep -oE '[[:space:]]version="[0-9.]+"'
     @echo "--- Paste files (select all + copy + paste) ---"
-    @echo "Description (both) : store-assets/description.txt"
-    @echo "What's New / Beta  : store-assets/whats-new.txt (regenerated from CHANGELOG.md just now)"
-    @echo "What's New / Public: store-assets/whats-new-public.txt (authored, folded per milestone)"
+    @echo "Description (both) : apps/{{app}}/store/description.txt"
+    @echo "What's New / Beta  : apps/{{app}}/store/whats-new.txt (regenerated from apps/{{app}}/CHANGELOG.md just now)"
+    @test -f apps/{{app}}/store/whats-new-public.txt && echo "What's New / Public: apps/{{app}}/store/whats-new-public.txt (authored, folded per milestone)" || true
     @echo "--- Checklist ---"
-    @echo "Beta   : upload bin/run-cockpit-beta.iq  -> beta listing (private/unlisted); paste description + whats-new.txt"
-    @echo "Public : upload bin/run-cockpit.iq       -> public listing; paste description + whats-new-public.txt"
-    @echo "Then   : add screenshots, set keywords/category, submit (manual)."
-    @echo "After  : once the upload is accepted -> just tag -> git push origin the tag"
-    @echo "         public milestone only        -> just github-release <version>  (pushes tag + GitHub Release + .iq)"
-    @echo "Upload here (open in a browser): https://apps-developer.garmin.com (new dashboard; old: https://apps.garmin.com/en-US/developer/dashboard)"
+    @echo "Beta   : upload bin/{{app}}-beta.iq -> beta listing; paste description + whats-new.txt"
+    @test -f apps/{{app}}/store/whats-new-public.txt && echo "Public : upload bin/{{app}}.iq      -> public listing; paste description + whats-new-public.txt" || true
+    @echo "After  : once the upload is accepted -> just tag {{app}} -> git push origin the tag"
+    @echo "         public milestone only        -> just github-release <version> {{app}}"
+    @echo "Upload here (open in a browser): https://apps-developer.garmin.com"
 
 # Create an annotated, app-scoped git tag at the current manifest version (LOCAL only — push it
 # yourself after the Store upload is accepted). The tag is the only durable link from a Store version
@@ -210,13 +197,14 @@ tag app="run-cockpit":
 # Store upload is accepted. Pushes the app-scoped tag, then creates the release with that version's
 # folded public note (its section of whats-new-public.txt) and the built .iq attached. Betas get no
 # GitHub Release. The .iq is the Store bundle (archival) — sideloaders build a per-device .prg instead.
+# Push the tag and publish a GitHub Release for a public milestone (outward-facing), e.g. `just github-release 1.0.0 sauna-cockpit`
 github-release VERSION app="run-cockpit":
     #!/usr/bin/env bash
     set -euo pipefail
     tag="{{app}}-v{{VERSION}}"
-    if [ "{{app}}" = run-cockpit ]; then public=store-assets/whats-new-public.txt; else public=apps/{{app}}/store/whats-new-public.txt; fi
+    public=apps/{{app}}/store/whats-new-public.txt
     title=$(grep -oE '<string id="AppName">[^<]+' apps/{{app}}/resources/strings/strings.xml | sed 's/.*>//')
-    test -f bin/{{app}}.iq || { echo "bin/{{app}}.iq missing — run 'just package' or 'just package-public {{app}}' first"; exit 1; }
+    test -f bin/{{app}}.iq || { echo "bin/{{app}}.iq missing — run 'just package-public {{app}}' first"; exit 1; }
     if ! git rev-parse -q --verify "refs/tags/${tag}" >/dev/null; then
         echo "local tag ${tag} missing — run 'just tag {{app}}' first"; exit 1
     fi
@@ -228,8 +216,8 @@ github-release VERSION app="run-cockpit":
     printf '%s\n' "${notes}" | gh release create "${tag}" bin/{{app}}.iq --title "${title} {{VERSION}}" --notes-file -
     echo "published GitHub Release ${tag}"
 
-# Bump + package a release, then remind to finish manually. e.g. `just release 0.2.0`
-release VERSION: (bump VERSION) package
-    @echo "Next: edit CHANGELOG.md for {{VERSION}} (+ add the folded note to store-assets/whats-new-public.txt if this is a public milestone), commit, then:"
-    @echo "      just publish-assist  ->  upload in the dashboard  ->  just tag  ->  git push the tag"
-    @echo "      public milestone only, after the upload is accepted:  just github-release {{VERSION}}"
+# Bump + package a release of an app, then remind to finish manually, e.g. `just release 0.2.0 sauna-cockpit`
+release VERSION app="run-cockpit": (bump VERSION app) (package app)
+    @echo "Next: add the {{VERSION}} section to apps/{{app}}/CHANGELOG.md (+ the folded note in apps/{{app}}/store/whats-new-public.txt for a public milestone), commit, then:"
+    @echo "      just publish-assist {{app}}  ->  upload in the dashboard  ->  just tag {{app}}  ->  git push the tag"
+    @echo "      public milestone only, after the upload is accepted:  just github-release {{VERSION}} {{app}}"

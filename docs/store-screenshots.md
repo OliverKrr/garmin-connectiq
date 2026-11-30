@@ -61,7 +61,7 @@ tools/sim_shot.sh arm "$PWD/bin/store-run.fit"
 # 4. the choreography (runs ~13 min; don't type into the sim while it runs):
 tools/store_shoot.sh
 
-# 5. review bin/s*-*.png, copy keepers to store-assets/screenshots/, then:
+# 5. review bin/s*-*.png, copy keepers to apps/run-cockpit/store/screenshots/, then:
 git checkout apps/run-cockpit/               # drop the fake patches
 just build                                 # rebuild clean
 ```
@@ -122,7 +122,7 @@ just build                                 # rebuild clean
 
 - Screenshots: PNG at the device's native resolution is fine (280×280 for Enduro 3);
   up to 5 per listing.
-- The listing screenshots live in `store-assets/screenshots/` (on-watch captures from
+- Run Cockpit's listing screenshots live in `apps/run-cockpit/store/screenshots/` (on-watch captures from
   real runs; the simulator pipeline above is the fallback when a scene cannot be caught on a run).
-- Also maintained in `store-assets/`: `cover.png` 500×500, `hero.png` 1440×720
-  (regenerate from the SVGs with `just store-assets`).
+- Every app's `store/` also holds `cover.png` 500×500 and `hero.png` 1440×720
+  (regenerate from the SVGs with `just store-images <app>`).

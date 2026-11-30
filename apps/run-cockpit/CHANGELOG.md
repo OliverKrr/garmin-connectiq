@@ -5,8 +5,8 @@ versioned by [SemVer](https://semver.org/).
 
 This granular per-iteration log is the **Beta** listing's "What's New": `just validate-store-text`
 (run automatically by `just package` / `publish-assist`) regenerates the paste file
-`store-assets/whats-new.txt` from the history below. The **Public** listing shows a *folded* log
-instead — one hand-authored entry per public milestone in `store-assets/whats-new-public.txt`
+`store/whats-new.txt` from the history below. The **Public** listing shows a *folded* log
+instead — one hand-authored entry per public milestone in `store/whats-new-public.txt`
 (not generated; edit it by hand when you cut a public release), so store visitors see feature
 themes rather than beta churn.
 

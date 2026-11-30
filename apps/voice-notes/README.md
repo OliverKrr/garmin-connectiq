@@ -1,9 +1,14 @@
 # Voice Notes
 
-A watch app that records voice notes and uploads them to a server you run, which transcribes
+![Voice Notes — record on the watch, read on your own server](store/hero.png)
+
+A watch app that records voice notes and uploads them to a server you run
+([voice-notes](https://github.com/OliverKrr/voice-notes)), which transcribes
 them and lists them on a web page. Beta listing; it needs the microphone API of Connect IQ
 6.0.3 (SDK 9.3). Notes upload through the phone; LTE upload is built but switched off (see
 "Open questions").
+
+**[Store description](store/description.txt)** · **[Changelog](CHANGELOG.md)**
 
 ## Controls
 
