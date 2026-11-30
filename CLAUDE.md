@@ -80,3 +80,9 @@ is no API), `git push` of a tag, and `just github-release`. Hand over the built 
 report the app as published. With `push.followTags` set (as on the maintainer's machine), a
 plain `git push` also publishes every annotated tag on the pushed history. So create a release
 tag only once the user has agreed to push it, or push commits with `git push --no-follow-tags`.
+
+**Hand-over in the browser.** Once a release's `.iq` files are built, open
+https://apps-developer.garmin.com in the session's built-in browser (the Claude desktop app's
+browser pane) without asking, so the dashboard is ready beside the paste files
+`just publish-assist <app>` names. The user is normally signed in there; if a login page shows,
+they sign in. The upload and the submit stay the user's, as above.
