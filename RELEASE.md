@@ -126,10 +126,15 @@ captures (hot key, files in `GARMIN/SCRNSHOT`) when they are next touched.
 
 # Voice Notes
 
-Beta listing only, created on 2026-11-02 with the "Beta App" option (app id in
+The **public listing** is to be created with 1.0.0 (Upload an App with `bin/voice-notes.iq`, which
+registers the manifest's id `aeb19bae...`). Suggested category Productivity, keywords voice notes,
+voice memo, dictation, transcription, recorder, self-hosted. Once it is accepted:
+`just tag voice-notes`, then `just github-release 1.0.0 voice-notes`.
+
+The **beta listing** was created on 2026-11-02 with the "Beta App" option (app id in
 `apps/voice-notes/store/beta-app-id`):
 [apps-developer.garmin.com/apps/6c28aa67-4a12-4a47-b3ef-afde20d7a808](https://apps-developer.garmin.com/apps/6c28aa67-4a12-4a47-b3ef-afde20d7a808)
 (a Store page id, not the app id). Keep `store/description.txt` one line per paragraph or
-bullet: the Store renders every line break as a new paragraph. `screenshots/01-notes-page.png` is
-the server's notes page rendered from its own code with example notes; on-watch captures (hot
-key) are to join it.
+bullet: the Store renders every line break as a new paragraph. `screenshots/01` to `04` are VM
+simulator captures (fenix 9 Pro 51 mm) of a real recording uploaded to a local mock of the server
+API; `05-notes-page.png` is the server's notes page rendered from its own code with example notes.

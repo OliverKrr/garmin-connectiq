@@ -1,0 +1,4 @@
+Version 1.0.0 - 2026-11-30
+- First public release: record a voice note with one button, mid-run or anywhere, and it uploads through your phone to a server you run (open source: github.com/OliverKrr/voice-notes), which transcribes it and lists it on a web page with the audio.
+- A note leaves the watch only once the server holds all of it; waiting notes retry in the background and after every activity. Past notes play on the watch's speaker.
+- 23 watches with a microphone, two-button models included; settings on the watch or in the phone app.

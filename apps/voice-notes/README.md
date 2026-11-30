@@ -4,7 +4,7 @@
 
 A watch app that records voice notes and uploads them to a server you run
 ([voice-notes](https://github.com/OliverKrr/voice-notes)), which transcribes
-them and lists them on a web page. Beta listing; it needs the microphone API of Connect IQ
+them and lists them on a web page. Beta listing, and a public listing from 1.0.0; it needs the microphone API of Connect IQ
 6.0.3 (SDK 9.3). Notes upload through the phone; LTE upload is built but switched off (see
 "Open questions").
 

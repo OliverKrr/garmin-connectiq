@@ -1,3 +1,7 @@
+Version 1.0.0 - 2026-11-30
+- First public release.
+- Uploads go through the phone only. Upload over LTE is switched off, and its setting hidden, until it works: LTE connected, but requests never reached the server.
+
 Version 0.4.0 - 2026-11-07
 - 23 watches with a microphone: fenix 8 and 9 (all sizes, Pro and Solar), Forerunner 570 and 970, Venu 4, Venu X1, D2 Air X15, MARQ Gen 3, D2 Mach 2 and 2 Pro, Approach S72.
 - Two-button watches (Venu 4, Venu X1, Approach S72): swipe up and down step through notes, a long press or a swipe left opens the menu; the screen says how.
