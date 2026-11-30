@@ -99,8 +99,10 @@ what it has ("watch storage full").
 5. Uploaded notes stay for playback (`Player` streams their stored pieces to the speaker) until
    `Queue.prune()` removes them under the two cleanup settings.
 
-The server side is a small service with this API, kept in a separate repository; any server that
-implements the endpoint above works.
+The server side is [voice-notes](https://github.com/OliverKrr/voice-notes), a small FastAPI
+service you host yourself: it transcribes each note with Whisper and lists them on a web page. Its
+README's "Run your own" section sets it up in four steps, ending with the URL and token to put into
+this app's settings. Any other server that implements the endpoint above works too.
 
 ## Testing in the simulator
 
