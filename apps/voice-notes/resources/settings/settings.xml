@@ -5,9 +5,11 @@
     <setting propertyKey="@Properties.uploadToken" title="@Strings.SetUploadToken">
         <settingConfig type="alphaNumeric" />
     </setting>
+    <!-- LTE upload is off (source/Features.mc). To offer it again, restore:
     <setting propertyKey="@Properties.useLte" title="@Strings.SetUseLte">
         <settingConfig type="boolean" />
     </setting>
+    -->
     <setting propertyKey="@Properties.partKb" title="@Strings.SetPartKb">
         <settingConfig type="numeric" min="1" max="32" />
     </setting>

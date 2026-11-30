@@ -342,7 +342,7 @@ class NotesDelegate extends WatchUi.BehaviorDelegate {
         var m = new WatchUi.Menu2({:title => "Voice Notes"});
         m.addItem(new WatchUi.MenuItem("Upload now", Queue.count() + " waiting", :upload, null));
         m.addItem(new WatchUi.MenuItem("Delete waiting", "notes not uploaded yet", :clear, null));
-        m.addItem(new WatchUi.MenuItem("Settings", "keep, retry, LTE, length", :settings, null));
+        m.addItem(new WatchUi.MenuItem("Settings", Features.LTE ? "keep, retry, LTE, length" : "keep, retry, length", :settings, null));
         addDebugItems(m);
         WatchUi.pushView(m, new NotesMenuDelegate(_n), WatchUi.SLIDE_UP);
         return true;

@@ -33,9 +33,11 @@ module Settings {
             var key = ORDER[i] as String;
             m.addItem(new WatchUi.MenuItem((PICKERS[key] as Array)[0] as String, label(key), key, null));
         }
-        var lte = Application.Properties.getValue("useLte");
-        m.addItem(new WatchUi.ToggleMenuItem("Upload over LTE", {:enabled => "on", :disabled => "off"},
-            "useLte", lte instanceof Boolean ? lte : true, null));
+        if (Features.LTE) {
+            var lte = Application.Properties.getValue("useLte");
+            m.addItem(new WatchUi.ToggleMenuItem("Upload over LTE", {:enabled => "on", :disabled => "off"},
+                "useLte", lte instanceof Boolean ? lte : true, null));
+        }
         WatchUi.pushView(m, new SettingsDelegate(n), WatchUi.SLIDE_LEFT);
     }
 

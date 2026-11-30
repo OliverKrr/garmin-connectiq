@@ -6,7 +6,8 @@ import Toybox.System;
 // Uploads the waiting notes part by part, oldest first. Each part is one POST to
 // <uploadUrl>/<id>/parts/<n>; the server answers {"complete": true} once it holds the whole note,
 // and only then is the note marked uploaded, so any failure just leaves it for the next run.
-// Goes through the phone when one is connected, else over LTE when the setting allows it.
+// Goes through the phone when one is connected, else over LTE when Features.LTE is on (off for
+// now) and the setting allows it.
 // A dropped or timed-out request is retried twice at once before the run gives up. Results name
 // their route ("phone: ..." or "LTE: ...") and keep the error code.
 // Shared by the app and its background service.
@@ -49,7 +50,8 @@ class Uploader {
         _retries = 0;
         if (!forceLte && System.getDeviceSettings().phoneConnected) {
             next();
-        } else if ((Application.Properties.getValue("useLte") as Boolean) && (Communications has :enableConnection)) {
+        } else if ((forceLte || (Features.LTE && (Application.Properties.getValue("useLte") as Boolean)))
+                && (Communications has :enableConnection)) {
             _lte = true;
             Queue.setTrace("switching LTE on");
             try {

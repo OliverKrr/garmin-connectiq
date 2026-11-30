@@ -1,8 +1,9 @@
 # Voice Notes
 
 A watch app that records voice notes and uploads them to a server you run, which transcribes
-them and lists them on a web page. Beta listing only, fēnix 9 Pro 51 mm only (it needs the
-microphone and LTE APIs of Connect IQ 6.0.3, SDK 9.3).
+them and lists them on a web page. Beta listing; it needs the microphone API of Connect IQ
+6.0.3 (SDK 9.3). Notes upload through the phone; LTE upload is built but switched off (see
+"Open questions").
 
 ## Controls
 
@@ -67,7 +68,6 @@ Only the fenix 9 Pro 51 mm has been tested on a real watch.
 | --- | --- | --- |
 | Upload URL | empty | The server's `.../api/notes` URL |
 | Upload token | empty | Bearer token the server expects |
-| Upload over LTE | on | When no phone is connected, switch on LTE for the upload |
 | Upload piece size | 16 KB | Size of each upload request and Storage value (1–32) |
 | Longest note | 10 min | Recording stops by itself after this |
 | Keep uploaded notes | 7 days | Uploaded notes stay for playback this long; 0 deletes them right after upload |
@@ -75,7 +75,7 @@ Only the fenix 9 Pro 51 mm has been tested on a real watch.
 | Retry interval | 15 min | How often the background retries waiting notes (5–60; the platform minimum is 5) |
 
 MENU, Settings on the watch changes keep days (0, 1, 3, 7, 14, 30), watch space (256–2048 KB),
-retry interval (5, 15, 30, 60 min), upload over LTE and longest note (5, 10, 20, 30 min). It writes
+retry interval (5, 15, 30, 60 min) and longest note (5, 10, 20, 30 min). It writes
 the same settings the phone app edits; URL, token and piece size are phone-only.
 
 Notes that are not uploaded yet are never deleted automatically, only from MENU. Cleanup runs after
@@ -88,7 +88,8 @@ what it has ("watch storage full").
    and writes the stream to `Application.Storage` in pieces of the piece size while recording.
    The recording in progress is stored too (`cur`), so a note survives the app being closed.
 2. On stop the note joins the queue (`Queue`) and `Uploader` starts: through the phone when one
-   is connected, else LTE (`Communications.enableConnection`) when the setting allows it.
+   is connected. Without one the note waits; the LTE route (`Communications.enableConnection`)
+   is off while `Features.LTE` is false.
 3. Each piece is one `POST <url>/<id>/parts/<n>?total=&recorded=&duration=`. The server answers
    `{"complete": true}` once it holds every piece; only then is the note deleted from the watch.
    A failed request leaves the note, and every request is safe to repeat. A dropped connection
@@ -121,3 +122,7 @@ may enable LTE, is unconfirmed (Garmin's docs name only Wi-Fi and the phone). If
 wait on the watch and upload once the phone is back. The status line shows what happened.
 A first test (2026-11-03, phone Bluetooth off): LTE switched on (`enableConnection` reported
 connected), but the request ended in `-1004` (connection dropped) and never reached the server.
+LTE upload is therefore switched off: `Features.LTE` in `source/Features.mc` is false, which
+hides the setting on the watch and skips the route; the phone setting is commented out in
+`resources/settings/settings.xml`. To offer it again, set the constant to true and restore that
+entry. Debug builds still offer MENU, "Upload via LTE" to test the route.

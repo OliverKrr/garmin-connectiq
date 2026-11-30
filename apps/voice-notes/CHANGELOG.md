@@ -4,6 +4,10 @@ Voice Notes, versioned by [SemVer](https://semver.org/). Released through a priv
 so far. `just package-beta voice-notes` regenerates the beta listing's What's New
 (`store/whats-new.txt`) from the released history below, so keep entries short and plain ASCII.
 
+## [Unreleased]
+- Uploads go through the phone only. Upload over LTE is switched off, and its setting hidden,
+  until it works: LTE connected, but requests never reached the server.
+
 ## [0.4.0] - 2026-11-07
 - 23 watches with a microphone: fenix 8 and 9 (all sizes, Pro and Solar), Forerunner 570 and 970,
   Venu 4, Venu X1, D2 Air X15, MARQ Gen 3, D2 Mach 2 and 2 Pro, Approach S72.
