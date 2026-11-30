@@ -155,6 +155,17 @@ package-beta app:
     @echo "Beta .iq -> bin/{{app}}-beta.iq (app id $(cat apps/{{app}}/store/beta-app-id), version $(grep -oE '<iq:application[^>]*' apps/{{app}}/manifest.xml | grep -oE '[[:space:]]version="[0-9.]+"' | grep -oE '[0-9.]+'))"
     @echo "Paste: apps/{{app}}/store/description.txt + apps/{{app}}/store/whats-new.txt. Upload: https://apps-developer.garmin.com"
 
+# Compiles apps/<app>/manifest.xml as it is: its app id is the public listing's, its name the plain
+# one. Needs apps/<app>/store/whats-new-public.txt (authored, one folded entry per public milestone).
+# Build the signed public .iq of an app with Store files in apps/<app>/store/, e.g. `just package-public sauna-cockpit`
+package-public app:
+    test -f apps/{{app}}/store/whats-new-public.txt || { echo "apps/{{app}}/store/whats-new-public.txt missing: author the public milestone entry first"; exit 1; }
+    python3 tools/validate_store_text.py {{app}}
+    mkdir -p bin
+    "{{sdk_bin}}/monkeyc" -e -r -o bin/{{app}}.iq -f apps/{{app}}/monkey.jungle -y {{key}}
+    @echo "Public .iq -> bin/{{app}}.iq (app id $(grep -oE '<iq:application[^>]*' apps/{{app}}/manifest.xml | grep -oE ' id="[0-9a-f]+"' | grep -oE '[0-9a-f]{32}'), version $(grep -oE '<iq:application[^>]*' apps/{{app}}/manifest.xml | grep -oE '[[:space:]]version="[0-9.]+"' | grep -oE '[0-9.]+'))"
+    @echo "Paste: apps/{{app}}/store/description.txt + apps/{{app}}/store/whats-new-public.txt. Upload: https://apps-developer.garmin.com"
+
 # Set an app's version (semver), e.g. `just bump 0.2.0` or `just bump 0.2.0 sauna-cockpit`
 bump VERSION app="run-cockpit":
     python3 -c "import re; p='apps/{{app}}/manifest.xml'; s=open(p).read(); s=re.sub(r'(<iq:application[^>]* version=\")[0-9.]+(\")', r'\g<1>{{VERSION}}\g<2>', s); open(p,'w').write(s)"
@@ -199,20 +210,22 @@ tag app="run-cockpit":
 # Store upload is accepted. Pushes the app-scoped tag, then creates the release with that version's
 # folded public note (its section of whats-new-public.txt) and the built .iq attached. Betas get no
 # GitHub Release. The .iq is the Store bundle (archival) — sideloaders build a per-device .prg instead.
-github-release VERSION:
+github-release VERSION app="run-cockpit":
     #!/usr/bin/env bash
     set -euo pipefail
-    tag="run-cockpit-v{{VERSION}}"
-    test -f bin/run-cockpit.iq || { echo "bin/run-cockpit.iq missing — run 'just package' first"; exit 1; }
+    tag="{{app}}-v{{VERSION}}"
+    if [ "{{app}}" = run-cockpit ]; then public=store-assets/whats-new-public.txt; else public=apps/{{app}}/store/whats-new-public.txt; fi
+    title=$(grep -oE '<string id="AppName">[^<]+' apps/{{app}}/resources/strings/strings.xml | sed 's/.*>//')
+    test -f bin/{{app}}.iq || { echo "bin/{{app}}.iq missing — run 'just package' or 'just package-public {{app}}' first"; exit 1; }
     if ! git rev-parse -q --verify "refs/tags/${tag}" >/dev/null; then
-        echo "local tag ${tag} missing — run 'just tag' first"; exit 1
+        echo "local tag ${tag} missing — run 'just tag {{app}}' first"; exit 1
     fi
-    notes=$(awk -v t="Version {{VERSION}} " 'index($0,t)==1{p=1;print;next} p&&/^Version /{p=0} p{print}' store-assets/whats-new-public.txt)
+    notes=$(awk -v t="Version {{VERSION}} " 'index($0,t)==1{p=1;print;next} p&&/^Version /{p=0} p{print}' "${public}")
     if [ -z "${notes}" ]; then
-        echo "no 'Version {{VERSION}}' section in store-assets/whats-new-public.txt — add the milestone entry first"; exit 1
+        echo "no 'Version {{VERSION}}' section in ${public} — add the milestone entry first"; exit 1
     fi
     git push origin "${tag}"
-    printf '%s\n' "${notes}" | gh release create "${tag}" bin/run-cockpit.iq --title "Run Cockpit {{VERSION}}" --notes-file -
+    printf '%s\n' "${notes}" | gh release create "${tag}" bin/{{app}}.iq --title "${title} {{VERSION}}" --notes-file -
     echo "published GitHub Release ${tag}"
 
 # Bump + package a release, then remind to finish manually. e.g. `just release 0.2.0`

@@ -86,7 +86,8 @@ The public listing is a first-time submit, not just an upload, so it needs more 
 
 # Releasing Sauna Cockpit
 
-Sauna Cockpit has a **private beta listing** so far; a public one comes later. The beta was
+Sauna Cockpit has a **private beta listing**, and its public listing starts with 1.0.0 (first
+submit pending, see "Public steps" below). The beta was
 created on 2026-10-18 with Garmin's "Beta App" option (only the developer account can install it;
 Garmin requires another app id for a public release):
 [apps-developer.garmin.com/apps/c322d003-bb45-41c0-9382-8f2aa579e777](https://apps-developer.garmin.com/apps/c322d003-bb45-41c0-9382-8f2aa579e777)
@@ -98,9 +99,10 @@ with the app, not in the root `store-assets/`, which stays Run Cockpit's:
 | File | What it is |
 |---|---|
 | `apps/sauna-cockpit/store/beta-app-id` | The beta listing's app id. `just package-beta` writes it into the generated `manifest-beta.xml` |
-| `apps/sauna-cockpit/manifest.xml` `id` | Reserved for the later public listing; nothing has been uploaded with it |
+| `apps/sauna-cockpit/manifest.xml` `id` | The public listing's app id (`12be28f6...`); `just package-public` compiles it as is. Registered by the first public upload |
 | `apps/sauna-cockpit/store/description.txt` | Description paste file, authored |
-| `apps/sauna-cockpit/store/whats-new.txt` | What's New paste file, regenerated from `apps/sauna-cockpit/CHANGELOG.md` |
+| `apps/sauna-cockpit/store/whats-new.txt` | Beta What's New paste file, regenerated from `apps/sauna-cockpit/CHANGELOG.md` |
+| `apps/sauna-cockpit/store/whats-new-public.txt` | Public What's New paste file, authored: one folded entry per public milestone, as for Run Cockpit |
 | `apps/sauna-cockpit/store/cover.png`, `hero.png`, `screenshots/` | Listing images: cover 500x500, hero 1440x720 (the dashboard rejects other sizes); `cover.svg` and `hero.svg` are the sources. The screenshots are VM simulator captures with test data, to be replaced by on-watch captures before a public launch |
 
 The ids follow the Run Cockpit rule above: the first accepted upload registers the id it carries,
@@ -118,8 +120,26 @@ and every later upload to that listing must carry the same one. Signing uses the
    Fitness / Other, hero, cover and screenshots from `store/`.
 4. After the upload is accepted: `just tag sauna-cockpit`, then `git push origin sauna-cockpit-vX.Y.Z`.
 
+**Public steps** (one shared version with the beta; the description serves both listings)
+
+1. For a public milestone, add its entry to `store/whats-new-public.txt` by hand, next to the
+   CHANGELOG section.
+2. `just package-public sauna-cockpit` validates the text (both What's New files) and builds
+   `bin/sauna-cockpit.iq` with the manifest's own app id and the plain name.
+3. First submit only: in the dashboard, Upload an App with `bin/sauna-cockpit.iq` and **without**
+   "This app is for testing purposes only", category Health & Fitness / Other, the cover, hero and
+   screenshots from `store/`, the description and `store/whats-new-public.txt`, keywords (sauna,
+   heat, heart rate, HRV, recovery, timer). It goes through Garmin's manual review. Later
+   milestones: Upload New Version on that listing.
+4. After the upload is accepted: `just tag sauna-cockpit` (if the beta upload did not already
+   create the tag), then `just github-release X.Y.Z sauna-cockpit`, which pushes the tag and
+   publishes the GitHub Release with the public note and the `.iq`.
+
+Before the first public submit, replace the simulator screenshots in `store/screenshots/` with
+on-watch captures (hot key, files in `GARMIN/SCRNSHOT`).
+
 The same guardrail applies: Claude prepares the `.iq`, the text and the local tag; the upload, the
-submit and pushing tags are yours.
+submit, pushing tags and `github-release` are yours.
 
 # Releasing Voice Notes
 

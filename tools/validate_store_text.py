@@ -25,8 +25,9 @@ run it automatically.
 
 With an app directory name as argument (`validate_store_text.py sauna-cockpit`), it checks that
 app's own Store files instead: apps/<app>/store/description.txt as-is, and
-apps/<app>/store/whats-new.txt regenerated from apps/<app>/CHANGELOG.md. Such an app has a beta
-listing only, so there is no public What's New. `just package-beta <app>` runs it this way.
+apps/<app>/store/whats-new.txt regenerated from apps/<app>/CHANGELOG.md, and, once the app has a
+public listing, the authored apps/<app>/store/whats-new-public.txt as-is. `just package-beta <app>`
+and `just package-public <app>` run it this way.
 """
 import re
 import sys
@@ -83,6 +84,12 @@ if len(sys.argv) > 1:
     store = f"apps/{app}/store"
     check(f"description ({store}/description.txt)", open(f"{store}/description.txt", encoding="utf-8").read())
     regenerate_whats_new(f"apps/{app}/CHANGELOG.md", f"{store}/whats-new.txt")
+    try:
+        public = open(f"{store}/whats-new-public.txt", encoding="utf-8").read()
+    except FileNotFoundError:
+        public = None
+    if public is not None:
+        check(f"what's new / public ({store}/whats-new-public.txt)", public)
 else:
     # 1. Description: the paste file itself (used by both listings).
     check("description (store-assets/description.txt)", open("store-assets/description.txt", encoding="utf-8").read())

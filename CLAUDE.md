@@ -2,14 +2,14 @@
 
 An open-source monorepo of Garmin Connect IQ apps in Monkey C: the Run Cockpit data field in
 `apps/run-cockpit/` (on the Store), the Sauna Cockpit watch app in `apps/sauna-cockpit/` (private
-beta listing), the Voice Notes watch app in `apps/voice-notes/` (beta listing; records notes and
+beta listing, public listing from 1.0.0), the Voice Notes watch app in `apps/voice-notes/` (beta listing; records notes and
 uploads them to a self-hosted server, see its README) and `apps/voice-spike/`, a sideload-only
 throwaway probe of the SDK 9.3 microphone and LTE APIs, deleted once its README's questions are
 answered. `just build|test|dev|screenshot|sideload
 <app>` take the app's directory name and default to `run-cockpit`, and so do `bump`, `tag` and
-`package-beta` (which requires it). The root `store-assets/` and `CHANGELOG.md` and the recipes
-`package`, `release`, `publish-assist` and `github-release` are Run Cockpit's alone; Sauna Cockpit
-and Voice Notes keep their Store files in `apps/<app>/store/`. `RELEASE.md` covers all three. The repo is
+`package-beta` and `package-public` (which require it), and `github-release VERSION [app]`. The
+root `store-assets/` and `CHANGELOG.md` and the recipes `package`, `release` and `publish-assist`
+are Run Cockpit's alone; Sauna Cockpit and Voice Notes keep their Store files in `apps/<app>/store/`. `RELEASE.md` covers all three. The repo is
 self-contained, so link other repos by public URL only, never by local path.
 
 ## Build and test

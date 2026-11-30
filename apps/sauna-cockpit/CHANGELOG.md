@@ -1,8 +1,14 @@
 # Changelog
 
 Sauna Cockpit, versioned by [SemVer](https://semver.org/). Released through a private beta
-listing so far. `just package-beta sauna-cockpit` regenerates the beta listing's What's New
-(`store/whats-new.txt`) from the released history below, so keep entries short and plain ASCII.
+listing and, from 1.0.0, a public one. `just package-beta sauna-cockpit` regenerates the beta
+listing's What's New (`store/whats-new.txt`) from the released history below, so keep entries
+short and plain ASCII. The public listing's What's New is `store/whats-new-public.txt`, authored
+by hand, one folded entry per public milestone.
+
+## [1.0.0] - 2026-11-30
+- First public release, the same app as beta 0.3.0. The Store description no longer calls it a
+  private test build.
 
 ## [0.3.0] - 2026-11-07
 - Cockpit page rearranged: a graph of the heart rate over the current phase, labelled with its
