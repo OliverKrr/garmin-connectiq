@@ -7,8 +7,9 @@ short and plain ASCII. The public listing's What's New is `store/whats-new-publi
 by hand, one folded entry per public milestone.
 
 ## [1.0.0] - 2026-11-30
-- First public release, the same app as beta 0.3.0. The Store description no longer calls it a
-  private test build.
+- First public release. The Store description no longer calls it a private test build.
+- Dim brightness defaults to 30 % (was 20), so a dimmed screen stays readable in the sauna. A
+  value already set on the watch stays as it is.
 
 ## [0.3.0] - 2026-11-07
 - Cockpit page rearranged: a graph of the heart rate over the current phase, labelled with its

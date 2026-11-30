@@ -24,7 +24,7 @@ boundaries sit up to 3 s after the real switch. The on-watch tables use the exac
 **Screen.** Connect IQ gives watch apps no control over the always-on display (only watch faces
 get the low-power hooks, and a watch app is not told when the wrist turns), so the app manages
 its own brightness. Between button presses the session screen dims (every colour at the "Dim
-brightness" setting, 20 % by default). Any button, a touch, or an alert shows it at full
+brightness" setting, 30 % by default). Any button, a touch, or an alert shows it at full
 brightness for 10 s; turning the wrist cannot, since SDK 9.3 still reports that gesture to watch
 faces only. The "Heat screen" and "Rest screen" settings choose Normal or Dim per phase. For a screen that is off, page with UP/DOWN to the fourth page, which is all black: on
 AMOLED, black pixels draw no power and no light. Alerts still show their banner there, and the
@@ -108,7 +108,7 @@ offers 1-30 min targets, 36-55 °C temperatures and 120-200 bpm in steps of 5.
 | Watch temperature alert | 44 °C | Three buzzes, "leave". 0 = off. See below |
 | Heart rate alert | 0 (off) | bpm |
 | Heat screen / Rest screen | Dim / Dim | Between button presses: Normal or Dim |
-| Dim brightness | 20 % | How bright a dimmed screen is: 10, 20, 30 or 40 % |
+| Dim brightness | 30 % | How bright a dimmed screen is: 10, 20, 30 or 40 % |
 | Alert: vibrate / beep / light up the screen | on / off / on | |
 | Save as activity in Garmin Connect | on | Off keeps only the on-watch history |
 | Record as | Other | Other: calories, no stress during the session. Meditation: stress measured, no calories |

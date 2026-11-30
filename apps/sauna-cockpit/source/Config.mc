@@ -42,8 +42,8 @@ module Config {
     function heatScreen() as Number { return _clamp(_num("heatScreen", SCREEN_DIM), 0, 1); }
     function restScreen() as Number { return _clamp(_num("restScreen", SCREEN_DIM), 0, 1); }
 
-    // Brightness of a dimmed screen in percent (10, 20, 30 or 40; up to 0.2.1 a fixed 40).
-    function dimLevel() as Number { return _clamp(_num("dimLevel", 20), 10, 40); }
+    // Brightness of a dimmed screen in percent (10, 20, 30 or 40, default 30; 0.3.0 had 20, up to 0.2.1 a fixed 40).
+    function dimLevel() as Number { return _clamp(_num("dimLevel", 30), 10, 40); }
 
     function alertVibrate() as Boolean { return _bool("alertVibrate", true); }
     function alertTone() as Boolean { return _bool("alertTone", false); }

@@ -1,4 +1,4 @@
 Version 1.0.0 - 2026-11-30
 - First public release: a sauna session app with a countdown per heat and cool-down phase (each a lap), live heart rate in your zone colours with a graph of the current phase, and watch-temperature alerts that tell you when to cover the watch and when to leave.
 - Per-round tables for heat and rest (heart rate, rise and recovery, HRV, watch temperature), summary pages with Body Battery and stress, and an on-watch history of 50 sessions with 7- and 30-day totals.
-- Settings on the watch or in the phone app: phase targets, alert limits, dimmed screen per phase, vibration, beep and light, and whether to save the session to Garmin Connect as Other or Meditation.
+- Settings on the watch or in the phone app: phase targets, alert limits, dimmed screen per phase (30 % by default), vibration, beep and light, and whether to save the session to Garmin Connect as Other or Meditation.
