@@ -126,9 +126,10 @@ captures (hot key, files in `GARMIN/SCRNSHOT`) when they are next touched.
 
 # Voice Notes
 
-The **public listing** is to be created with 1.0.0 (Upload an App with `bin/voice-notes.iq`, which
-registers the manifest's id `aeb19bae...`). Suggested category Productivity, keywords voice notes,
-voice memo, dictation, transcription, recorder, self-hosted. Once it is accepted:
+The **public listing** was submitted with 1.0.0 on 2026-11-30 and was in Garmin's review then:
+[apps-developer.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479](https://apps-developer.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479)
+(a Store page id; the app id is the manifest's `aeb19bae...`). Category Tools (it has no
+subcategory; the form has no keywords field), user data collected: no. Once it is accepted:
 `just tag voice-notes`, then `just github-release 1.0.0 voice-notes`.
 
 The **beta listing** was created on 2026-11-02 with the "Beta App" option (app id in
