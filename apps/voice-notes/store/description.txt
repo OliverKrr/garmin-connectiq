@@ -1,6 +1,6 @@
 Record a voice note on the watch, mid-run or anywhere, and find it later as audio and text on your own server. Open source: https://github.com/OliverKrr/garmin-connectiq
 
-This app needs a server that receives the notes. It is built for one, a small service you run yourself; without it the app records but has nowhere to send. Set the upload URL and token in the app settings (Connect IQ app on the phone); the other settings can also be changed on the watch (MENU, Settings).
+This app needs a server that receives the notes. It is built for voice-notes, a small open-source service you run yourself (https://github.com/OliverKrr/voice-notes, setup in four steps); without it the app records but has nowhere to send. Set the upload URL and token in the app settings (Connect IQ app on the phone); the other settings can also be changed on the watch (MENU, Settings).
 
 HOW IT WORKS
 - START records, START again stops and saves (green check). BACK or DOWN (red X) asks "Discard recording?" and keeps recording until you answer.
