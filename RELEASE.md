@@ -110,10 +110,11 @@ real runs; the simulator fallback is `docs/store-screenshots.md`.
 
 # Sauna Cockpit
 
-The **public listing** was submitted with 1.0.0 on 2026-11-30 and was in Garmin's review then:
-[apps-developer.garmin.com/apps/c5f36f7b-e69a-4011-b20f-05c4dcfb1681](https://apps-developer.garmin.com/apps/c5f36f7b-e69a-4011-b20f-05c4dcfb1681)
-(a Store page id; the app id is the manifest's `12be28f6...`). Category Health & Fitness / Other,
-keywords sauna, heat, heart rate, HRV, recovery, timer. Once it is accepted:
+The **public listing** was submitted with 1.0.0 on 2026-11-30 and was published by 2026-12-03:
+[apps.garmin.com/apps/c5f36f7b-e69a-4011-b20f-05c4dcfb1681](https://apps.garmin.com/apps/c5f36f7b-e69a-4011-b20f-05c4dcfb1681)
+(a Store page id; the app id is the manifest's `12be28f6...`; the dashboard page is the same id
+under apps-developer.garmin.com). Category Health & Fitness / Other,
+keywords sauna, heat, heart rate, HRV, recovery, timer. Still to do after the acceptance:
 `just tag sauna-cockpit` (if the beta upload did not already create the tag), then
 `just github-release 1.0.0 sauna-cockpit`.
 
@@ -126,10 +127,11 @@ captures (hot key, files in `GARMIN/SCRNSHOT`) when they are next touched.
 
 # Voice Notes
 
-The **public listing** was submitted with 1.0.0 on 2026-11-30 and was in Garmin's review then:
-[apps-developer.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479](https://apps-developer.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479)
-(a Store page id; the app id is the manifest's `aeb19bae...`). Category Tools (it has no
-subcategory; the form has no keywords field), user data collected: no. Once it is accepted:
+The **public listing** was submitted with 1.0.0 on 2026-11-30 and was published by 2026-12-03:
+[apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479](https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479)
+(a Store page id; the app id is the manifest's `aeb19bae...`; the dashboard page is the same id
+under apps-developer.garmin.com). Category Tools (it has no
+subcategory; the form has no keywords field), user data collected: no. Still to do after the acceptance:
 `just tag voice-notes`, then `just github-release 1.0.0 voice-notes`.
 
 The **beta listing** was created on 2026-11-02 with the "Beta App" option (app id in
