@@ -114,9 +114,9 @@ The **public listing** was submitted with 1.0.0 on 2026-11-30 and was published 
 [apps.garmin.com/apps/c5f36f7b-e69a-4011-b20f-05c4dcfb1681](https://apps.garmin.com/apps/c5f36f7b-e69a-4011-b20f-05c4dcfb1681)
 (a Store page id; the app id is the manifest's `12be28f6...`; the dashboard page is the same id
 under apps-developer.garmin.com). Category Health & Fitness / Other,
-keywords sauna, heat, heart rate, HRV, recovery, timer. Still to do after the acceptance:
-`just tag sauna-cockpit` (if the beta upload did not already create the tag), then
-`just github-release 1.0.0 sauna-cockpit`.
+keywords sauna, heat, heart rate, HRV, recovery, timer. Tag `sauna-cockpit-v1.0.0` and its
+[GitHub Release](https://github.com/OliverKrr/garmin-connectiq/releases/tag/sauna-cockpit-v1.0.0)
+were published on 2026-12-04.
 
 The **beta listing** was created on 2026-10-18 (app id in `apps/sauna-cockpit/store/beta-app-id`):
 [apps-developer.garmin.com/apps/c322d003-bb45-41c0-9382-8f2aa579e777](https://apps-developer.garmin.com/apps/c322d003-bb45-41c0-9382-8f2aa579e777)
@@ -131,8 +131,9 @@ The **public listing** was submitted with 1.0.0 on 2026-11-30 and was published 
 [apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479](https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479)
 (a Store page id; the app id is the manifest's `aeb19bae...`; the dashboard page is the same id
 under apps-developer.garmin.com). Category Tools (it has no
-subcategory; the form has no keywords field), user data collected: no. Still to do after the acceptance:
-`just tag voice-notes`, then `just github-release 1.0.0 voice-notes`.
+subcategory; the form has no keywords field), user data collected: no. Tag `voice-notes-v1.0.0` (at the release commit, not the later doc
+commits) and its [GitHub Release](https://github.com/OliverKrr/garmin-connectiq/releases/tag/voice-notes-v1.0.0)
+were published on 2026-12-04.
 
 The **beta listing** was created on 2026-11-02 with the "Beta App" option (app id in
 `apps/voice-notes/store/beta-app-id`):
