@@ -96,11 +96,12 @@ class Uploader {
         // A trace survives a crash inside the request, so the next start can say where it died
         // instead of crashing again on the same note (see Queue.trace).
         Queue.setTrace("POST part " + (n + 1) + "/" + total + ", " + (body.size() / 1024) + " KB");
+        // Strings only: with a non-JSON body, Connect IQ throws on any other value type.
+        var params = {"total" => total.toString(), "recorded" => (note["rec"] as Number).toString(),
+            "duration" => (note["dur"] as Number).toString()};
+        if (note["to"] instanceof String) { params["target"] = note["to"] as String; }
         try {
-            Communications.makeWebRequest(url,
-                // Strings only: with a non-JSON body, Connect IQ throws on any other value type.
-                {"total" => total.toString(), "recorded" => (note["rec"] as Number).toString(),
-                    "duration" => (note["dur"] as Number).toString()}, {
+            Communications.makeWebRequest(url, params, {
                     :method => Communications.HTTP_REQUEST_METHOD_POST,
                     :headers => {
                         "Authorization" => "Bearer " + clean(Application.Properties.getValue("uploadToken") as String),

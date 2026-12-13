@@ -85,6 +85,14 @@ module Queue {
         Application.Storage.setValue(CURRENT, {"id" => id, "rec" => rec, "n" => 0, "b" => 0});
     }
 
+    // Addresses the recording in progress to a space inbox on the server (e.g. "coach").
+    function tagCurrent(to as String) as Void {
+        var cur = Application.Storage.getValue(CURRENT) as Dictionary?;
+        if (cur == null) { return; }
+        cur["to"] = to;
+        Application.Storage.setValue(CURRENT, cur as Dictionary<Application.PropertyKeyType, Application.PropertyValueType>);
+    }
+
     // Throws when Storage is full; the recorder stops then.
     function addPart(bytes as ByteArray) as Void {
         var cur = Application.Storage.getValue(CURRENT) as Dictionary?;
@@ -131,6 +139,7 @@ module Queue {
         var q = notes();
         q.add({"id" => cur["id"], "rec" => cur["rec"], "dur" => dur == null ? 0 : dur,
             "n" => cur["n"], "sent" => 0, "kb" => (bytes + 1023) / 1024, "up" => false});
+        if (cur["to"] instanceof String) { q[q.size() - 1]["to"] = cur["to"]; }
         save(q);
     }
 

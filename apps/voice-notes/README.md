@@ -87,6 +87,14 @@ Notes that are not uploaded yet are never deleted automatically, only from MENU.
 every upload and when the app starts. When the watch's storage is full, a recording stops and keeps
 what it has ("watch storage full").
 
+## Opened by another app
+
+Another watch app can open Voice Notes with `System.Intent` and the argument `{"to" => "<name>"}`,
+as [Coach Glance](../coach-glance)'s "Talk to coach" does. The app then starts recording at once and
+shows "for <name>" while it records; the saved note keeps the name and uploads with
+`&target=<name>`, which a voice-notes server uses to file it into that inbox without a keyword. The
+name is a lowercase word (letters, digits, hyphens).
+
 ## How a note travels
 
 1. `Recorder` captures Ogg Opus, 16 kHz mono, with Garmin's noise filter when the watch has it,

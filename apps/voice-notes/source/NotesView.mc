@@ -18,6 +18,10 @@ class Notes {
     // A "Discard recording?" question is open: the recording goes on, but a note the length
     // limit finishes meanwhile waits for the answer instead of uploading.
     var confirming as Boolean = false;
+    // Set when another app handed over with {"to" => "coach"}: the next recording goes to that
+    // space's inbox. recTarget names the target of the recording running now.
+    var target as String? = null;
+    var recTarget as String? = null;
     private var _tick as Timer.Timer = new Timer.Timer();
     private var _boot as Timer.Timer = new Timer.Timer();
 
@@ -85,6 +89,9 @@ class Notes {
             status = err;
         } else {
             status = "";
+            recTarget = target;
+            target = null;
+            if (recTarget != null) { Queue.tagCurrent(recTarget as String); }
             _tick.start(method(:onTick), 1000, true);
         }
         WatchUi.requestUpdate();
@@ -128,7 +135,8 @@ class Notes {
 
     function onRecorded(error as String?) as Void {
         _tick.stop();
-        status = error != null ? error : "saved";
+        status = error != null ? error : (recTarget != null ? "saved for " + recTarget : "saved");
+        recTarget = null;
         System.println("recorded: " + status + ", waiting " + Queue.count());
         NotesApp.scheduleRetry();
         if (!confirming) { upload(); }
@@ -204,6 +212,11 @@ class NotesView extends WatchUi.View {
             dc.drawText(w / 2, h * 40 / 100, Graphics.FONT_MEDIUM, (s / 60) + ":" + (s % 60).format("%02d"),
                 Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
             // Clear of the red X at BACK, which sits beside the gap between these two lines.
+            if (_n.recTarget != null) {
+                dc.setColor(Graphics.COLOR_ORANGE, Graphics.COLOR_TRANSPARENT);
+                dc.drawText(w / 2, h * 12 / 100, Graphics.FONT_XTINY, "for " + _n.recTarget, Graphics.TEXT_JUSTIFY_CENTER);
+                dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+            }
             dc.drawText(w / 2, h * 62 / 100, Graphics.FONT_XTINY, "START: save", Graphics.TEXT_JUSTIFY_CENTER);
             dc.drawText(w / 2, h * 80 / 100, Graphics.FONT_XTINY,
                 Markers.hasDown() ? "BACK, DOWN: discard" : "BACK: discard", Graphics.TEXT_JUSTIFY_CENTER);

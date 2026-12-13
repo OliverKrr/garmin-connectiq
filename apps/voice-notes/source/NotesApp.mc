@@ -3,6 +3,7 @@ import Toybox.Background;
 import Toybox.Lang;
 import Toybox.System;
 import Toybox.Time;
+import Toybox.Timer;
 import Toybox.WatchUi;
 
 // Voice Notes: START records a note, START again stops it, and the note uploads to the server
@@ -11,12 +12,18 @@ import Toybox.WatchUi;
 (:background, :glance)
 class NotesApp extends Application.AppBase {
     private var _notes as Notes?;
+    // {"to" => "<space>"} from another app's Intent (Coach Glance's "talk to coach").
+    private var _to as String? = null;
+    private var _start as Timer.Timer?;
 
     function initialize() {
         AppBase.initialize();
     }
 
     function onStart(state as Dictionary?) as Void {
+        if (state != null && state["to"] instanceof String) {
+            _to = state["to"] as String;
+        }
     }
 
     function onStop(state as Dictionary?) as Void {
@@ -37,7 +44,20 @@ class NotesApp extends Application.AppBase {
         Queue.markForeground(true);
         var notes = new Notes();
         _notes = notes;
+        if (_to != null && Recorder.supported()) {
+            notes.target = _to;
+            var t = new Timer.Timer();
+            _start = t;
+            t.start(method(:startAddressed), 400, false);
+        }
         return [new NotesView(notes), new NotesDelegate(notes)];
+    }
+
+    function startAddressed() as Void {
+        _start = null;  // held only so the one-shot timer is not collected before it fires
+        if (_notes != null && !(_notes as Notes).recorder.isRecording()) {
+            (_notes as Notes).toggle();
+        }
     }
 
     (:glance)
