@@ -97,6 +97,25 @@ Each listing shows its own "What's New", so they don't carry the same text:
 > Those outward-facing steps (`git push` of a tag, `just github-release`, the dashboard submit) are
 > yours. Never report an app as "published" — hand the artifact to the human for the final submit.
 
+## A beta upload run by Claude
+
+When the user asks for it, a session uploads a **beta** itself (Oliver, 2026-12-13); a public
+upload stays the user's click. Garmin has no upload API and its sign-in asks for a second factor,
+so this runs in a signed-in browser, never as a script:
+
+1. `just package-beta <app>` (or `just release`), commit, push with `--no-follow-tags`.
+2. In the browser, the listing's **Upload New Version** (a new app: **Upload an App** with "This
+   app is for testing purposes only" ticked): attach `bin/<app>-beta.iq`, enter the version,
+   continue. The green box must say Status: Verified with the manifest's beta app id.
+3. Replace Description and What's New with `store/description.txt` and `store/whats-new.txt`,
+   then Submit. The listing page shows the new What's New.
+4. `just tag <app>`; pushing the tag is still the user's.
+
+Attaching files: Claude in Chrome's `file_upload` attaches the `.iq` and images directly, so with
+Chrome signed in to apps-developer.garmin.com ("Remember Me") the whole run needs no click from the
+user. The desktop app's browser pane cannot attach files: there the user picks each file in the
+macOS picker (copy them to `~/Downloads` first) and the session does the rest.
+
 # Run Cockpit
 
 | Track | App id | Name | Visibility | Artifact | Store page |
@@ -145,7 +164,10 @@ API; `05-notes-page.png` is the server's notes page rendered from its own code w
 
 # Coach Glance
 
-Beta only so far: app id in `apps/coach-glance/store/beta-app-id`, the listing not created yet
-(the first upload registers it, see "A new app's first listings"). The public listing waits for
-real use; it needs a cover, hero and screenshots (`store/` has none yet; `just screenshot
-coach-glance` with the API key `demo` shows the sample feed).
+The **beta listing** was created on 2026-12-13 with 0.1.0 and the "Beta App" option (app id in
+`apps/coach-glance/store/beta-app-id`):
+[apps-developer.garmin.com/apps/9a20f381-03e1-4ba9-be6e-0ca012b159c7](https://apps-developer.garmin.com/apps/9a20f381-03e1-4ba9-be6e-0ca012b159c7)
+(a Store page id, not the app id). Category Health & Fitness / Running, user data collected: no.
+`store/cover.svg` and `hero.svg` are the image sources (`just store-images coach-glance`; the hero
+embeds the screenshots); `store/screenshots/` are VM simulator captures with the demo feed. No
+public listing yet: it waits for real use.

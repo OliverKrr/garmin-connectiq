@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="720" viewBox="0 0 1440 720">
+  <rect width="1440" height="720" fill="#05080F"/>
+  <g transform="translate(70,90) scale(2.2)">
+    <circle cx="35" cy="35" r="33" fill="#0E1726" stroke="#2A2A2A" stroke-width="2"/>
+    <polyline points="14,45 25,39.5 36,33 51,23" fill="none" stroke="#3FA9F5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="14,32 25,37.5 36,26.5 51,35.5" fill="none" stroke="#D966FF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="51" cy="49" r="5.6" fill="#4CD964"/>
+  </g>
+  <text x="70" y="330" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="68" font-weight="700" fill="#FFFFFF">Coach Glance</text>
+  <text x="70" y="395" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" fill="#B8C2D0">Your coach's note for today,</text>
+  <text x="70" y="437" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" fill="#B8C2D0">a workout range from floor to ceiling,</text>
+  <text x="70" y="479" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" fill="#B8C2D0">and the load Garmin does not show.</text>
+  <text x="70" y="560" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" fill="#3FA9F5">Reads Intervals.icu · open source</text>
+  <defs>
+    <clipPath id="c"><circle cx="0" cy="0" r="160"/></clipPath>
+  </defs>
+  <g transform="translate(830,230)"><circle r="172" fill="#1C1C1E"/><g clip-path="url(#c)"><image x="-160" y="-160" width="320" height="320" xlink:href="screenshots/01-today.png"/></g></g>
+  <g transform="translate(1210,230)"><circle r="172" fill="#1C1C1E"/><g clip-path="url(#c)"><image x="-160" y="-160" width="320" height="320" xlink:href="screenshots/02-range.png"/></g></g>
+  <g transform="translate(1020,520)"><circle r="172" fill="#1C1C1E"/><g clip-path="url(#c)"><image x="-160" y="-160" width="320" height="320" xlink:href="screenshots/03-load.png"/></g></g>
+</svg>
