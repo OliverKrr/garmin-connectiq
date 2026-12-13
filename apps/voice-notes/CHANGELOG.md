@@ -4,7 +4,7 @@ Voice Notes, versioned by [SemVer](https://semver.org/). Released through a priv
 and from 1.0.0 also a public one. `just package-beta voice-notes` regenerates the beta listing's What's New
 (`store/whats-new.txt`) from the released history below, so keep entries short and plain ASCII.
 
-## [Unreleased]
+## [1.1.0] - 2026-12-13
 - Another app can open Voice Notes addressed to someone (Coach Glance's Talk to coach): it starts recording at once, shows "for coach", and uploads the note with a target the server files it under.
 - The glance no longer shows notes as waiting after the background has uploaded them: it now redraws when the upload finishes.
 
