@@ -6,6 +6,7 @@ and from 1.0.0 also a public one. `just package-beta voice-notes` regenerates th
 
 ## [Unreleased]
 - Another app can open Voice Notes addressed to someone (Coach Glance's Talk to coach): it starts recording at once, shows "for coach", and uploads the note with a target the server files it under.
+- The glance no longer shows notes as waiting after the background has uploaded them: it now redraws when the upload finishes.
 
 ## [1.0.0] - 2026-11-30
 - First public release.

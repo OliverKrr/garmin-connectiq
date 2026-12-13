@@ -69,11 +69,13 @@ class NotesApp extends Application.AppBase {
         return [new UploadService()];
     }
 
+    // Runs in whichever process is up when the background exits: the app or, in Glance Launch
+    // Mode, the glance. Both redraw from Storage, which the background has just changed.
     function onBackgroundData(data as Application.PersistableType) as Void {
         if (_notes != null && data instanceof String) {
             (_notes as Notes).status = "bg: " + data;
-            WatchUi.requestUpdate();
         }
+        WatchUi.requestUpdate();
     }
 
     function onSettingsChanged() as Void {
