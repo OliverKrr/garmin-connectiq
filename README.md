@@ -9,6 +9,7 @@ own `CHANGELOG.md`, and its Store listing files in `store/`.
 | <img src="apps/run-cockpit/store/cover.png" width="80" alt=""> | **[Run Cockpit](apps/run-cockpit)** — a full-screen running page: pace or power coloured by zone, HR with a fractional zone, live time-in-zone, terrain-adaptive GAP or power on climbs | Data field | [Public](https://apps.garmin.com/apps/6eef6c69-8051-43f7-b2e2-db88d8d5d76c) + beta |
 | <img src="apps/sauna-cockpit/store/cover.png" width="80" alt=""> | **[Sauna Cockpit](apps/sauna-cockpit)** — sauna rounds: phase countdown, HR and watch-temperature alerts, round stats, session history | Watch app | [Public](https://apps.garmin.com/apps/c5f36f7b-e69a-4011-b20f-05c4dcfb1681) + beta |
 | <img src="apps/voice-notes/store/cover.png" width="80" alt=""> | **[Voice Notes](apps/voice-notes)** — records voice notes and uploads them to a self-hosted [voice-notes](https://github.com/OliverKrr/voice-notes) server for transcription | Watch app | [Public](https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479) + beta |
+| <img src="apps/coach-glance/resources/drawables/launcher_icon.svg" width="80" alt=""> | **[Coach Glance](apps/coach-glance)** — your coach's daily note from Intervals.icu (status, workout range from floor to ceiling, why) and the load numbers Garmin does not show; talk back through Voice Notes | Watch app | Beta |
 
 ## Repository layout
 

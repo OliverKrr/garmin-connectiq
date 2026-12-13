@@ -1,0 +1,14 @@
+<settings>
+    <setting propertyKey="@Properties.apiKey" title="@Strings.SetApiKey">
+        <settingConfig type="alphaNumeric" />
+    </setting>
+    <setting propertyKey="@Properties.athleteId" title="@Strings.SetAthleteId">
+        <settingConfig type="alphaNumeric" />
+    </setting>
+    <setting propertyKey="@Properties.refreshMin" title="@Strings.SetRefreshMin">
+        <settingConfig type="numeric" min="15" max="240" />
+    </setting>
+    <setting propertyKey="@Properties.notify" title="@Strings.SetNotify">
+        <settingConfig type="boolean" />
+    </setting>
+</settings>

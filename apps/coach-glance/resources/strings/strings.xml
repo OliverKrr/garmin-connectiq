@@ -1,0 +1,10 @@
+<strings>
+    <string id="AppName">Coach Glance</string>
+    <string id="AppNameBeta">Coach Glance (Beta)</string>
+    <string id="CompName">Form</string>
+    <string id="CompShort">FORM</string>
+    <string id="SetApiKey">Intervals.icu API key (Settings, Developer)</string>
+    <string id="SetAthleteId">Athlete id (0 = the key's owner)</string>
+    <string id="SetRefreshMin">Background refresh, minutes</string>
+    <string id="SetNotify">Notify when the coach note changes</string>
+</strings>

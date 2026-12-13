@@ -1,0 +1,112 @@
+import Toybox.Application;
+import Toybox.Communications;
+import Toybox.Lang;
+import Toybox.StringUtil;
+import Toybox.Time;
+
+// Two small Intervals.icu requests, wellness for the last 42 days and the calendar for today and
+// tomorrow, both narrowed with `fields`, then one compact feed in Storage. Used by the
+// background service and by the app when it opens.
+(:background)
+class Fetcher {
+    private const BASE = "https://intervals.icu/api/v1/athlete/";
+    private var _done as Method(ok as Boolean, msg as String) as Void;
+    private var _days as Array<String>;
+    private var _wellness as Dictionary?;
+
+    function initialize(done as Method(ok as Boolean, msg as String) as Void) {
+        _done = done;
+        _days = Feed.days();
+    }
+
+    function start() as Void {
+        if ("demo".equals(Application.Properties.getValue("apiKey"))) {
+            Feed.save(Demo.feed());
+            finish(true, "ok");
+            return;
+        }
+        var opts = options();
+        if (opts == null) {
+            finish(false, "no API key: set it in Garmin Connect");
+            return;
+        }
+        Communications.makeWebRequest(BASE + athlete() + "/wellness", {
+            "oldest" => _days[0],
+            "newest" => _days[_days.size() - 1],
+            "fields" => "id,ctl,atl,rampRate,hrv,restingHR"
+        }, opts, method(:onWellness));
+    }
+
+    function onWellness(code as Number, data as Dictionary or String or Null) as Void {
+        var recs = data as Object;
+        if (code != 200 || !(recs instanceof Array)) {
+            finish(false, explain("wellness", code));
+            return;
+        }
+        _wellness = Feed.compactWellness(recs, _days);
+        Communications.makeWebRequest(BASE + athlete() + "/events", {
+            "oldest" => Feed.day(0),
+            "newest" => Feed.day(1),
+            "category" => "NOTE,WORKOUT",
+            "fields" => "category,name,description,start_date_local,moving_time,external_id"
+        }, options(), method(:onEvents));
+    }
+
+    function onEvents(code as Number, data as Dictionary or String or Null) as Void {
+        var events = data as Object;
+        if (code != 200 || !(events instanceof Array)) {
+            finish(false, explain("calendar", code));
+            return;
+        }
+        var today = Feed.day(0);
+        var tomorrow = Feed.day(1);
+        var f = _wellness as Dictionary;
+        f["t"] = Time.now().value();
+        f["d"] = today;
+        f["n0"] = Note.pick(events, today);
+        f["n1"] = Note.pick(events, tomorrow);
+        f["w0"] = Note.workouts(events, today);
+        f["w1"] = Note.workouts(events, tomorrow);
+        Feed.save(f);
+        finish(true, "ok");
+    }
+
+    private function finish(ok as Boolean, msg as String) as Void {
+        Feed.setStatus(msg);
+        _done.invoke(ok, msg);
+    }
+
+    private function explain(what as String, code as Number) as String {
+        if (code == 401 || code == 403) {
+            return "key refused (" + code + ")";
+        }
+        if (code == 429) {
+            return "rate limited, later";
+        }
+        if (code == Communications.BLE_CONNECTION_UNAVAILABLE) {
+            return "no phone connection";
+        }
+        return what + " failed (" + code + ")";
+    }
+
+    private function athlete() as String {
+        var a = Application.Properties.getValue("athleteId");
+        return a instanceof String && a.length() > 0 ? a : "0";
+    }
+
+    private function options() as Dictionary? {
+        var key = Application.Properties.getValue("apiKey");
+        if (!(key instanceof String) || key.length() == 0) {
+            return null;
+        }
+        var b64 = StringUtil.convertEncodedString("API_KEY:" + key, {
+            :fromRepresentation => StringUtil.REPRESENTATION_STRING_PLAIN_TEXT,
+            :toRepresentation => StringUtil.REPRESENTATION_STRING_BASE64
+        });
+        return {
+            :method => Communications.HTTP_REQUEST_METHOD_GET,
+            :headers => {"Authorization" => "Basic " + b64},
+            :responseType => Communications.HTTP_RESPONSE_CONTENT_TYPE_JSON
+        };
+    }
+}

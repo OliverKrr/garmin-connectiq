@@ -142,3 +142,10 @@ The **beta listing** was created on 2026-11-02 with the "Beta App" option (app i
 bullet: the Store renders every line break as a new paragraph. `screenshots/01` to `04` are VM
 simulator captures (fenix 9 Pro 51 mm) of a real recording uploaded to a local mock of the server
 API; `05-notes-page.png` is the server's notes page rendered from its own code with example notes.
+
+# Coach Glance
+
+Beta only so far: app id in `apps/coach-glance/store/beta-app-id`, the listing not created yet
+(the first upload registers it, see "A new app's first listings"). The public listing waits for
+real use; it needs a cover, hero and screenshots (`store/` has none yet; `just screenshot
+coach-glance` with the API key `demo` shows the sample feed).
