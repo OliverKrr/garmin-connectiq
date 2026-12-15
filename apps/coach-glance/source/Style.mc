@@ -52,6 +52,18 @@ module Style {
         return n > 0 ? "+" + n : n.toString();
     }
 
+    // Shortens a line with an ellipsis until it fits the width.
+    function fit(dc as Graphics.Dc, s as String, font as Graphics.FontType, w as Number) as String {
+        if (dc.getTextWidthInPixels(s, font) <= w) {
+            return s;
+        }
+        var n = s.length();
+        while (n > 1 && dc.getTextWidthInPixels((s.substring(0, n) as String) + "…", font) > w) {
+            n--;
+        }
+        return (s.substring(0, n) as String) + "…";
+    }
+
     // Lines for one or two series in a box; -1 values are gaps. Both share one scale.
     function lines(dc as Graphics.Dc, x as Number, y as Number, w as Number, h as Number,
             series as Array, colors as Array<Number>, widths as Array<Number>, from as Number) as Void {

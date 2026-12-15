@@ -40,10 +40,9 @@ module Publish {
         var now = {} as Dictionary;
         var title = null;
         var note = null;
-        var labels = ["n0", "n1"];
-        var dates = [f["d"], Feed.day(1)];
+        var dates = [Feed.day(0), Feed.day(1)];
         for (var i = 0; i < 2; i++) {
-            var n = f[labels[i]] as Dictionary?;
+            var n = Feed.dayOf(f, i)[0] as Dictionary?;
             var fp = Note.fingerprint(n);
             now[dates[i]] = fp;
             if (title == null && n != null && fp.length() > 0 && !fp.equals(old[dates[i]])) {

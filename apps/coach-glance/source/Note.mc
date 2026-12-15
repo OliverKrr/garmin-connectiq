@@ -11,7 +11,7 @@ import Toybox.Lang;
 //
 // Any coach can write it; a note without keys still shows as headline plus text. This format is
 // the app's public contract (README, "The coach note").
-(:background, :glance)
+(:background)
 module Note {
     const MAX_BODY = 420;
     const MAX_FIELD = 120;

@@ -9,24 +9,27 @@ write an Intervals.icu calendar note can drive it.
 It reads Intervals.icu only, with your own API key, and writes nothing there. A note to the coach
 goes through the [Voice Notes](../voice-notes) app (see "Talk to coach").
 
-## Pages
+## Screens
 
-UP and DOWN (or swipes) step through the pages; the dots on the right say where you are.
+**The week** is the start screen: six weeks of fitness (blue) and fatigue (purple), today's
+fitness, fatigue and form, ramp rate, HRV 7-day mean (28-day mean) and resting HR, and the coming
+seven days as a row of dots. A dot takes the colour of that day's coach note (green go, amber
+caution, red back off), grey for a day with only a note without status or a planned workout, dark
+for nothing. UP and DOWN (or swipes) move the ring from day to day, and the chosen day's headline
+shows below. From 18:00 the ring starts on tomorrow.
 
-| Page | Shows |
-| --- | --- |
-| Today | The note's status pill, headline and text. When it does not fit, the footer says `START: read all` |
-| Workout range | FLOOR, PLAN and CEILING, each with a dose bar, under the planned workout's name and length |
-| Tomorrow | Tomorrow's note, only when there is one or a workout is planned |
-| Load | Six weeks of fitness (blue) and fatigue (purple), form as bars below, today's values, ramp rate, HRV 7-day mean (28-day mean) and resting HR |
+**A day** opens with START, or a tap (a tap on a dot picks that day first): the status, the
+headline, FLOOR, PLAN and CEILING, then the note's text, or the planned workout when there is no
+note. Each line is wrapped to the width the round screen has at its height, and the text comes in
+whole screens: UP, DOWN, swipes, START or a tap turn a screen, and past the last screen comes the
+next day. BACK or a swipe right returns to the week.
 
-START or a tap on Today, Workout range or Tomorrow opens the whole note in a reader that scrolls
-with UP and DOWN; BACK or START returns. On Load, START opens the menu. MENU (hold UP) always
-opens it: **Talk to coach** (only when Voice Notes is installed) and **Refresh**.
+MENU (hold UP) opens **Talk to coach** (only when Voice Notes is installed) and **Refresh**.
 
-The glance in the widget loop shows a status dot, form in its zone colour, a 14-day form sparkline
-and today's headline. The app also publishes form as a complication ("Form") for watch faces that
-show one.
+The glance in the widget loop shows a status dot, form in its zone colour, a 14-day sparkline and
+today's headline, from 18:00 tomorrow's. It reads a small summary stored with each refresh, not
+the whole week, so it draws without delay. The app also publishes form as a complication ("Form")
+for watch faces that show one.
 
 ## Settings (phone app)
 
@@ -38,14 +41,15 @@ show one.
 | Notify on new coach note | on | A notification when today's or tomorrow's note changes |
 
 The app refreshes in the background at that interval and whenever it opens on data older than
-ten minutes. Each refresh makes two requests (wellness for 42 days, events for today and tomorrow),
-far below Intervals.icu's limits. The first refresh after installing records the notes without
+ten minutes. Each refresh makes three requests (wellness for 42 days, the coming week's notes,
+the coming week's planned workouts without their text), far below Intervals.icu's limits. The first refresh after installing records the notes without
 notifying.
 
 ## The coach note
 
 The coach writes one Intervals.icu calendar event per day in the **NOTE** category. Its name is the
-headline. Its description may start with key lines, followed by free text:
+headline. A note may sit on any of the coming seven days, so a coach can sketch the week ahead
+and refine each day as it comes. Its description may start with key lines, followed by free text:
 
 ```
 status: amber
@@ -56,10 +60,10 @@ HRV slightly under your average, resting HR normal. Run the session;
 if your legs feel heavy after the warm-up, take the floor.
 ```
 
-- `status` is `green`, `amber` or `red` (also `go`, `caution`, `stop`, and the German `grün`,
-  `gelb`, `rot`); without it the pill reads NOTE.
-- `floor`, `plan`, `ceiling` fill the Workout range page. Without `plan` it shows the planned
-  workout from the calendar.
+- `status` is `green`, `amber` or `red` (also `yellow` and the German `grün`, `gelb`, `rot`);
+  without it there is no pill and the day's dot is grey.
+- `floor`, `plan`, `ceiling` are the day's range. Without them the day shows the planned workout
+  from the calendar.
 - Every key is optional; a note with none is headline plus text. Text is cut at 420 characters,
   key lines at 120, the headline at 80.
 - With several notes on a day, the app takes the one whose external id starts with `coach-watch-`,

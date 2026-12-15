@@ -11,8 +11,12 @@ class NotesGlance extends WatchUi.GlanceView {
     }
 
     function onUpdate(dc as Graphics.Dc) as Void {
-        var q = Queue.count();
-        var all = Queue.notes().size();
+        var c = Queue.counts();
+        if (c == null) {
+            c = [Queue.count(), Queue.notes().size()];
+        }
+        var q = c[0];
+        var all = c[1];
         var line = q > 0 ? q + " waiting" : (all > 0 ? "all uploaded, " + all + " on watch" : "START to record");
         var h = dc.getHeight();
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);

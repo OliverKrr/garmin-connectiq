@@ -1,10 +1,8 @@
-Your coach's note for today and the load numbers Garmin does not show, on the watch: fitness, fatigue and form from Intervals.icu, HRV against its baseline, and a workout range from floor to ceiling. Open source: https://github.com/OliverKrr/garmin-connectiq
+Your coach's notes for the week and the load numbers Garmin does not show, on the watch: fitness, fatigue and form from Intervals.icu, HRV against its baseline, and a workout range from floor to ceiling. Open source: https://github.com/OliverKrr/garmin-connectiq
 It reads your Intervals.icu account with your own API key (Intervals.icu, Settings, Developer Settings) and writes nothing. Enter the key in the app settings (Connect IQ app on the phone); the key demo shows sample data.
-PAGES
-- Today: the coach's note with a go, caution or back-off status, a headline and a few lines of why. START opens the whole note.
-- Workout range: floor, plan and ceiling for today's session.
-- Tomorrow: tomorrow's note, when there is one.
-- Load: six weeks of fitness and fatigue, form, ramp rate, HRV and resting HR.
+SCREENS
+- The week: six weeks of fitness and fatigue, form, ramp rate, HRV and resting HR, and the coming seven days as dots in the colour of each day's coach note. From 18:00 it starts on tomorrow.
+- A day: go, caution or back-off status, headline, floor, plan and ceiling, and the coach's text, wrapped to the round screen and turned a screen at a time.
 - A glance with form and today's headline, and a Form complication for watch faces.
 THE COACH NOTE
 A calendar event in the NOTE category on Intervals.icu. Its name is the headline; its description may start with the lines status: green, amber or red; floor:; plan:; ceiling:; followed by free text. Anyone or anything that can write such a note can coach you through this app.

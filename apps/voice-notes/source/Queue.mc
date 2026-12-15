@@ -14,6 +14,7 @@ import Toybox.Time;
 module Queue {
     const KEY = "q";
     const CURRENT = "cur";
+    const COUNTS = "qc";
     // Background retry interval while notes wait: the retryMin setting, at least the platform's
     // 5 minutes.
     function retrySeconds() as Number {
@@ -29,6 +30,18 @@ module Queue {
 
     function save(q as Array<Dictionary>) as Void {
         Application.Storage.setValue(KEY, q as Array<Application.PropertyValueType>);
+        var waiting = 0;
+        for (var i = 0; i < q.size(); i++) {
+            if (!isUploaded(q[i])) { waiting++; }
+        }
+        Application.Storage.setValue(COUNTS, [waiting, q.size()]);
+    }
+
+    // [waiting, on watch] as the last save left them, for the glance: reading two numbers is
+    // quicker than loading the whole list. Null until the first save after an update.
+    function counts() as Array<Number>? {
+        var c = Application.Storage.getValue(COUNTS);
+        return c instanceof Array && c.size() == 2 ? c as Array<Number> : null;
     }
 
     function isUploaded(note as Dictionary) as Boolean {

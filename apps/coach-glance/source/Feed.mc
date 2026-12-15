@@ -3,26 +3,55 @@ import Toybox.Lang;
 import Toybox.Time;
 import Toybox.Time.Gregorian;
 
-// The compact feed the background service writes to Storage and every view reads:
+// The compact feed the fetch writes to Storage and the app's views read:
+//   "v"   format version (VERSION); an older feed counts as missing
 //   "t"   fetched at, epoch seconds          "d"  the local day it was fetched for, YYYY-MM-DD
 //   "ctl" "atl" "hrv" "rhr"  one Number per day, oldest first, -1 where Intervals has no value
 //   "ramp" ramp rate (Float) or null
-//   "n0" "n1"  the coach note of today / tomorrow (Note.parse) or null
-//   "w0" "w1"  planned workouts of today / tomorrow (Note.workouts)
-// It stays well under the 8 KB a background process may hand over.
-(:background, :glance)
+//   "n"   WEEK coach notes, today first (Note.parse or null)
+//   "w"   WEEK lists of planned workouts, today first (Note.workouts)
+// The glance never reads it: it reads the few values in Summary (key "g").
+(:background)
 module Feed {
     const DAYS = 42;
+    const WEEK = 7;
+    const VERSION = 2;
     const KEY = "feed";
     const STATUS_KEY = "status";
 
     function load() as Dictionary? {
         var f = Application.Storage.getValue(KEY);
-        return f instanceof Dictionary ? f : null;
+        return f instanceof Dictionary && f["v"] == VERSION ? f : null;
     }
 
     function save(f as Dictionary) as Void {
+        f["v"] = VERSION;
         Application.Storage.setValue(KEY, f as Dictionary<Application.PropertyKeyType, Application.PropertyValueType>);
+        Summary.save(f);
+    }
+
+    // How many days old the feed is (0 = fetched today), or -1 when older than a week.
+    function age(f as Dictionary) as Number {
+        for (var k = 0; k < WEEK; k++) {
+            if (day(-k).equals(f["d"])) {
+                return k;
+            }
+        }
+        return -1;
+    }
+
+    // The note and workouts of today + offset, as [note or null, workouts], from a feed that may
+    // be a day or two old.
+    function dayOf(f as Dictionary, offset as Number) as Array {
+        var k = age(f);
+        var i = offset + k;
+        var ns = f["n"];
+        var ws = f["w"];
+        if (k < 0 || i < 0 || !(ns instanceof Array) || i >= ns.size()) {
+            return [null, []];
+        }
+        var wo = ws instanceof Array && i < ws.size() ? ws[i] : [];
+        return [ns[i], wo];
     }
 
     // The last fetch's outcome for the views: "ok" or a short error.
@@ -127,6 +156,15 @@ module Feed {
         return g.year.format("%04d") + "-" + (g.month as Number).format("%02d") + "-" + g.day.format("%02d");
     }
 
+    // WEEK days from today on.
+    function week() as Array<String> {
+        var out = new [WEEK] as Array<String>;
+        for (var i = 0; i < WEEK; i++) {
+            out[i] = day(i);
+        }
+        return out;
+    }
+
     // The last DAYS days, oldest first, ending today.
     function days() as Array<String> {
         var out = new [DAYS] as Array<String>;
@@ -134,5 +172,41 @@ module Feed {
             out[i] = day(i - DAYS + 1);
         }
         return out;
+    }
+}
+
+// The few values the glance draws, kept apart from the feed so the glance loads neither the feed
+// nor the code that parses it: it starts faster in the widget loop.
+//   "f" form or null   "c" "a" fitness and fatigue of the last 14 days
+//   "s0" "s1" status of today / tomorrow   "l0" "l1" their one-line summary
+(:background)
+module Summary {
+    const KEY = "g";
+
+    function save(f as Dictionary) as Void {
+        Application.Storage.setValue(KEY, build(f) as Dictionary<Application.PropertyKeyType, Application.PropertyValueType>);
+    }
+
+    function build(f as Dictionary) as Dictionary {
+        var g = {"f" => Feed.form(f), "c" => tail(f["ctl"], 14), "a" => tail(f["atl"], 14)} as Dictionary;
+        for (var i = 0; i < 2; i++) {
+            var d = Feed.dayOf(f, i);
+            var n = d[0] as Dictionary?;
+            var line = n != null ? Note.str(n["h"]) : "";
+            if (line.length() == 0) {
+                var wo = d[1] as Array;
+                line = wo.size() > 0 ? wo[0] as String : (i == 0 ? "no note today" : "");
+            }
+            g["s" + i] = n != null ? n["s"] : null;
+            g["l" + i] = line;
+        }
+        return g;
+    }
+
+    function tail(a, n as Number) as Array {
+        if (!(a instanceof Array)) {
+            return [];
+        }
+        return a.size() <= n ? a : a.slice(a.size() - n, null);
     }
 }

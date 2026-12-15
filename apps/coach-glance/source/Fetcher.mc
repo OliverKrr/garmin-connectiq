@@ -4,15 +4,18 @@ import Toybox.Lang;
 import Toybox.StringUtil;
 import Toybox.Time;
 
-// Two small Intervals.icu requests, wellness for the last 42 days and the calendar for today and
-// tomorrow, both narrowed with `fields`, then one compact feed in Storage. Used by the
-// background service and by the app when it opens.
+// Three small Intervals.icu requests, each narrowed with `fields`: wellness for the last 42 days,
+// the coach notes of the coming week (with their text), and the planned workouts of that week
+// (without their text: a structured workout's description runs long, and the background has
+// little memory). Then one compact feed in Storage. Used by the background service and by the
+// app when it opens.
 (:background)
 class Fetcher {
     private const BASE = "https://intervals.icu/api/v1/athlete/";
     private var _done as Method(ok as Boolean, msg as String) as Void;
     private var _days as Array<String>;
     private var _wellness as Dictionary?;
+    private var _notes as Array?;
 
     function initialize(done as Method(ok as Boolean, msg as String) as Void) {
         _done = done;
@@ -44,31 +47,53 @@ class Fetcher {
             return;
         }
         _wellness = Feed.compactWellness(recs, _days);
-        Communications.makeWebRequest(BASE + athlete() + "/events", {
-            "oldest" => Feed.day(0),
-            "newest" => Feed.day(1),
-            "category" => "NOTE,WORKOUT",
-            "fields" => "category,name,description,start_date_local,moving_time,external_id"
-        }, options(), method(:onEvents));
+        calendar("NOTE", "category,name,description,start_date_local,external_id", method(:onNotes));
     }
 
-    function onEvents(code as Number, data as Dictionary or String or Null) as Void {
+    function onNotes(code as Number, data as Dictionary or String or Null) as Void {
         var events = data as Object;
         if (code != 200 || !(events instanceof Array)) {
             finish(false, explain("calendar", code));
             return;
         }
-        var today = Feed.day(0);
-        var tomorrow = Feed.day(1);
+        var week = Feed.week();
+        var notes = new [week.size()] as Array;
+        for (var i = 0; i < week.size(); i++) {
+            notes[i] = Note.pick(events, week[i]);
+        }
+        _notes = notes;
+        calendar("WORKOUT", "category,name,start_date_local,moving_time", method(:onWorkouts));
+    }
+
+    function onWorkouts(code as Number, data as Dictionary or String or Null) as Void {
+        var events = data as Object;
+        if (code != 200 || !(events instanceof Array)) {
+            finish(false, explain("calendar", code));
+            return;
+        }
+        var week = Feed.week();
+        var wos = new [week.size()] as Array;
+        for (var i = 0; i < week.size(); i++) {
+            wos[i] = Note.workouts(events, week[i]);
+        }
         var f = _wellness as Dictionary;
         f["t"] = Time.now().value();
-        f["d"] = today;
-        f["n0"] = Note.pick(events, today);
-        f["n1"] = Note.pick(events, tomorrow);
-        f["w0"] = Note.workouts(events, today);
-        f["w1"] = Note.workouts(events, tomorrow);
+        f["d"] = week[0];
+        f["n"] = _notes;
+        f["w"] = wos;
+        _wellness = null;
+        _notes = null;
         Feed.save(f);
         finish(true, "ok");
+    }
+
+    private function calendar(category as String, fields as String, done as Method) as Void {
+        Communications.makeWebRequest(BASE + athlete() + "/events", {
+            "oldest" => Feed.day(0),
+            "newest" => Feed.day(Feed.WEEK - 1),
+            "category" => category,
+            "fields" => fields
+        }, options(), done);
     }
 
     private function finish(ok as Boolean, msg as String) as Void {

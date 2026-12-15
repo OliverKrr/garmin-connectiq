@@ -2,8 +2,9 @@ import Toybox.Lang;
 import Toybox.System;
 import Toybox.WatchUi;
 
-// UP/DOWN (or swipes) step through the pages. START or a tap opens the whole note on a note page
-// and the menu elsewhere; MENU (hold UP) always opens the menu.
+// On the week: UP/DOWN (or swipes) move the ring from day to day, START opens the day, a tap on a
+// dot picks that day and a tap elsewhere opens the chosen one. MENU (hold UP) opens the menu, as
+// START does while there is no data yet.
 class CoachDelegate extends WatchUi.BehaviorDelegate {
     private var _view as CoachView;
 
@@ -23,13 +24,23 @@ class CoachDelegate extends WatchUi.BehaviorDelegate {
     }
 
     function onSelect() as Boolean {
-        var n = _view.noteOnScreen();
-        if (n == null) {
+        if (!_view.hasFeed()) {
             return onMenu();
         }
-        var reader = new NoteReader(n[0] as String, n[1] as Dictionary);
-        WatchUi.pushView(reader, new NoteReaderDelegate(reader), WatchUi.SLIDE_LEFT);
+        var day = new DayView(_view, _view.day);
+        WatchUi.pushView(day, new DayDelegate(day), WatchUi.SLIDE_LEFT);
         return true;
+    }
+
+    function onTap(evt as WatchUi.ClickEvent) as Boolean {
+        var xy = evt.getCoordinates();
+        var i = _view.dayAt(xy[0], xy[1]);
+        if (i >= 0 && i != _view.day) {
+            _view.day = i;
+            WatchUi.requestUpdate();
+            return true;
+        }
+        return onSelect();
     }
 
     function onMenu() as Boolean {

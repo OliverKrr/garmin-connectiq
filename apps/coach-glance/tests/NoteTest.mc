@@ -77,3 +77,35 @@ function note_fingerprintChangesWithText(logger as Test.Logger) as Boolean {
     var b = Note.parse("A", "status: green\ny");
     return !Note.fingerprint(a).equals(Note.fingerprint(b)) && Note.fingerprint(null).equals("");
 }
+
+(:test)
+function feed_dayOfShiftsAnOldFeed(logger as Test.Logger) as Boolean {
+    var f = {"d" => Feed.day(-1), "n" => [{"h" => "Y"}, {"h" => "T"}, null], "w" => [[], ["Run"], []]};
+    var today = Feed.dayOf(f, 0);
+    var tomorrow = Feed.dayOf(f, 1);
+    var past = Feed.dayOf(f, 5);
+    var old = Feed.dayOf({"d" => "2000-01-01", "n" => [{"h" => "x"}]}, 0);
+    return Feed.age(f) == 1 && "T".equals((today[0] as Dictionary)["h"]) && (today[1] as Array).size() == 1
+        && tomorrow[0] == null && past[0] == null && old[0] == null;
+}
+
+(:test)
+function summary_keepsWhatTheGlanceDraws(logger as Test.Logger) as Boolean {
+    var ctl = [] as Array<Number>;
+    for (var i = 0; i < 20; i++) { ctl.add(50 + i); }
+    var f = {"d" => Feed.day(0), "ctl" => ctl, "atl" => ctl, "n" => [Note.parse("Tempo", "status: amber"), null],
+        "w" => [[], ["Long run · 100'"]]};
+    var g = Summary.build(f);
+    logger.debug(g.toString());
+    return g["f"] == 0 && (g["c"] as Array).size() == 14 && (g["c"] as Array)[0] == 56
+        && "amber".equals(g["s0"]) && "Tempo".equals(g["l0"]) && g["s1"] == null && "Long run · 100'".equals(g["l1"]);
+}
+
+(:test)
+function round_widthIsWidestMidScreen(logger as Test.Logger) as Boolean {
+    var mid = Round.width(466, 466, 218, 30);
+    var top = Round.width(466, 466, 60, 30);
+    var off = Round.width(466, 466, -5, 30);
+    logger.debug(mid + " " + top);
+    return mid > 460 && top < 330 && top > 250 && off == 0;
+}

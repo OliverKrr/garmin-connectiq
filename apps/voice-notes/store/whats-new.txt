@@ -1,3 +1,6 @@
+Version 1.1.1 - 2026-12-15
+- The glance reads two stored counts instead of the whole list of notes, so it shows sooner in the widget loop.
+
 Version 1.1.0 - 2026-12-13
 - Another app can open Voice Notes addressed to someone (Coach Glance's Talk to coach): it starts recording at once, shows "for coach", and uploads the note with a target the server files it under.
 - The glance no longer shows notes as waiting after the background has uploaded them: it now redraws when the upload finishes.

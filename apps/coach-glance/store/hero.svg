@@ -7,14 +7,14 @@
     <circle cx="51" cy="49" r="5.6" fill="#4CD964"/>
   </g>
   <text x="70" y="330" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="68" font-weight="700" fill="#FFFFFF">Coach Glance</text>
-  <text x="70" y="395" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" fill="#B8C2D0">Your coach's note for today,</text>
+  <text x="70" y="395" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" fill="#B8C2D0">Your coach's notes for the week,</text>
   <text x="70" y="437" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" fill="#B8C2D0">a workout range from floor to ceiling,</text>
   <text x="70" y="479" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" fill="#B8C2D0">and the load Garmin does not show.</text>
   <text x="70" y="560" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" fill="#3FA9F5">Reads Intervals.icu · open source</text>
   <defs>
     <clipPath id="c"><circle cx="0" cy="0" r="160"/></clipPath>
   </defs>
-  <g transform="translate(830,230)"><circle r="172" fill="#1C1C1E"/><g clip-path="url(#c)"><image x="-160" y="-160" width="320" height="320" xlink:href="screenshots/01-today.png"/></g></g>
-  <g transform="translate(1210,230)"><circle r="172" fill="#1C1C1E"/><g clip-path="url(#c)"><image x="-160" y="-160" width="320" height="320" xlink:href="screenshots/02-range.png"/></g></g>
-  <g transform="translate(1020,520)"><circle r="172" fill="#1C1C1E"/><g clip-path="url(#c)"><image x="-160" y="-160" width="320" height="320" xlink:href="screenshots/03-load.png"/></g></g>
+  <g transform="translate(830,230)"><circle r="172" fill="#1C1C1E"/><g clip-path="url(#c)"><image x="-160" y="-160" width="320" height="320" xlink:href="screenshots/01-week.png"/></g></g>
+  <g transform="translate(1210,230)"><circle r="172" fill="#1C1C1E"/><g clip-path="url(#c)"><image x="-160" y="-160" width="320" height="320" xlink:href="screenshots/02-today.png"/></g></g>
+  <g transform="translate(1020,520)"><circle r="172" fill="#1C1C1E"/><g clip-path="url(#c)"><image x="-160" y="-160" width="320" height="320" xlink:href="screenshots/03-tomorrow.png"/></g></g>
 </svg>

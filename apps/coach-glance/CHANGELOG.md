@@ -4,6 +4,12 @@ Coach Glance, versioned by [SemVer](https://semver.org/). Released through a pri
 first. `just package-beta coach-glance` regenerates the beta listing's What's New
 (`store/whats-new.txt`) from the released history below, so keep entries short and plain ASCII.
 
+## [0.2.0] - 2026-12-15
+- New start screen: the load chart and numbers with the coming week as dots coloured by each day's coach note. UP and DOWN pick a day; from 18:00 it starts on tomorrow.
+- One screen per day: status, headline, floor, plan, ceiling and the note's text, wrapped to the round screen and turned a whole screen per swipe, button or tap. A tap no longer closes the text by accident.
+- Notes and planned workouts for seven days instead of two.
+- The glance reads a small summary instead of the whole feed, so it shows sooner in the widget loop; from 18:00 it shows tomorrow's headline.
+
 ## [0.1.0] - 2026-12-13
 - First beta: Today, Workout range, Tomorrow and Load pages, a reader for the whole note, a glance and a Form complication.
 - Reads Intervals.icu with your API key: fitness, fatigue, form, ramp, HRV, resting HR, and the day's NOTE event with status, floor, plan and ceiling.
