@@ -62,7 +62,7 @@ class Fetcher {
             notes[i] = Note.pick(events, week[i]);
         }
         _notes = notes;
-        calendar("WORKOUT", "category,name,start_date_local,moving_time", method(:onWorkouts));
+        calendar("WORKOUT", "category,name,type,start_date_local,moving_time,icu_training_load", method(:onWorkouts));
     }
 
     function onWorkouts(code as Number, data as Dictionary or String or Null) as Void {
@@ -73,14 +73,17 @@ class Fetcher {
         }
         var week = Feed.week();
         var wos = new [week.size()] as Array;
+        var kinds = new [week.size()] as Array;
         for (var i = 0; i < week.size(); i++) {
             wos[i] = Note.workouts(events, week[i]);
+            kinds[i] = Note.kind(events, week[i]);
         }
         var f = _wellness as Dictionary;
         f["t"] = Time.now().value();
         f["d"] = week[0];
         f["n"] = _notes;
         f["w"] = wos;
+        f["x"] = kinds;
         _wellness = null;
         _notes = null;
         Feed.save(f);

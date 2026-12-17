@@ -10,12 +10,13 @@ import Toybox.Time.Gregorian;
 //   "ramp" ramp rate (Float) or null
 //   "n"   WEEK coach notes, today first (Note.parse or null)
 //   "w"   WEEK lists of planned workouts, today first (Note.workouts)
+//   "x"   WEEK [sport, load] pairs of those workouts, today first (Note.kind)
 // The glance never reads it: it reads the few values in Summary (key "g").
 (:background)
 module Feed {
     const DAYS = 42;
     const WEEK = 7;
-    const VERSION = 2;
+    const VERSION = 3;
     const KEY = "feed";
     const STATUS_KEY = "status";
 
@@ -40,18 +41,20 @@ module Feed {
         return -1;
     }
 
-    // The note and workouts of today + offset, as [note or null, workouts], from a feed that may
-    // be a day or two old.
+    // The note, workouts and [sport, load] of today + offset, as [note or null, workouts, kind],
+    // from a feed that may be a day or two old.
     function dayOf(f as Dictionary, offset as Number) as Array {
         var k = age(f);
         var i = offset + k;
         var ns = f["n"];
         var ws = f["w"];
+        var xs = f["x"];
         if (k < 0 || i < 0 || !(ns instanceof Array) || i >= ns.size()) {
-            return [null, []];
+            return [null, [], ["", 0]];
         }
         var wo = ws instanceof Array && i < ws.size() ? ws[i] : [];
-        return [ns[i], wo];
+        var x = xs instanceof Array && i < xs.size() && xs[i] instanceof Array ? xs[i] : ["", 0];
+        return [ns[i], wo, x];
     }
 
     // The last fetch's outcome for the views: "ok" or a short error.

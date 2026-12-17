@@ -13,16 +13,18 @@ goes through the [Voice Notes](../voice-notes) app (see "Talk to coach").
 
 **The week** is the start screen: six weeks of fitness (blue) and fatigue (purple), today's
 fitness, fatigue and form, ramp rate, HRV 7-day mean (28-day mean) and resting HR, and the coming
-seven days as a row of dots. A dot takes the colour of that day's coach note (green go, amber
-caution, red back off), grey for a day with only a note without status or a planned workout, dark
-for nothing. UP and DOWN (or swipes) move the ring from day to day, and the chosen day's headline
-shows below. From 18:00 the ring starts on tomorrow.
+seven days as a strip of bars. A bar's height is the day's planned training load and its colour
+the sport of its biggest workout (teal run, blue bike, lilac strength, grey other); a rest day is a
+flat stub. The dot above is the coach note's status (green go, amber caution, red back off),
+hollow for a note without status, absent for no note. UP and DOWN or swipes (up, down, left,
+right) move the frame from day to day, a tap anywhere in a day's column picks it, and the chosen
+day's headline shows below. From 18:00 the frame starts on tomorrow.
 
-**A day** opens with START, or a tap (a tap on a dot picks that day first): the status, the
-headline, FLOOR, PLAN and CEILING, then the note's text, or the planned workout when there is no
+**A day** opens with START, or a tap on the chosen day or above the strip: the status, the
+headline, FLOOR, PLAN and CEILING, the alternatives ("or ..."), then the note's text, or the planned workout when there is no
 note. Each line is wrapped to the width the round screen has at its height, and the text comes in
 whole screens: UP, DOWN, swipes, START or a tap turn a screen, and past the last screen comes the
-next day. BACK or a swipe right returns to the week.
+next day. A swipe left jumps straight to the next day. BACK or a swipe right returns to the week.
 
 MENU (hold UP) opens **Talk to coach** (only when Voice Notes is installed) and **Refresh**.
 
@@ -56,14 +58,19 @@ status: amber
 floor: 30' easy Z2
 plan: 5x1 km @ 4:05, 2' jog
 ceiling: +2 reps, only if RHR < 46
+option: 60' bike Z2 instead
+option: gym 30', upper body
 HRV slightly under your average, resting HR normal. Run the session;
 if your legs feel heavy after the warm-up, take the floor.
 ```
 
 - `status` is `green`, `amber` or `red` (also `yellow` and the German `grün`, `gelb`, `rot`);
   without it there is no pill and the day's dot is grey.
-- `floor`, `plan`, `ceiling` are the day's range. Without them the day shows the planned workout
-  from the calendar.
+- `floor`, `plan`, `ceiling` are the day's range for the planned session, from the least that
+  still counts to the most a good day allows. Without them the day shows the planned workout from
+  the calendar.
+- `option` is an alternative to the plan: another sport or another kind of session. Up to three
+  `option` lines, each cut at 60 characters, show under the range as "or ...".
 - Every key is optional; a note with none is headline plus text. Text is cut at 420 characters,
   key lines at 120, the headline at 80.
 - With several notes on a day, the app takes the one whose external id starts with `coach-watch-`,

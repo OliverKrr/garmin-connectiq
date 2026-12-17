@@ -1,21 +1,24 @@
 import Toybox.Graphics;
 import Toybox.Lang;
+import Toybox.Math;
 import Toybox.System;
 import Toybox.Time;
 import Toybox.Time.Gregorian;
 import Toybox.WatchUi;
 
 // The start screen: six weeks of fitness and fatigue, today's numbers, and the coming week as a
-// row of dots coloured by each day's coach note. UP/DOWN (or a swipe) moves the ring from day to
-// day, START (or a tap) opens the day. From 18:00 the ring starts on tomorrow.
+// strip of bars: height = planned training load, colour = sport, the dot above = the coach note's
+// status. UP/DOWN or a swipe moves the frame from day to day, a tap anywhere on the strip picks a
+// day, START or a tap on the picked day opens it. From 18:00 the frame starts on tomorrow.
 class CoachView extends WatchUi.View {
     var day as Number = 0;
     var syncing as Boolean = false;
     private var _fetcher as Fetcher?;
-    // The strip's geometry, for taps: centre of the first dot, spacing, row y.
+    // The strip's geometry, for taps: centre of the first column, spacing, top and bottom.
     private var _x0 as Number = 0;
     private var _gap as Number = 1;
-    private var _y as Number = 0;
+    private var _top as Number = 0;
+    private var _bottom as Number = 0;
 
     function initialize() {
         View.initialize();
@@ -54,12 +57,14 @@ class CoachView extends WatchUi.View {
         WatchUi.requestUpdate();
     }
 
-    // The day whose dot is nearest to a tap at x, or -1 when the tap is not on the strip.
+    // The day whose column holds a tap, or -1 when the tap is not on the strip. The strip is the
+    // whole band from the status dots to the headline under it, each column as wide as its share,
+    // so a fingertip need not hit a bar.
     function dayAt(x as Number, y as Number) as Number {
-        if (y < _y - _gap || y > _y + _gap) {
+        if (y < _top || y > _bottom) {
             return -1;
         }
-        var i = ((x - _x0 + _gap / 2) / _gap).toNumber();
+        var i = Math.floor((x - _x0 + _gap / 2).toFloat() / _gap).toNumber();
         return i >= 0 && i < Feed.WEEK ? i : -1;
     }
 
@@ -120,27 +125,61 @@ class CoachView extends WatchUi.View {
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
-    // The week strip: one dot per day, its weekday under it, and the chosen day's line below.
+    // The week strip: per day a bar (height = planned load, colour = sport; a stub on a rest day),
+    // the coach note's status as a dot above it, the weekday under it, a frame around the chosen
+    // day, and that day's headline below the strip.
     private function week(dc as Graphics.Dc, f as Dictionary) as Void {
         var w = dc.getWidth();
         var h = dc.getHeight();
         _gap = w * 105 / 1000;
         _x0 = w / 2 - 3 * _gap;
-        _y = h * 70 / 100;
-        var r = w * 26 / 1000 + 1;
+        var base = h * 77 / 100;
+        var tall = h * 9 / 100;
+        var dotY = base - tall - h * 3 / 100;
+        var labelY = base + h * 35 / 1000;
+        var r = w / 110 + 1;
+        var bw = _gap * 55 / 100;
+        _top = dotY - 2 * r - h / 50;
+        _bottom = h * 91 / 100;
+
+        // One scale for the week, at least 60 so a light week does not look heavy.
+        var most = 60;
+        for (var i = 0; i < Feed.WEEK; i++) {
+            var x = (Feed.dayOf(f, i)[2] as Array)[1] as Number;
+            if (x > most) { most = x; }
+        }
         for (var i = 0; i < Feed.WEEK; i++) {
             var d = Feed.dayOf(f, i);
+            var n = d[0] as Dictionary?;
+            var k = d[2] as Array;
+            var load = k[1] as Number;
             var x = _x0 + i * _gap;
-            dc.setColor(dotColor(d), Graphics.COLOR_TRANSPARENT);
-            dc.fillCircle(x, _y, r);
             if (i == day) {
                 dc.setColor(Style.TEXT, Graphics.COLOR_TRANSPARENT);
-                dc.setPenWidth(w / 140 + 1);
-                dc.drawCircle(x, _y, r + w / 70 + 1);
+                dc.setPenWidth(w / 200 + 1);
+                dc.drawRoundedRectangle(x - _gap / 2 + 1, dotY - r - h / 60, _gap - 2,
+                    labelY + h * 3 / 100 - (dotY - r - h / 60), r);
                 dc.setPenWidth(1);
             }
+            if ((d[1] as Array).size() > 0) {
+                var bh = load * tall / most;
+                if (bh < h / 50) { bh = h / 50; }
+                dc.setColor(Style.sportColor(k[0]), Graphics.COLOR_TRANSPARENT);
+                dc.fillRoundedRectangle(x - bw / 2, base - bh, bw, bh, bw / 4);
+            } else {
+                dc.setColor(Style.DIM, Graphics.COLOR_TRANSPARENT);
+                dc.fillRectangle(x - bw / 2, base - h / 120 - 1, bw, h / 120 + 1);
+            }
+            if (n != null) {
+                dc.setColor(n["s"] != null ? Style.statusColor(n["s"]) : Style.GREY, Graphics.COLOR_TRANSPARENT);
+                if (n["s"] != null) {
+                    dc.fillCircle(x, dotY, r);
+                } else {
+                    dc.drawCircle(x, dotY, r);
+                }
+            }
             dc.setColor(i == day ? Style.TEXT : Style.GREY, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(x, _y + r * 2 + h / 40, Graphics.FONT_XTINY, weekday(i).substring(0, 2) as String,
+            dc.drawText(x, labelY, Graphics.FONT_XTINY, weekday(i).substring(0, 2) as String,
                 Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
         }
         var d = Feed.dayOf(f, day);
@@ -150,20 +189,8 @@ class CoachView extends WatchUi.View {
             line = Pages.workoutLine(d[1], "Rest day");
         }
         dc.setColor(Style.TEXT, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 85 / 100, Graphics.FONT_XTINY, Style.fit(dc, line, Graphics.FONT_XTINY, w * 66 / 100),
+        dc.drawText(w / 2, h * 87 / 100, Graphics.FONT_XTINY, Style.fit(dc, line, Graphics.FONT_XTINY, w * 62 / 100),
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-    }
-
-    // The coach's status colour; grey for a day with only a planned workout; dim for nothing.
-    private function dotColor(d as Array) as Number {
-        var n = d[0] as Dictionary?;
-        if (n != null && n["s"] != null) {
-            return Style.statusColor(n["s"]);
-        }
-        if (n != null || (d[1] as Array).size() > 0) {
-            return Style.GREY;
-        }
-        return Style.DIM;
     }
 
     // Short weekday name of today + offset in the watch's language, e.g. "Mon".
@@ -195,7 +222,7 @@ class CoachView extends WatchUi.View {
             text = mins < 1 ? "just now" : (mins < 60 ? mins + " min ago" : (mins / 60) + " h ago");
         }
         dc.setColor(Style.GREY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(dc.getWidth() / 2, dc.getHeight() * 93 / 100, Graphics.FONT_XTINY,
+        dc.drawText(dc.getWidth() / 2, dc.getHeight() * 945 / 1000, Graphics.FONT_XTINY,
             Style.fit(dc, text, Graphics.FONT_XTINY, dc.getWidth() * 50 / 100),
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }

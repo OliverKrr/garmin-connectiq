@@ -1,13 +1,15 @@
 import Toybox.Lang;
 
 // The coach note: one Intervals.icu NOTE event per day. Its name is the headline; its description
-// holds optional keyed lines (status, floor, plan, ceiling) and free text, which is the body.
+// holds optional keyed lines (status, floor, plan, ceiling, option) and free text, which is the body.
 //
 //   status: amber
 //   HRV a bit low, resting HR normal. Run it, but stay at the floor if your legs are heavy.
 //   floor: 30' easy Z2
 //   plan: 5x1 km @ 4:05, 2' jog
 //   ceiling: +2 reps, only if RHR < 46
+//   option: 60' bike Z2
+//   option: gym 30', upper body
 //
 // Any coach can write it; a note without keys still shows as headline plus text. This format is
 // the app's public contract (README, "The coach note").
@@ -15,10 +17,14 @@ import Toybox.Lang;
 module Note {
     const MAX_BODY = 420;
     const MAX_FIELD = 120;
+    // option lines: alternatives to the plan (another sport, another kind of session).
+    const MAX_OPTIONS = 3;
+    const MAX_OPTION = 60;
     // A note written by coachctl carries this external id prefix plus the date.
     const COACH_PREFIX = "coach-watch-";
 
-    // {"h" headline, "s" status (green/amber/red or null), "b" body, "f" floor, "p" plan, "c" ceiling}
+    // {"h" headline, "s" status (green/amber/red or null), "b" body, "f" floor, "p" plan, "c" ceiling,
+    //  "o" options (Array of String, only when there is one)}
     function parse(name as String?, desc as String?) as Dictionary {
         var out = {"h" => clip(trim(name == null ? "" : name), 80)} as Dictionary;
         var body = "";
@@ -33,6 +39,12 @@ module Note {
                 var value = trim(line.substring(line.find(":") + 1, line.length()) as String);
                 if (key.equals("status")) {
                     out["s"] = normStatus(value);
+                } else if (key.equals("option")) {
+                    var opts = (out["o"] == null ? [] : out["o"]) as Array;
+                    if (value.length() > 0 && opts.size() < MAX_OPTIONS) {
+                        opts.add(clip(value, MAX_OPTION));
+                        out["o"] = opts;
+                    }
                 } else {
                     out[key.substring(0, 1)] = clip(value, MAX_FIELD);
                 }
@@ -46,14 +58,15 @@ module Note {
         return out;
     }
 
-    // "status", "floor", "plan" or "ceiling" when the line starts with that key and a colon.
+    // "status", "floor", "plan", "ceiling" or "option" when the line starts with that key and a colon.
     function keyOf(line as String) as String? {
         var colon = line.find(":");
         if (colon == null || colon < 4 || colon > 8) {
             return null;
         }
         var k = trim(line.substring(0, colon) as String).toLower();
-        if (k.equals("status") || k.equals("floor") || k.equals("plan") || k.equals("ceiling")) {
+        if (k.equals("status") || k.equals("floor") || k.equals("plan") || k.equals("ceiling")
+                || k.equals("option")) {
             return k;
         }
         return null;
@@ -111,12 +124,45 @@ module Note {
         return out;
     }
 
-    // A short fingerprint for "did the note change": headline, status and body.
+    // The day's planned training as [sport, load]: the sport of its biggest workout ("R" run,
+    // "B" bike, "S" strength, "O" other, "" none) and the summed Intervals training load.
+    function kind(events as Array, date as String) as Array {
+        var sport = "";
+        var top = -1;
+        var sum = 0;
+        for (var i = 0; i < events.size(); i++) {
+            var e = events[i];
+            if (!(e instanceof Dictionary) || !onDay(e, date) || !"WORKOUT".equals(e["category"])) {
+                continue;
+            }
+            var l = e["icu_training_load"];
+            var load = l instanceof Number ? l : (l instanceof Float || l instanceof Double ? l.toNumber() : 0);
+            sum += load;
+            if (load > top) {
+                top = load;
+                sport = sportOf(e["type"]);
+            }
+        }
+        return [sport, sum];
+    }
+
+    function sportOf(t) as String {
+        if (!(t instanceof String)) {
+            return "O";
+        }
+        if (t.find("Run") != null) { return "R"; }
+        if (t.find("Ride") != null) { return "B"; }
+        if (t.equals("WeightTraining")) { return "S"; }
+        return "O";
+    }
+
+    // A short fingerprint for "did the note change": headline, status, body, plan and options.
     function fingerprint(n as Dictionary?) as String {
         if (n == null) {
             return "";
         }
-        return str(n["h"]) + "|" + str(n["s"]) + "|" + str(n["b"]) + "|" + str(n["p"]);
+        return str(n["h"]) + "|" + str(n["s"]) + "|" + str(n["b"]) + "|" + str(n["p"])
+            + (n["o"] instanceof Array ? "|" + (n["o"] as Array).toString() : "");
     }
 
     function onDay(e as Dictionary, date as String) as Boolean {

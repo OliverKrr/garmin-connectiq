@@ -109,3 +109,27 @@ function round_widthIsWidestMidScreen(logger as Test.Logger) as Boolean {
     logger.debug(mid + " " + top);
     return mid > 460 && top < 330 && top > 250 && off == 0;
 }
+
+(:test)
+function note_optionsRepeatUpToThree(logger as Test.Logger) as Boolean {
+    var n = Note.parse("Lauf 40'", "plan: 40' locker\noption: 60' Rad Z2\nOption: Kraft Heim 25'\noption:\noption: 6x400 m\noption: zu viel");
+    var o = n["o"] as Array;
+    logger.debug(o.toString());
+    var none = Note.parse("x", "plan: y");
+    return o.size() == 3 && "60' Rad Z2".equals(o[0]) && "Kraft Heim 25'".equals(o[1]) && "6x400 m".equals(o[2])
+        && none["o"] == null && "40' locker".equals(n["p"])
+        && !Note.fingerprint(n).equals(Note.fingerprint(Note.parse("Lauf 40'", "plan: 40' locker")));
+}
+
+(:test)
+function note_kindTakesBiggestWorkoutAndSumsLoad(logger as Test.Logger) as Boolean {
+    var d = "2026-12-17";
+    var run = {"category" => "WORKOUT", "type" => "Run", "icu_training_load" => 43, "start_date_local" => d + "T07:00:00"};
+    var gym = {"category" => "WORKOUT", "type" => "WeightTraining", "icu_training_load" => 10.4, "start_date_local" => d + "T18:00:00"};
+    var ride = {"category" => "WORKOUT", "type" => "VirtualRide", "start_date_local" => "2026-12-18T07:00:00"};
+    var k = Note.kind([gym, run, ride], d);
+    var b = Note.kind([ride], "2026-12-18");
+    var none = Note.kind([run], "2026-12-19");
+    logger.debug(k.toString() + b.toString());
+    return "R".equals(k[0]) && k[1] == 53 && "B".equals(b[0]) && b[1] == 0 && "".equals(none[0]) && none[1] == 0;
+}

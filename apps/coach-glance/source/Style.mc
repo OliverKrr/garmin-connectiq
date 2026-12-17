@@ -15,6 +15,19 @@ module Style {
     const TEXT = 0xFFFFFF;
     const SOFT = 0xC8CCD2;
 
+    // Sports in the week strip, apart from the status colours: run, bike, strength, other.
+    const RUN = 0x2EC4B6;
+    const BIKE = 0x6FA8DC;
+    const STRENGTH = 0xB39DDB;
+    const OTHER = 0x9AA0A6;
+
+    function sportColor(s) as Number {
+        if ("R".equals(s)) { return RUN; }
+        if ("B".equals(s)) { return BIKE; }
+        if ("S".equals(s)) { return STRENGTH; }
+        return OTHER;
+    }
+
     // Form zones: transition > 20, fresh 5..20, grey -10..5, optimal -30..-10, high risk < -30.
     function formColor(form as Number?) as Number {
         if (form == null) { return GREY; }

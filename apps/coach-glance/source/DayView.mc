@@ -37,6 +37,16 @@ class DayView extends WatchUi.View {
         return true;
     }
 
+    // The next day's first screen, skipping the rest of this one.
+    function nextDay() as Boolean {
+        if (_offset >= Feed.WEEK - 1) {
+            return false;
+        }
+        show(_offset + 1, false);
+        WatchUi.requestUpdate();
+        return true;
+    }
+
     function previous() as Boolean {
         if (_page > 0) {
             _page--;
@@ -125,7 +135,7 @@ class DayView extends WatchUi.View {
     private function blocks() as Array<Array> {
         var out = [] as Array<Array>;
         var f = Feed.load();
-        var d = f == null ? [null, []] : Feed.dayOf(f, _offset);
+        var d = f == null ? [null, [], ["", 0]] : Feed.dayOf(f, _offset);
         var n = d[0] as Dictionary?;
         var wo = Pages.workoutLine(d[1], "");
         if (n != null && n["s"] != null) {
@@ -151,6 +161,13 @@ class DayView extends WatchUi.View {
             if (v.length() > 0) {
                 out.add([v, Graphics.FONT_XTINY, i == 1 ? Style.TEXT : Style.SOFT, names[i], colors[i], false]);
                 any = true;
+            }
+        }
+        // Alternatives to the plan: another sport or another kind of session.
+        var opts = n["o"];
+        if (opts instanceof Array) {
+            for (var i = 0; i < opts.size(); i++) {
+                out.add([opts[i] as String, Graphics.FONT_XTINY, Style.SOFT, "or ", Style.GREY, false]);
             }
         }
         // The calendar's workout, unless the plan line already names it.
@@ -252,7 +269,8 @@ module Round {
     }
 }
 
-// UP/DOWN, swipes, START and taps turn screens (and days); BACK returns to the week.
+// UP/DOWN, swipes up/down, START and taps turn screens (and days); a swipe left jumps to the next
+// day; BACK or a swipe right returns to the week.
 class DayDelegate extends WatchUi.BehaviorDelegate {
     private var _view as DayView;
 
@@ -274,6 +292,14 @@ class DayDelegate extends WatchUi.BehaviorDelegate {
     function onSelect() as Boolean {
         _view.next();
         return true;
+    }
+
+    function onSwipe(evt as WatchUi.SwipeEvent) as Boolean {
+        if (evt.getDirection() == WatchUi.SWIPE_LEFT) {
+            _view.nextDay();
+            return true;
+        }
+        return false;
     }
 
     // A tap turns the screen too, but never closes the day: closing is BACK or a swipe right.

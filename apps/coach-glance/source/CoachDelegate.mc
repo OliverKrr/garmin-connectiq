@@ -2,8 +2,9 @@ import Toybox.Lang;
 import Toybox.System;
 import Toybox.WatchUi;
 
-// On the week: UP/DOWN (or swipes) move the ring from day to day, START opens the day, a tap on a
-// dot picks that day and a tap elsewhere opens the chosen one. MENU (hold UP) opens the menu, as
+// On the week: UP/DOWN and swipes up/down or left/right move the frame from day to day (a swipe
+// right on the first day leaves, as BACK does), START opens the day, a tap on the strip picks that
+// day, and a tap on the picked day or above the strip opens it. MENU (hold UP) opens the menu, as
 // START does while there is no data yet.
 class CoachDelegate extends WatchUi.BehaviorDelegate {
     private var _view as CoachView;
@@ -30,6 +31,19 @@ class CoachDelegate extends WatchUi.BehaviorDelegate {
         var day = new DayView(_view, _view.day);
         WatchUi.pushView(day, new DayDelegate(day), WatchUi.SLIDE_LEFT);
         return true;
+    }
+
+    function onSwipe(evt as WatchUi.SwipeEvent) as Boolean {
+        var dir = evt.getDirection();
+        if (dir == WatchUi.SWIPE_LEFT) {
+            _view.step(1);
+            return true;
+        }
+        if (dir == WatchUi.SWIPE_RIGHT && _view.day > 0) {
+            _view.step(-1);
+            return true;
+        }
+        return false;
     }
 
     function onTap(evt as WatchUi.ClickEvent) as Boolean {
