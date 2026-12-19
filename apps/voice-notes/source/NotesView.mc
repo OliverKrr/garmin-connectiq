@@ -285,8 +285,18 @@ class NotesDelegate extends WatchUi.BehaviorDelegate {
         _n = n;
     }
 
-    // START: record or stop on the record screen, play or stop on a note.
-    function onSelect() as Boolean {
+    // START: record or stop on the record screen, play or stop on a note. Handled as a key, not as
+    // onSelect: on a touch screen the select behaviour also fires for every tap, before onTap, so an
+    // onSelect here turned a tap on the red X into "stop and save" (seen in the simulator,
+    // 2026-12-19).
+    function onKey(evt as WatchUi.KeyEvent) as Boolean {
+        if (evt.getKey() == WatchUi.KEY_ENTER) {
+            return start();
+        }
+        return false;
+    }
+
+    function start() as Boolean {
         if (_n.sel < 0) { _n.toggle(); } else { _n.togglePlay(); }
         return true;
     }
@@ -320,9 +330,9 @@ class NotesDelegate extends WatchUi.BehaviorDelegate {
     }
 
     // While recording, a tap on the green check saves and one on the red X asks to discard;
-    // other taps do nothing.
+    // other taps do nothing. Otherwise a tap does what START does.
     function onTap(evt as WatchUi.ClickEvent) as Boolean {
-        if (!_n.recorder.isRecording()) { return false; }
+        if (!_n.recorder.isRecording()) { return start(); }
         var xy = evt.getCoordinates();
         var s = System.getDeviceSettings();
         var which = Markers.hit(xy[0], xy[1], s.screenWidth, s.screenHeight);

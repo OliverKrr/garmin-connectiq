@@ -4,6 +4,9 @@ Voice Notes, versioned by [SemVer](https://semver.org/). Released through a priv
 and from 1.0.0 also a public one. `just package-beta voice-notes` regenerates the beta listing's What's New
 (`store/whats-new.txt`) from the released history below, so keep entries short and plain ASCII.
 
+## [1.1.2] - 2026-12-19
+- A tap on the red X while recording asks to discard again, as documented; it used to stop and save the note. A tap on the green check saves.
+
 ## [1.1.1] - 2026-12-15
 - The glance reads two stored counts instead of the whole list of notes, so it shows sooner in the widget loop.
 
