@@ -14,7 +14,7 @@ key     := env_var_or_default("CIQ_KEY", "developer_key.der")
 # Every app recipe takes the app's directory name under apps/ and defaults to run-cockpit.
 # Each app keeps its Store files in apps/<app>/store/ and its changelog in apps/<app>/CHANGELOG.md.
 # Listing app ids: the public one is the id in apps/<app>/manifest.xml, the beta one is
-# apps/<app>/store/beta-app-id. A Store/dashboard URL id is NOT an app id (see RELEASE.md).
+# apps/<app>/store/beta-app-id. A Store/dashboard URL id is NOT an app id (see RELEASING.md).
 
 # List recipes
 default:

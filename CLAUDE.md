@@ -2,14 +2,15 @@
 
 An open-source monorepo of Garmin Connect IQ apps in Monkey C, one directory per app under
 `apps/`: the Run Cockpit data field (`run-cockpit`, public and beta listings), the Sauna Cockpit
-watch app (`sauna-cockpit`, beta listing, public listing from 1.0.0) and the Voice Notes watch app
-(`voice-notes`, beta listing; records notes and uploads them to a self-hosted server, see its
-README). Every app has the same shape: `manifest.xml`, `monkey.jungle` and `monkey-beta.jungle`,
+watch app (`sauna-cockpit`, public and beta listings), the Voice Notes watch app (`voice-notes`,
+public and beta listings; records notes and uploads them to a self-hosted server, see its README)
+and the Coach Glance watch app (`coach-glance`, beta listing only; shows the coach's daily note
+and load numbers from Intervals.icu). Every app has the same shape: `manifest.xml`, `monkey.jungle` and `monkey-beta.jungle`,
 `source/`, `resources/`, `tests/`, a `README.md` for users, a `CHANGELOG.md`, and its Store files
 in `store/`. Every `just` recipe that acts on an app takes its directory name and defaults to
 `run-cockpit`; `just --list` shows them. The root `README.md` is the repo's front page: an
 overview table of the apps plus the shared development setup, so a new app gets a row there.
-`RELEASE.md` covers the shared release procedure and each app's listings. The repo is
+`RELEASING.md` covers the shared release procedure and each app's listings. The repo is
 self-contained, so link other repos by public URL only, never by local path.
 
 ## Build and test
@@ -59,7 +60,7 @@ self-contained, so link other repos by public URL only, never by local path.
 
 ## Releases and Store text
 
-`RELEASE.md` holds the release procedure, the two listings (Beta and Public, with their app ids
+`RELEASING.md` holds the release procedure, the two listings (Beta and Public, with their app ids
 and dashboard links) and the tagging rules. Read it before cutting a version, touching an app id,
 or editing anything in an app's `store/`.
 
@@ -77,7 +78,7 @@ or editing anything in an app's `store/`.
 **Guardrail.** Packaging (`just release`, `just package`, `just tag`) is local and safe to run.
 Everything outward-facing belongs to the user: the Store upload (a manual dashboard step, there
 is no API), `git push` of a tag, and `just github-release`. The one exception is a **beta** upload
-the user asks for, which a session runs in the browser (`RELEASE.md`, "A beta upload run by Claude"). Hand over the built `.iq` and never
+the user asks for, which a session runs in the browser (`RELEASING.md`, "A beta upload run by Claude"). Hand over the built `.iq` and never
 report the app as published. With `push.followTags` set (as on the maintainer's machine), a
 plain `git push` also publishes every annotated tag on the pushed history. So create a release
 tag only once the user has agreed to push it, or push commits with `git push --no-follow-tags`.

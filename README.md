@@ -69,7 +69,7 @@ Each app has a private Beta and (once public) a Public Store listing that share 
 and `apps/<app>/store/whats-new-public.txt` for Public, an authored folded log.
 `just validate-store-text` checks every app's Store text. Every shipped version is tagged
 (`just tag <app>`); public milestones also get a GitHub Release (`just github-release X.Y.Z <app>`).
-Publishing the `.iq` is a manual dashboard step — see [RELEASE.md](RELEASE.md) and
+Publishing the `.iq` is a manual dashboard step — see [RELEASING.md](RELEASING.md) and
 `just publish-assist <app>`.
 
 ### VS Code

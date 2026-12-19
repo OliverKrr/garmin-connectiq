@@ -1,7 +1,7 @@
 name: ci
 
 # Connect IQ apps are built, type-checked and released LOCALLY — see CLAUDE.md
-# and RELEASE.md (`just build <app>`, `just package <app>` builds its signed .iq).
+# and RELEASING.md (`just build <app>`, `just package <app>` builds its signed .iq).
 #
 # CI deliberately does NOT compile. monkeyc needs the Connect IQ SDK *and*
 # per-device definitions, and fetching the device definitions requires a Garmin
@@ -49,4 +49,4 @@ jobs:
           echo "Connect IQ build / type-check / signing run locally, not in CI:"
           echo "  just build <app>     # compile + type-check apps/<app>"
           echo "  just package <app>   # the app's signed .iq (beta, and public once listed)"
-          echo "See RELEASE.md for the full release + upload steps."
+          echo "See RELEASING.md for the full release + upload steps."

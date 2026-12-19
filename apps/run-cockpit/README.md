@@ -30,7 +30,7 @@ power - or to grade-adjusted pace (GAP) - automatically, and back on the flat.
 - Large, bold numbers and high-contrast zone colours tuned for the sunlight (MIP) display, with a
   brighter palette on dark / AMOLED backgrounds.
 
-Full setup and per-setting documentation: [store/description.txt](store/description.txt). Build, test and release with the [repository README](../../README.md) and [RELEASE.md](../../RELEASE.md).
+Full setup and per-setting documentation: [store/description.txt](store/description.txt). Build, test and release with the [repository README](../../README.md) and [RELEASING.md](../../RELEASING.md).
 
 ## Recorded data (FIT developer fields)
 
