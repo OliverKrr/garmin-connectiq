@@ -111,10 +111,10 @@ so this runs in a signed-in browser, never as a script:
    then Submit. The listing page shows the new What's New.
 4. `just tag <app>`; pushing the tag is still the user's.
 
-Attaching files: Claude in Chrome's `file_upload` attaches the `.iq` and images directly, so with
-Chrome signed in to apps-developer.garmin.com ("Remember Me") the whole run needs no click from the
-user. The desktop app's browser pane cannot attach files: there the user picks each file in the
-macOS picker (copy them to `~/Downloads` first) and the session does the rest.
+Attaching files: both browsers attach the `.iq` themselves, so the whole run needs no click from
+the user. In the desktop app's browser pane (normally signed in to the dashboard), `file_upload`
+takes the hidden input that `find` reports as `button "File Path" type="file"`; in Claude in Chrome
+its own `file_upload` does the same once Chrome is signed in to apps-developer.garmin.com.
 
 # Run Cockpit
 
