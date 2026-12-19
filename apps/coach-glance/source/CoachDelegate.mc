@@ -24,7 +24,17 @@ class CoachDelegate extends WatchUi.BehaviorDelegate {
         return true;
     }
 
-    function onSelect() as Boolean {
+    // START opens the chosen day. It is handled as a key, not as onSelect: on a touch screen the
+    // select behaviour also fires for every tap, before onTap, so an onSelect here would swallow
+    // the tap and its coordinates (seen in the simulator, 2026-12-19).
+    function onKey(evt as WatchUi.KeyEvent) as Boolean {
+        if (evt.getKey() == WatchUi.KEY_ENTER) {
+            return open();
+        }
+        return false;
+    }
+
+    function open() as Boolean {
         if (!_view.hasFeed()) {
             return onMenu();
         }
@@ -54,7 +64,7 @@ class CoachDelegate extends WatchUi.BehaviorDelegate {
             WatchUi.requestUpdate();
             return true;
         }
-        return onSelect();
+        return open();
     }
 
     function onMenu() as Boolean {

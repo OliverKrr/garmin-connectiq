@@ -17,7 +17,7 @@ seven days as a strip of bars. A bar's height is the day's planned training load
 the sport of its biggest workout (teal run, blue bike, lilac strength, grey other); a rest day is a
 flat stub. The dot above is the coach note's status (green go, amber caution, red back off),
 hollow for a note without status, absent for no note. UP and DOWN or swipes (up, down, left,
-right) move the frame from day to day, a tap anywhere in a day's column picks it, and the chosen
+right; a swipe right on the first day leaves, as BACK does) move the frame from day to day, a tap anywhere in a day's column picks it, and the chosen
 day's headline shows below. From 18:00 the frame starts on tomorrow.
 
 **A day** opens with START, or a tap on the chosen day or above the strip: the status, the
@@ -65,7 +65,7 @@ if your legs feel heavy after the warm-up, take the floor.
 ```
 
 - `status` is `green`, `amber` or `red` (also `yellow` and the German `grün`, `gelb`, `rot`);
-  without it there is no pill and the day's dot is grey.
+  without it there is no pill and the day's status dot is hollow.
 - `floor`, `plan`, `ceiling` are the day's range for the planned session, from the least that
   still counts to the most a good day allows. Without them the day shows the planned workout from
   the calendar.

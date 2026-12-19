@@ -4,10 +4,11 @@ Coach Glance, versioned by [SemVer](https://semver.org/). Released through a pri
 first. `just package-beta coach-glance` regenerates the beta listing's What's New
 (`store/whats-new.txt`) from the released history below, so keep entries short and plain ASCII.
 
-## [Unreleased]
+## [0.3.0] - 2026-12-19
 - Coach notes can offer alternatives: up to three option lines, shown on the day as "or ...".
 - The week is a strip of bars: height = planned training load, colour = sport (run, bike, strength), the dot above = the coach's status (hollow when the note has none).
-- Easier touch: a tap anywhere in a day's column picks it, a tap on the picked day opens it. Swipe left and right step through the days; on a day, a swipe left jumps to the next one.
+- Touch works: a tap on a day picks it (before, every tap opened the day already chosen), a tap on the picked day opens it. Swipe left and right step through the days; on a day, a swipe left jumps to the next one.
+- Faster redraws after a swipe or tap: the week is kept in memory instead of being read again each time.
 
 ## [0.2.0] - 2026-12-15
 - New start screen: the load chart and numbers with the coming week as dots coloured by each day's coach note. UP and DOWN pick a day; from 18:00 it starts on tomorrow.

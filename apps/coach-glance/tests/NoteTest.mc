@@ -1,3 +1,4 @@
+import Toybox.Application;
 import Toybox.Lang;
 import Toybox.Test;
 
@@ -132,4 +133,22 @@ function note_kindTakesBiggestWorkoutAndSumsLoad(logger as Test.Logger) as Boole
     var none = Note.kind([run], "2026-12-19");
     logger.debug(k.toString() + b.toString());
     return "R".equals(k[0]) && k[1] == 53 && "B".equals(b[0]) && b[1] == 0 && "".equals(none[0]) && none[1] == 0;
+}
+
+(:test)
+function feed_cacheFollowsStoredTime(logger as Test.Logger) as Boolean {
+    var f = {"t" => 100, "d" => Feed.day(0), "n" => [{"h" => "A"}]};
+    Feed.save(f);
+    var same = Feed.load() == f;
+    // A newer feed written by the background process: only Storage changed, not the cache.
+    Application.Storage.setValue(Feed.KEY, {"t" => 200, "v" => Feed.VERSION, "d" => Feed.day(0), "n" => [{"h" => "B"}]});
+    Application.Storage.setValue(Feed.TIME_KEY, 200);
+    var g = Feed.load() as Dictionary;
+    var fresh = "B".equals(((g["n"] as Array)[0] as Dictionary)["h"]);
+    Application.Storage.deleteValue(Feed.KEY);
+    Application.Storage.deleteValue(Feed.TIME_KEY);
+    Application.Storage.deleteValue(Summary.KEY);
+    var gone = Feed.load() == null;
+    logger.debug([same, fresh, gone].toString());
+    return same && fresh && gone;
 }

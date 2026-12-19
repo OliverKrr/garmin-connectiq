@@ -20,14 +20,28 @@ module Feed {
     const KEY = "feed";
     const STATUS_KEY = "status";
 
+    const TIME_KEY = "ft";
+
+    // The feed read last, so a redraw after a swipe or tap reads one small number from Storage
+    // instead of the whole feed. Valid while TIME_KEY still holds its fetch time, which every
+    // save() rewrites, also the background's. Treat it as read-only.
+    var _cache as Dictionary? = null;
+
     function load() as Dictionary? {
+        var t = Application.Storage.getValue(TIME_KEY);
+        if (_cache != null && t != null && t == _cache["t"]) {
+            return _cache;
+        }
         var f = Application.Storage.getValue(KEY);
-        return f instanceof Dictionary && f["v"] == VERSION ? f : null;
+        _cache = f instanceof Dictionary && f["v"] == VERSION ? f : null;
+        return _cache;
     }
 
     function save(f as Dictionary) as Void {
         f["v"] = VERSION;
         Application.Storage.setValue(KEY, f as Dictionary<Application.PropertyKeyType, Application.PropertyValueType>);
+        Application.Storage.setValue(TIME_KEY, f["t"] as Application.PropertyValueType);
+        _cache = f;
         Summary.save(f);
     }
 
@@ -44,7 +58,12 @@ module Feed {
     // The note, workouts and [sport, load] of today + offset, as [note or null, workouts, kind],
     // from a feed that may be a day or two old.
     function dayOf(f as Dictionary, offset as Number) as Array {
-        var k = age(f);
+        return dayAt(f, offset, age(f));
+    }
+
+    // dayOf with the feed's age k already known, for a caller that reads several days at once:
+    // age() formats up to a week of dates, too much to repeat for every day of every redraw.
+    function dayAt(f as Dictionary, offset as Number, k as Number) as Array {
         var i = offset + k;
         var ns = f["n"];
         var ws = f["w"];

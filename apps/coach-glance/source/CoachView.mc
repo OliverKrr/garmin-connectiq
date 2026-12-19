@@ -143,13 +143,16 @@ class CoachView extends WatchUi.View {
         _bottom = h * 91 / 100;
 
         // One scale for the week, at least 60 so a light week does not look heavy.
+        var age = Feed.age(f);
+        var days = new [Feed.WEEK] as Array<Array>;
         var most = 60;
         for (var i = 0; i < Feed.WEEK; i++) {
-            var x = (Feed.dayOf(f, i)[2] as Array)[1] as Number;
+            days[i] = Feed.dayAt(f, i, age);
+            var x = (days[i][2] as Array)[1] as Number;
             if (x > most) { most = x; }
         }
         for (var i = 0; i < Feed.WEEK; i++) {
-            var d = Feed.dayOf(f, i);
+            var d = days[i];
             var n = d[0] as Dictionary?;
             var k = d[2] as Array;
             var load = k[1] as Number;
@@ -158,7 +161,7 @@ class CoachView extends WatchUi.View {
                 dc.setColor(Style.TEXT, Graphics.COLOR_TRANSPARENT);
                 dc.setPenWidth(w / 200 + 1);
                 dc.drawRoundedRectangle(x - _gap / 2 + 1, dotY - r - h / 60, _gap - 2,
-                    labelY + h * 3 / 100 - (dotY - r - h / 60), r);
+                    labelY + dc.getFontHeight(Graphics.FONT_XTINY) / 2 + h / 100 - (dotY - r - h / 60), r);
                 dc.setPenWidth(1);
             }
             if ((d[1] as Array).size() > 0) {
@@ -182,7 +185,7 @@ class CoachView extends WatchUi.View {
             dc.drawText(x, labelY, Graphics.FONT_XTINY, weekday(i).substring(0, 2) as String,
                 Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
         }
-        var d = Feed.dayOf(f, day);
+        var d = days[day];
         var n = d[0] as Dictionary?;
         var line = n != null ? Note.str(n["h"]) : "";
         if (line.length() == 0) {
