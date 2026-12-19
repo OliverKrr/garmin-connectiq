@@ -1,3 +1,8 @@
+Version 1.1.2 - 2026-12-19
+- A tap on the red X while recording asks to discard the note; it used to stop and save it. A tap on the green check saves.
+- Another app can open Voice Notes recording a note addressed to someone, for example Coach Glance's Talk to coach.
+- The glance in the widget loop shows sooner and no longer counts notes as waiting once they are uploaded.
+
 Version 1.0.0 - 2026-11-30
 - First public release: record a voice note with one button, mid-run or anywhere, and it uploads through your phone to a server you run (open source: github.com/OliverKrr/voice-notes), which transcribes it and lists it on a web page with the audio.
 - A note leaves the watch only once the server holds all of it; waiting notes retry in the background and after every activity. Past notes play on the watch's speaker.

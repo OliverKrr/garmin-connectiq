@@ -6,6 +6,9 @@ listing's What's New (`store/whats-new.txt`) from the released history below, so
 short and plain ASCII. The public listing's What's New is `store/whats-new-public.txt`, authored
 by hand, one folded entry per public milestone.
 
+## [1.0.1] - 2026-12-19
+- Touch is really ignored now, as documented: a tap started a session on the start screen and paused a running one, and a swipe right switched the phase. START, BACK and the other buttons work as before.
+
 ## [1.0.0] - 2026-11-30
 - First public release. The Store description no longer calls it a private test build.
 - Dim brightness defaults to 30 % (was 20), so a dimmed screen stays readable in the sauna. A

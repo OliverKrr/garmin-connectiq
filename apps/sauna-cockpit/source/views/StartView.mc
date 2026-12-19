@@ -67,7 +67,13 @@ class StartDelegate extends WatchUi.BehaviorDelegate {
         _c = c;
     }
 
-    function onSelect() as Boolean {
+    // START is handled as a key, not as onSelect: on a touch screen the select behaviour also
+    // fires for every tap, before onTap, so a wet finger would start a session (seen in the
+    // simulator, 2026-12-19).
+    function onKey(evt as WatchUi.KeyEvent) as Boolean {
+        if (evt.getKey() != WatchUi.KEY_ENTER) {
+            return false;
+        }
         _c.start();
         var v = new SessionView(_c);
         WatchUi.switchToView(v, new SessionDelegate(_c, v), WatchUi.SLIDE_IMMEDIATE);

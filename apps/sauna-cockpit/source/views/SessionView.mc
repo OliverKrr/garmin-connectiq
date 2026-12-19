@@ -218,10 +218,26 @@ class SessionDelegate extends WatchUi.BehaviorDelegate {
         _v = v;
     }
 
-    function onSelect() as Boolean {
-        _c.pause();
-        PauseMenu.push(_c);
-        return true;
+    // START and BACK are handled as keys, not as onSelect and onBack: on a touch screen those
+    // behaviours also fire for every tap and every swipe right, before onTap and onSwipe, so a wet
+    // finger would pause the session or switch its phase (seen in the simulator, 2026-12-19).
+    function onKey(evt as WatchUi.KeyEvent) as Boolean {
+        var k = evt.getKey();
+        if (k == WatchUi.KEY_ENTER) {
+            _c.pause();
+            PauseMenu.push(_c);
+            return true;
+        }
+        if (k == WatchUi.KEY_ESC) {
+            if (_c.state == STATE_RUNNING) {
+                _c.lap();
+            } else {
+                PauseMenu.push(_c);
+            }
+            WatchUi.requestUpdate();
+            return true;
+        }
+        return false;
     }
 
     function onMenu() as Boolean {
@@ -230,15 +246,6 @@ class SessionDelegate extends WatchUi.BehaviorDelegate {
         return true;
     }
 
-    function onBack() as Boolean {
-        if (_c.state == STATE_RUNNING) {
-            _c.lap();
-        } else {
-            PauseMenu.push(_c);
-        }
-        WatchUi.requestUpdate();
-        return true;
-    }
 
     function onNextPage() as Boolean { return flip(1); }
     function onPreviousPage() as Boolean { return flip(-1); }
