@@ -19,6 +19,7 @@ keystroke reaches the host's, and the host needs no simulator running at all.
 | `just record [app]` | records a 4.5-min activity with a data field and checks its developer fields (below) |
 | `just vm screen` | opens Screen Sharing to the VM (user and password `admin`), to watch or click |
 | `just vm peek` | saves the VM's whole screen to `bin/vm/screen.png` |
+| `just vm touch tap X Y` | taps the running app's watch screen at watch pixels (`touch swipe X1 Y1 X2 Y2` swipes); calibrated for the default device, see `tools/vm_touch.swift`. Check the result with `just vm peek` |
 | `just vm ssh [cmd]` | a shell, or one command, in the VM's copy of the repo |
 | `just vm stop` | shuts the VM down |
 

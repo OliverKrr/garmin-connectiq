@@ -13,6 +13,8 @@
 #   tools/ciq-vm.sh record [app]      record an activity with the data field (`just record`)
 #   tools/ciq-vm.sh just <args>       run any recipe in the VM
 #   tools/ciq-vm.sh peek              save the VM's whole screen to bin/vm/screen.png
+#   tools/ciq-vm.sh touch tap X Y     tap (or `touch swipe X1 Y1 X2 Y2`) the watch screen of the
+#                                     running app, in watch pixels (tools/vm_touch.swift)
 #   tools/ciq-vm.sh ssh [cmd]         shell (or one command) in the VM's copy of the repo
 #   tools/ciq-vm.sh start | stop      boot headless / shut down
 #
@@ -386,6 +388,8 @@ case "$cmd" in
       start && sync_tree && guest tools/ciq-vm.sh "$cmd" "$@"
     fi
     ;;
+  touch) start && sync_tree &&
+    remote "[ ~/.vm-touch -nt tools/vm_touch.swift ] || swiftc -O tools/vm_touch.swift -o ~/.vm-touch; ~/.vm-touch $*" ;;
   peek) start && vssh 'screencapture -x /tmp/ciq-vm-screen.png' && mkdir -p bin/vm &&
     vrsync "$VM_USER@$(ip):/tmp/ciq-vm-screen.png" bin/vm/screen.png && echo "bin/vm/screen.png" ;;
   *) sed -n '6,22p' "$0" | sed 's/^# \{0,1\}//'; [ -z "$cmd" ] || exit 1 ;;
