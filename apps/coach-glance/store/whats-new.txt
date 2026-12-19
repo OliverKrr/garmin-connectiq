@@ -1,3 +1,7 @@
+Version 0.4.0 - 2026-12-19
+- Stats screen: tap the chart on the week (or MENU, Stats). Fitness and fatigue over 6 weeks, 3 months, 6 months or a year (tap to zoom), with form in its zones; training load per week for 12 weeks with this week's planned rest and the 4-week average; HRV and resting HR against their normal range.
+- The year comes from Intervals.icu in one small request when the app is open, never in the background; it is kept on the watch, so the screen shows at once and refreshes while you look.
+
 Version 0.3.0 - 2026-12-19
 - Coach notes can offer alternatives: up to three option lines, shown on the day as "or ...".
 - The week is a strip of bars: height = planned training load, colour = sport (run, bike, strength), the dot above = the coach's status (hollow when the note has none).

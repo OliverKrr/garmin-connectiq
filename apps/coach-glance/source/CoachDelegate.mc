@@ -4,8 +4,8 @@ import Toybox.WatchUi;
 
 // On the week: UP/DOWN and swipes up/down or left/right move the frame from day to day (a swipe
 // right on the first day leaves, as BACK does), START opens the day, a tap on the strip picks that
-// day, and a tap on the picked day or above the strip opens it. MENU (hold UP) opens the menu, as
-// START does while there is no data yet.
+// day, a tap on the picked day or below the strip opens it, and a tap on the chart above the strip
+// opens the stats screen. MENU (hold UP) opens the menu, as START does while there is no data yet.
 class CoachDelegate extends WatchUi.BehaviorDelegate {
     private var _view as CoachView;
 
@@ -64,6 +64,10 @@ class CoachDelegate extends WatchUi.BehaviorDelegate {
             WatchUi.requestUpdate();
             return true;
         }
+        if (i < 0 && _view.aboveStrip(xy[1]) && _view.hasFeed()) {
+            Charts.open();
+            return true;
+        }
         return open();
     }
 
@@ -71,6 +75,9 @@ class CoachDelegate extends WatchUi.BehaviorDelegate {
         var menu = new WatchUi.Menu2({:title => "Coach"});
         if (Talk.available()) {
             menu.addItem(new WatchUi.MenuItem("Talk to coach", "voice note", :talk, null));
+        }
+        if (_view.hasFeed()) {
+            menu.addItem(new WatchUi.MenuItem("Stats", "fitness, load, HRV", :stats, null));
         }
         menu.addItem(new WatchUi.MenuItem("Refresh", "from Intervals.icu", :refresh, null));
         WatchUi.pushView(menu, new CoachMenuDelegate(_view), WatchUi.SLIDE_UP);
@@ -90,9 +97,18 @@ class CoachMenuDelegate extends WatchUi.Menu2InputDelegate {
         WatchUi.popView(WatchUi.SLIDE_DOWN);
         if (item.getId() == :talk) {
             Talk.open();
+        } else if (item.getId() == :stats) {
+            Charts.open();
         } else {
             _view.refresh();
         }
+    }
+}
+
+module Charts {
+    function open() as Void {
+        var v = new StatsView();
+        WatchUi.pushView(v, new StatsDelegate(v), WatchUi.SLIDE_UP);
     }
 }
 

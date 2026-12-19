@@ -20,13 +20,32 @@ hollow for a note without status, absent for no note. UP and DOWN or swipes (up,
 right; a swipe right on the first day leaves, as BACK does) move the frame from day to day, a tap anywhere in a day's column picks it, and the chosen
 day's headline shows below. From 18:00 the frame starts on tomorrow.
 
-**A day** opens with START, or a tap on the chosen day or above the strip: the status, the
+**A day** opens with START, or a tap on the chosen day or below the strip: the status, the
 headline, FLOOR, PLAN and CEILING, the alternatives ("or ..."), then the note's text, or the planned workout when there is no
 note. Each line is wrapped to the width the round screen has at its height, and the text comes in
 whole screens: UP, DOWN, swipes, START or a tap turn a screen, and past the last screen comes the
 next day. A swipe left jumps straight to the next day. BACK or a swipe right returns to the week.
 
-MENU (hold UP) opens **Talk to coach** (only when Voice Notes is installed) and **Refresh**.
+**Stats** opens with a tap on the chart or the numbers above the strip, or from the menu. UP,
+DOWN or swipes turn its three pages; BACK or a swipe right returns to the week.
+
+- *Fitness*: fitness and fatigue, with form under them in Intervals.icu's zones (transition, fresh,
+  grey zone, optimal, high risk), and how much fitness changed. A tap or START zooms out: 6 weeks
+  (daily) → 3 months → 6 months → 1 year (weekly means).
+- *Load per week*: the training load of the last 12 weeks; this week's bar is white, with the load
+  still planned from tomorrow on as an outline above it, and a dashed line at the average of the 4
+  weeks before.
+- *HRV and resting HR*: the last 6 weeks, daily values thin and the 7-day mean thick, over a band
+  for the normal range (mean ± 1 SD of those 6 weeks). The 7-day mean turns amber below the band
+  (HRV) or above it (resting HR).
+
+The year comes from one Intervals.icu request (`/totals`, summed per week on the server) that runs
+only while the app is open: the week screen loads it after its own refresh when the stored copy is
+from an earlier day or older than 3 hours, so the stats show at once. MENU on the stats screen
+loads it again.
+
+MENU (hold UP) opens **Talk to coach** (only when Voice Notes is installed), **Stats** and
+**Refresh**.
 
 The glance in the widget loop shows a status dot, form in its zone colour, a 14-day sparkline and
 today's headline, from 18:00 tomorrow's. It reads a small summary stored with each refresh, not

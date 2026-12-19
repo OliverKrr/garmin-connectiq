@@ -11,7 +11,6 @@ import Toybox.Time;
 // app when it opens.
 (:background)
 class Fetcher {
-    private const BASE = "https://intervals.icu/api/v1/athlete/";
     private var _done as Method(ok as Boolean, msg as String) as Void;
     private var _days as Array<String>;
     private var _wellness as Dictionary?;
@@ -33,7 +32,7 @@ class Fetcher {
             finish(false, "no API key: set it in Garmin Connect");
             return;
         }
-        Communications.makeWebRequest(BASE + athlete() + "/wellness", {
+        Communications.makeWebRequest(url("/wellness"), {
             "oldest" => _days[0],
             "newest" => _days[_days.size() - 1],
             "fields" => "id,ctl,atl,rampRate,hrv,restingHR"
@@ -91,7 +90,7 @@ class Fetcher {
     }
 
     private function calendar(category as String, fields as String, done as Method) as Void {
-        Communications.makeWebRequest(BASE + athlete() + "/events", {
+        Communications.makeWebRequest(url("/events"), {
             "oldest" => Feed.day(0),
             "newest" => Feed.day(Feed.WEEK - 1),
             "category" => category,
@@ -104,7 +103,12 @@ class Fetcher {
         _done.invoke(ok, msg);
     }
 
-    private function explain(what as String, code as Number) as String {
+    // Also used by the stats screen's request (StatsFetch).
+    static function url(path as String) as String {
+        return "https://intervals.icu/api/v1/athlete/" + athlete() + path;
+    }
+
+    static function explain(what as String, code as Number) as String {
         if (code == 401 || code == 403) {
             return "key refused (" + code + ")";
         }
@@ -117,12 +121,12 @@ class Fetcher {
         return what + " failed (" + code + ")";
     }
 
-    private function athlete() as String {
+    static function athlete() as String {
         var a = Application.Properties.getValue("athleteId");
         return a instanceof String && a.length() > 0 ? a : "0";
     }
 
-    private function options() as Dictionary? {
+    static function options() as Dictionary? {
         var key = Application.Properties.getValue("apiKey");
         if (!(key instanceof String) || key.length() == 0) {
             return null;

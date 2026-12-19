@@ -2,6 +2,7 @@ Your coach's notes for the week and the load numbers Garmin does not show, on th
 It reads your Intervals.icu account with your own API key (Intervals.icu, Settings, Developer Settings) and writes nothing. Enter the key in the app settings (Connect IQ app on the phone); the key demo shows sample data.
 SCREENS
 - The week: six weeks of fitness and fatigue, form, ramp rate, HRV and resting HR, and the coming seven days as bars: height for the planned training load, colour for the sport, a dot above in the colour of the coach's status. Tap a day to pick it, tap again to open it. From 18:00 it starts on tomorrow.
+- Stats: tap the chart. Fitness, fatigue and form over 6 weeks to a year, training load per week against your 4-week average and the plan, HRV and resting HR against their normal range.
 - A day: go, caution or back-off status, headline, floor, plan and ceiling, the alternatives (or ...), and the coach's text, wrapped to the round screen and turned a screen at a time.
 - A glance with form and today's headline, and a Form complication for watch faces.
 THE COACH NOTE

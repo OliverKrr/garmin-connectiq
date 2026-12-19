@@ -9,11 +9,13 @@ import Toybox.WatchUi;
 // The start screen: six weeks of fitness and fatigue, today's numbers, and the coming week as a
 // strip of bars: height = planned training load, colour = sport, the dot above = the coach note's
 // status. UP/DOWN or a swipe moves the frame from day to day, a tap anywhere on the strip picks a
-// day, START or a tap on the picked day opens it. From 18:00 the frame starts on tomorrow.
+// day, START or a tap on the picked day opens it, a tap on the chart or numbers above the strip
+// opens the stats screen. From 18:00 the frame starts on tomorrow.
 class CoachView extends WatchUi.View {
     var day as Number = 0;
     var syncing as Boolean = false;
     private var _fetcher as Fetcher?;
+    private var _stats as StatsFetch?;
     // The strip's geometry, for taps: centre of the first column, spacing, top and bottom.
     private var _x0 as Number = 0;
     private var _gap as Number = 1;
@@ -30,7 +32,23 @@ class CoachView extends WatchUi.View {
         var stale = f == null || Feed.age(f) != 0 || Time.now().value() - (f["t"] as Number) > 600;
         if (stale) {
             refresh();
+        } else {
+            prefetch();
         }
+    }
+
+    // Loads the stats screen's year while the week is on screen, so a tap on the chart shows
+    // today's numbers at once. Only in the app, after the feed: the background has no memory for it.
+    function prefetch() as Void {
+        if (_stats != null || _fetcher != null || Stats.fresh(Stats.load())) {
+            return;
+        }
+        _stats = new StatsFetch(method(:onStats));
+        (_stats as StatsFetch).start();
+    }
+
+    function onStats(ok as Boolean, msg as String) as Void {
+        _stats = null;
     }
 
     function refresh() as Void {
@@ -48,6 +66,7 @@ class CoachView extends WatchUi.View {
         _fetcher = null;
         if (ok) {
             Publish.after(false);  // the user is looking already: record, don't buzz
+            prefetch();
         }
         WatchUi.requestUpdate();
     }
@@ -66,6 +85,11 @@ class CoachView extends WatchUi.View {
         }
         var i = Math.floor((x - _x0 + _gap / 2).toFloat() / _gap).toNumber();
         return i >= 0 && i < Feed.WEEK ? i : -1;
+    }
+
+    // A tap above the strip: on the chart and the numbers.
+    function aboveStrip(y as Number) as Boolean {
+        return y < _top;
     }
 
     function hasFeed() as Boolean {

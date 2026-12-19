@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="3">
-    <iq:application entry="CoachApp" id="e8c899342628418e8df1e26b82524d1a" launcherIcon="@Drawables.LauncherIcon" minSdkVersion="5.1.0" name="@Strings.AppName" type="watch-app" version="0.3.0">
+    <iq:application entry="CoachApp" id="e8c899342628418e8df1e26b82524d1a" launcherIcon="@Drawables.LauncherIcon" minSdkVersion="5.1.0" name="@Strings.AppName" type="watch-app" version="0.4.0">
         <iq:products>
             <iq:product id="fenix843mm"/>
             <iq:product id="fenix847mm"/>
