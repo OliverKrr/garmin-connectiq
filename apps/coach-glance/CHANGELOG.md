@@ -4,6 +4,9 @@ Coach Glance, versioned by [SemVer](https://semver.org/). Released through a pri
 first. `just package-beta coach-glance` regenerates the beta listing's What's New
 (`store/whats-new.txt`) from the released history below, so keep entries short and plain ASCII.
 
+## [Unreleased]
+- New icon in the look all our apps share.
+
 ## [0.4.0] - 2026-12-19
 - Stats screen: tap the chart on the week (or MENU, Stats). Fitness and fatigue over 6 weeks, 3 months, 6 months or a year (tap to zoom), with form in its zones; training load per week for 12 weeks with this week's planned rest and the 4-week average; HRV and resting HR against their normal range.
 - The year comes from Intervals.icu in one small request when the app is open, never in the background; it is kept on the watch, so the screen shows at once and refreshes while you look.
