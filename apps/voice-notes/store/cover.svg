@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
-  <rect width="500" height="500" fill="#000"/>
-  <circle cx="250" cy="250" r="226" fill="none" stroke="#2A2A2A" stroke-width="20"/>
-  <rect x="200" y="110" width="100" height="170" rx="50" fill="#E53935"/>
-  <path d="M155 240 a95 95 0 0 0 190 0" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"/>
-  <line x1="250" y1="335" x2="250" y2="385" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"/>
-  <line x1="200" y1="390" x2="300" y2="390" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#0E1726"/><circle cx="100" cy="100" r="74" fill="none" stroke="#2C3850" stroke-width="10"/><path d="M100 26 A74 74 0 1 1 35.91 137.00" fill="none" stroke="#FF5A52" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(10.00 10.00) scale(0.9)"><rect x="84" y="50" width="32" height="58" rx="16" fill="#FF5A52"/><path d="M66 92 a34 34 0 0 0 68 0 M100 128 V148 M80 148 H120" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
