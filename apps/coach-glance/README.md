@@ -8,7 +8,7 @@ the note your coach left for today: a headline, a go/caution/back-off status, a 
 floor to ceiling and a few lines of why. The coach can be a person or an agent; anything that can
 write an Intervals.icu calendar note can drive it.
 
-It reads Intervals.icu only, with your own API key, and writes nothing there: the key stays on your phone and watch. A note to the coach
+It reads Intervals.icu only, with your own API key, and writes nothing there: the key stays on your phone and watch. See the [privacy notice](PRIVACY.md). A note to the coach
 goes through the [Voice Notes](../voice-notes) app (see "Talk to coach").
 
 ## Set up
