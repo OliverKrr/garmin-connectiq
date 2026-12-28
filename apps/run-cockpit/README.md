@@ -60,3 +60,12 @@ On-watch captures from real runs on an Enduro 3 (280x280, sunlight/MIP palette):
 ![A surge: current pace and heart rate in zone 3](store/screenshots/01-surge.png)
 ![Easy start: current pace in the grey avoid zone, power coloured by zone](store/screenshots/02-easy-start-power.png)
 ![Steady run with heart rate just into zone 3](store/screenshots/03-hr-zone3.png)
+
+## More apps
+
+- [Sauna Cockpit](../sauna-cockpit): sauna rounds with a countdown, heart rate and heat alerts
+- [Voice Notes](../voice-notes): speak a note into the watch, read it later on your own server
+- [Coach Glance](../coach-glance): your coach's daily note and the load numbers from Intervals.icu
+
+Questions about setup or settings? Give your AI assistant the link to this page, or
+[open an issue](https://github.com/OliverKrr/garmin-connectiq/issues).

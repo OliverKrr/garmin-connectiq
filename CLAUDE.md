@@ -71,6 +71,12 @@ or editing anything in an app's `store/`.
 - Store text fields take at most 4000 printable ASCII characters and reject `<` and `>`.
   `just validate-store-text` enforces this, and `just package` runs it. When the generated
   What's New grows too long, compact the app's old `CHANGELOG.md` entries rather than raising the limit.
+- Keep the Store images true to the app: a change to an icon, a screen, a label or a default that
+  `cover`, `hero` or `store/screenshots/` shows updates those images in the same change. Before every
+  release, compare each image with the app as it is now; people decide by them, and an old one shows
+  a screen they will not get. `docs/store-screenshots.md` says how to capture ("Watch apps") and draw them.
+- When an app's listing goes public, add its Store link to the "More free apps" part of the other
+  apps' `store/description.txt` and to the root `README.md` table.
 - Run Cockpit's Store screenshots in `apps/run-cockpit/store/screenshots/` are on-watch captures. For the simulator
   fallback, follow `docs/store-screenshots.md` and revert its temporary source patches before
   any commit.

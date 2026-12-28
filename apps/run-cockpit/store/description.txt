@@ -1,4 +1,4 @@
-Every running metric that matters, on one screen: current, lap, and average pace or power - coloured by training zone - heart rate with zone numbers, a live heart-rate time-in-zone chart, distance, duration, and average power. On climbs it switches from pace to power - or to grade-adjusted pace (GAP) - automatically, and back on the flat.
+Every running metric on one screen: current, lap, and average pace or power - coloured by training zone - heart rate with zone numbers, a live heart-rate time-in-zone chart, distance, duration, and average power. On climbs it switches from pace to power - or to grade-adjusted pace (GAP) - automatically, and back on the flat.
 
 Source, documentation and support: https://github.com/OliverKrr/garmin-connectiq
 
@@ -8,7 +8,7 @@ FEATURES:
 - Grade-adjusted pace (GAP) as an alternative to power: the flat pace your effort on a hill is worth, with pace-zone colours and zone numbers. Calibrated to Garmin's own GAP.
 - Heart rate as current / lap / average, coloured by HR zone with a fractional zone number.
 - Heart-rate time-in-zone bar chart; each bar grows with the time spent in that zone, drawn in that zone's colour.
-- Distance, duration, and average power (or average GAP) always on screen (useful on hilly runs, where average pace alone misleads).
+- Distance, duration, and average power (or average GAP) always on screen.
 - Records its GAP in your activity: current GAP, grade and the climb metric shown every second, plus lap and average GAP (in m/s), as Connect IQ fields in Garmin Connect and the exported FIT file. This is what the FIT Contributor permission is for.
 - Pace zones derived from your threshold pace using a training model you choose: 80/20 Run, Joe Friel Run, CTS Run, MyProCoach Run, or your own custom boundaries.
 - Large, bold numbers and high-contrast zone colours tuned for the sunlight (MIP) display, with a brighter palette on dark/AMOLED backgrounds.
@@ -26,4 +26,6 @@ SETTINGS (the watch does not show setting descriptions, so they are documented h
 - Threshold pace (m:ss per km): your threshold running pace, e.g. 3:41. The chosen preset scales its zones from this. Example: threshold pace 4:00 with 80/20 Run puts your threshold at the zone 4/5 edge, zone 1 slower than 5:16/km, and zone 7 faster than 3:29/km.
 - Custom pace boundaries (s/km): only used when the model is Custom. Enter 4 paces (for 5 zones) or 6 paces (for 7 zones) in seconds per km, slow to fast. Example: 360,320,280,250 gives five zones with edges at 6:00, 5:20, 4:40, and 4:10 per km.
 
-Found a bug or missing a feature? Open an issue: https://github.com/OliverKrr/garmin-connectiq/issues
+MORE FREE APPS: Sauna Cockpit https://apps.garmin.com/apps/c5f36f7b-e69a-4011-b20f-05c4dcfb1681 and Voice Notes https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479
+AI ASSISTANT: give yours the GitHub link and it can help with setup and settings.
+Bugs and ideas: https://github.com/OliverKrr/garmin-connectiq/issues

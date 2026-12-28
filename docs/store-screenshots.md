@@ -118,6 +118,24 @@ just build                                 # rebuild clean
 - `Data Fields → Background Color → White|Black` switches the MIP (day) vs AMOLED
   (dark) palette live; capture both variants of each scene.
 
+## Watch apps: one scene per build
+
+`just screenshot <app>` shows the start screen only. For a listing's set, capture fixed scenes:
+
+1. Copy `apps/<app>` to a temporary folder outside the repo and give it an app id of its own.
+2. There, add a view that feeds made-up data through the app's real model and draws the app's real
+   view, picked by a `const SCENE`, and return it from `getInitialView()`. Coach Glance needs no such
+   view for its data: the API key `demo` loads the sample feed.
+3. Build one `.prg` per scene, copy them into the VM (`just vm ssh` runs commands there), and for each:
+   load it with `monkeydo`, wait about 10 s, and run `tools/sim_shot.sh shot <name>`.
+
+Never use a real person's data. `just vm peek` shows what blocks a capture that does not arrive.
+
+`hero.svg` has the same layout for every app: icon and text on the left, real screenshots linked from
+`screenshots/` on the right, so new screenshots only need a re-render (`just store-images <app>`).
+Voice Notes' `05-notes-page.png` is the server's page at phone width (405x795 at 2x) with example notes;
+the voice-notes repo shows the same picture in its README.
+
 ## Store image requirements (dashboard)
 
 - Screenshots: PNG at the device's native resolution is fine (280×280 for Enduro 3);

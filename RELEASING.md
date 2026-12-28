@@ -58,6 +58,9 @@ Each listing shows its own "What's New", so they don't carry the same text:
 
 ## Steps
 
+0. Compare `cover.png`, `hero.png` and every screenshot with the app as it is now, and redo what
+   changed ([docs/store-screenshots.md](docs/store-screenshots.md)). Replace changed images on the
+   dashboard with the upload.
 1. `just release X.Y.Z <app>` — bumps the version and builds `bin/<app>-beta.iq`, plus
    `bin/<app>.iq` when the app has a public listing (`just package-beta` / `package-public` build
    one each). Add the `## [X.Y.Z] - date` section to `apps/<app>/CHANGELOG.md`, and for a public
@@ -141,8 +144,8 @@ The **beta listing** was created on 2026-10-18 (app id in `apps/sauna-cockpit/st
 [apps-developer.garmin.com/apps/c322d003-bb45-41c0-9382-8f2aa579e777](https://apps-developer.garmin.com/apps/c322d003-bb45-41c0-9382-8f2aa579e777)
 (a Store page id, not the app id). Its signature showed "Verified" from 0.1.1 on.
 
-Its `store/screenshots/` are VM simulator captures with test data; replace them with on-watch
-captures (hot key, files in `GARMIN/SCRNSHOT`) when they are next touched.
+Its `store/screenshots/` are VM simulator captures (fenix 9 Pro 51 mm, 1.0.1) of a made-up session of
+three rounds: heat, cool-down, and the three summary pages.
 
 # Voice Notes
 
@@ -170,5 +173,10 @@ The **beta listing** was created on 2026-12-13 with 0.1.0 and the "Beta App" opt
 (a Store page id, not the app id). Category Health & Fitness / Running, user data collected: no.
 `store/cover.svg` and `hero.svg` are the image sources (`just store-images coach-glance`; the hero
 embeds the screenshots); `store/screenshots/` are VM simulator captures (fenix 9 Pro 51 mm, 0.6.0) with the
-demo feed: week, today, fitness over a year, weekly load, volume per sport. No public listing yet:
-it still needs `store/whats-new-public.txt`, a category and keywords.
+demo feed: week, today, fitness over a year, weekly load, volume per sport.
+
+The **public listing** is prepared as 1.0.0 and not uploaded: the manifest's app id
+`e8c899342628418e8df1e26b82524d1a`, category Health & Fitness / Running, user data collected: no,
+keywords running, coach, Intervals.icu, training load, fitness, form, HRV. Once it is live, update
+"private beta" in `apps/coach-glance/README.md`, "no public listing yet" in its `COACH_SETUP.md`,
+the root `README.md` table and the other apps' "More free apps".

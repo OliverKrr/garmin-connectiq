@@ -11,6 +11,18 @@ own `CHANGELOG.md`, and its Store listing files in `store/`.
 | <img src="apps/voice-notes/store/cover.png" width="80" alt=""> | **[Voice Notes](apps/voice-notes)** — records voice notes and uploads them to a self-hosted [voice-notes](https://github.com/OliverKrr/voice-notes) server for transcription | Watch app | [Public](https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479) + beta |
 | <img src="apps/coach-glance/store/cover.png" width="80" alt=""> | **[Coach Glance](apps/coach-glance)** — your coach's daily note from Intervals.icu (status, workout range from floor to ceiling, why) and the load numbers Garmin does not show; talk back through Voice Notes | Watch app | Beta |
 
+## Ask your AI assistant
+
+Everything here is meant to be read by an assistant too. Give Claude, ChatGPT or another one that can
+open links this prompt:
+
+> Read https://github.com/OliverKrr/garmin-connectiq and the README of the app I use under `apps/`.
+> Help me set it up on my watch and choose its settings; ask me what you need to know.
+
+For Coach Glance, whose daily note an assistant can write, use the prompt in
+[its README](apps/coach-glance/README.md). An assistant that changes the code starts from
+[CLAUDE.md](CLAUDE.md).
+
 ## Repository layout
 
 - `apps/<app>/` — one Connect IQ app: `manifest.xml`, `monkey.jungle`, `source/`, `resources/`,
