@@ -76,6 +76,13 @@ Publishing the `.iq` is a manual dashboard step — see [RELEASING.md](RELEASING
 The official **Monkey C** extension reads an app's `manifest.xml` and `monkey.jungle`
 (e.g. in `apps/run-cockpit/`) directly — open the repo and build/debug from the extension if you prefer a GUI workflow.
 
+## Related projects
+
+- [**voice-notes**](https://github.com/OliverKrr/voice-notes): speak a note into the watch; it arrives transcribed, also in an agent's inbox folder
+- [**coachctl**](https://github.com/OliverKrr/coachctl): the single-user coaching CLI for coding agents, with the record as plain files
+- [**coaching-mcp**](https://github.com/OliverKrr/coaching-mcp): the multi-user coaching server for chat apps such as Claude or ChatGPT
+- [**hevy2garmin**](https://github.com/OliverKrr/hevy2garmin): puts Hevy gym workouts on Garmin Connect with exercises, sets and weights
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
