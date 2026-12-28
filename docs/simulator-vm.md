@@ -78,5 +78,15 @@ it raises in the VM.
 window picker" notice in the VM. Capturing works regardless; click **Allow** once over `screen` to
 clear the notice.
 
+## When the VM does not answer
+
+- **SSH hangs or the VM has no internet:** a VPN on the host may have claimed the VM's subnet
+  (`netstat -rn -f inet | grep 192.168.64` shows a `utun` interface), such as a Tailscale exit node
+  without "Allow local network access". The recipes reach the VM through its guest agent, so they keep
+  working, but a VM booted meanwhile stays offline: fix the VPN, then `just vm stop` and re-run.
+- **Scripted clicks time out** (`AppleEvent timed out`): a permission dialog is open in the VM; look with
+  `just vm peek`. Script the GUI only through `just vm ssh`, whose session has the permission. `tart exec`
+  has none and raises that dialog.
+
 `CIQ_VM` (default `ciq-sim`), `CIQ_VM_IMAGE`, `CIQ_VM_USER` and `CIQ_VM_PASS` override the
 defaults. The VM is reachable from the host only, over Tart's private network.

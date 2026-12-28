@@ -56,12 +56,27 @@ ip() {
   tart ip "$VM" --wait 120
 }
 
-# IdentityAgent=none keeps the host's SSH agent (and any approval prompt it raises) out of
-# this; the VM's address changes between boots, so its host key is not pinned.
-SSH_OPTS=(-o IdentityAgent=none -o IdentitiesOnly=yes -o StrictHostKeyChecking=no
-  -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -o ServerAliveInterval=30)
-vssh() { ssh "${SSH_OPTS[@]}" -i "$KEY" "$VM_USER@$(ip)" "$@"; }
-vrsync() { rsync -az -e "ssh ${SSH_OPTS[*]} -i '$KEY'" "$@"; }
+# SSH reaches the VM through its guest agent instead of its address: a VPN on the host can route
+# the VM's subnet into its tunnel, and every connection to the address then times out.
+# IdentityAgent=none keeps the host's SSH agent (and any approval prompt it raises) out of this;
+# the host key is new with every clone, so it is not pinned.
+SSH_CONFIG=$STATE/ssh_config
+mkdir -p "$STATE"
+cat >"$SSH_CONFIG" <<EOF
+Host $VM
+  User $VM_USER
+  ProxyCommand tart exec -i $VM /usr/bin/nc 127.0.0.1 22
+  IdentityFile "$KEY"
+  IdentityAgent none
+  IdentitiesOnly yes
+  StrictHostKeyChecking no
+  UserKnownHostsFile /dev/null
+  LogLevel ERROR
+  ConnectTimeout 10
+  ServerAliveInterval 30
+EOF
+vssh() { ssh -F "$SSH_CONFIG" "$VM" "$@"; }
+vrsync() { rsync -az -e "ssh -F '$SSH_CONFIG'" "$@"; }
 remote() { vssh "$GUEST_ENV cd ~/$REPO && $*"; }
 
 boot() {
@@ -90,8 +105,8 @@ install_key() {
   chmod 700 "$askpass"
   for _ in $(seq 60); do
     vssh true 2>/dev/null && { rm -f "$askpass"; return 0; }
-    SSH_ASKPASS=$askpass SSH_ASKPASS_REQUIRE=force ssh "${SSH_OPTS[@]}" -o PubkeyAuthentication=no \
-      "$VM_USER@$(ip)" 'mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys' \
+    SSH_ASKPASS=$askpass SSH_ASKPASS_REQUIRE=force vssh -o PubkeyAuthentication=no \
+      'mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys' \
       <"$KEY.pub" 2>/dev/null || sleep 3
   done
   rm -f "$askpass"
@@ -108,7 +123,7 @@ provision() {
   # (openrsync hands the remote path to the guest's shell unquoted, hence the inner quotes)
   vssh "mkdir -p ~/'$CIQ_HOME'"
   vrsync --delete "$HOME/$CIQ_HOME/Sdks" "$HOME/$CIQ_HOME/Devices" "$HOME/$CIQ_HOME/Fonts" \
-    "$VM_USER@$(ip):'$CIQ_HOME/'"
+    "$VM:'$CIQ_HOME/'"
   vssh "printf '%s' \"\$HOME/$CIQ_HOME/Sdks/$sdk/\" > ~/'$CIQ_HOME/current-sdk.cfg'"
   vssh "$GUEST_ENV brew list just uv openjdk >/dev/null 2>&1 || brew install just uv openjdk"
   vssh '[ -f ~/.ciq-vm-key.der ] || openssl genrsa 4096 2>/dev/null |
@@ -120,12 +135,12 @@ sync_tree() {
   vssh "mkdir -p ~/$REPO"
   # The guest's bin/ is its own; signing keys never leave the host.
   vrsync --delete --exclude .git/ --exclude /bin/ --exclude .ruff_cache/ \
-    --exclude '*.der' --exclude '*.pem' ./ "$VM_USER@$(ip):$REPO/"
+    --exclude '*.der' --exclude '*.pem' ./ "$VM:$REPO/"
 }
 
 pull_bin() {
   mkdir -p bin/vm
-  vrsync --exclude gen/ --exclude '*mir/' "$VM_USER@$(ip):$REPO/bin/" bin/vm/ &&
+  vrsync --exclude gen/ --exclude '*mir/' "$VM:$REPO/bin/" bin/vm/ &&
     echo "guest bin/ copied to bin/vm/"
 }
 
@@ -370,7 +385,7 @@ shift || true
 case "$cmd" in
   create) need_tart && { exists && echo "$VM exists" || tart clone "$IMAGE" "$VM"; } ;;
   provision) provision ;;
-  start) start && echo "$VM up at $(ip)" ;;
+  start) start && echo "$VM up" ;;
   stop) need_tart && { running && tart stop "$VM" || echo "$VM is not running"; } ;;
   screen) start && open "vnc://$VM_USER@$(ip)" ;;
   check)
@@ -391,6 +406,6 @@ case "$cmd" in
   touch) start && sync_tree &&
     remote "[ ~/.vm-touch -nt tools/vm_touch.swift ] || swiftc -O tools/vm_touch.swift -o ~/.vm-touch; ~/.vm-touch $*" ;;
   peek) start && vssh 'screencapture -x /tmp/ciq-vm-screen.png' && mkdir -p bin/vm &&
-    vrsync "$VM_USER@$(ip):/tmp/ciq-vm-screen.png" bin/vm/screen.png && echo "bin/vm/screen.png" ;;
+    vrsync "$VM:/tmp/ciq-vm-screen.png" bin/vm/screen.png && echo "bin/vm/screen.png" ;;
   *) sed -n '6,22p' "$0" | sed 's/^# \{0,1\}//'; [ -z "$cmd" ] || exit 1 ;;
 esac
