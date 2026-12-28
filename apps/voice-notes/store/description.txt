@@ -21,3 +21,10 @@ SETTINGS
 - Retry waiting notes every N minutes (default 15, 5 to 60).
 
 Requires a watch with a microphone and Connect IQ 6.0.3: fenix 8 and 9 (all sizes, Pro and Solar), Forerunner 570 and 970, Venu 4, Venu X1, D2 Air X15, MARQ Gen 3, D2 Mach 2 and 2 Pro, Approach S72. On Venu 4, Venu X1 and Approach S72 (two buttons), swipe up and down step through notes and a long press opens the menu.
+
+MORE FREE APPS
+- Run Cockpit https://apps.garmin.com/apps/6eef6c69-8051-43f7-b2e2-db88d8d5d76c
+- Sauna Cockpit https://apps.garmin.com/apps/c5f36f7b-e69a-4011-b20f-05c4dcfb1681
+
+AI ASSISTANT: give yours the two GitHub links and it can help with setup and settings.
+Bugs and ideas: https://github.com/OliverKrr/garmin-connectiq/issues

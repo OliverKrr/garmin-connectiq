@@ -5,8 +5,7 @@ IMPORTANT: Garmin rates its watches for -20 to 45 C. A sauna is far hotter, so w
 HOW IT WORKS
 - START starts a session in the heat phase, round 1.
 - BACK switches phase: heat, cool-down, heat (next round). Each phase is a lap. Pressed by mistake? Press BACK again within 3 s to undo it.
-- UP / DOWN switch pages: cockpit, heat table, rest table and an all-black page. Tables with more than four rounds page through them by themselves.
-- The cockpit shows the countdown, heart rate with a graph of the current phase (its low and high marked), the watch temperature, the total time and a large clock.
+- UP / DOWN switch pages: cockpit, heat table, rest table and an all-black page.
 - START again pauses: Resume, Settings, Save or Discard.
 - MENU (hold UP) opens the settings on the watch, before or during a session.
 - A touch only brightens the screen, so wet fingers and towels cannot switch phases.
@@ -18,7 +17,7 @@ SCREEN
 COCKPIT
 - A ring around the screen fills toward the phase target; the big number counts down, then counts up as overtime.
 - Heart rate in your Garmin heart-rate zone colours, with a graph of the current phase and its low and high.
-- Watch temperature: yellow at the pre-warning, red at the alert.
+- Watch temperature: yellow at the pre-warning, red at the alert. Total time and a large clock.
 
 ALERTS (vibrate, beep and screen light are each optional; each kind has its own vibration)
 - End of the heat phase and of the cool-down: three short taps.
@@ -46,3 +45,6 @@ SETTINGS (on the watch or in the Garmin Connect app)
 - Alert by vibration, beep and screen light.
 - Save as activity in Garmin Connect.
 - Record as: Other (default; calories counted, the session stays out of stress statistics) or Meditation (Garmin keeps measuring stress during the session, no calories).
+
+MORE FREE APPS: Run Cockpit https://apps.garmin.com/apps/6eef6c69-8051-43f7-b2e2-db88d8d5d76c and Voice Notes https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479
+AI ASSISTANT: give yours the GitHub link and it can help with setup and settings.

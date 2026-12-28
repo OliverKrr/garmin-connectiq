@@ -139,3 +139,12 @@ LTE upload is therefore switched off: `Features.LTE` in `source/Features.mc` is 
 hides the setting on the watch and skips the route; the phone setting is commented out in
 `resources/settings/settings.xml`. To offer it again, set the constant to true and restore that
 entry. Debug builds still offer MENU, "Upload via LTE" to test the route.
+
+## More apps
+
+- [Run Cockpit](../run-cockpit): a full-screen running page with pace, heart rate and power by zone
+- [Sauna Cockpit](../sauna-cockpit): sauna rounds with a countdown, heart rate and heat alerts
+- [Coach Glance](../coach-glance): your coach's daily note and the load numbers from Intervals.icu
+
+Questions about setup or settings? Give your AI assistant the link to this page, or
+[open an issue](https://github.com/OliverKrr/garmin-connectiq/issues).
