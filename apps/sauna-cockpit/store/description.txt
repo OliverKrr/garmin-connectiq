@@ -4,7 +4,7 @@ IMPORTANT: Garmin rates its watches for -20 to 45 C. A sauna is far hotter, so w
 
 HOW IT WORKS
 - START starts a session in the heat phase, round 1.
-- BACK switches phase: heat, cool-down, heat (next round). Each phase is a lap. Pressed by mistake? Press BACK again within 3 s to undo it.
+- BACK switches phase: heat, cool-down, heat (next round). Each phase is a lap. Press BACK again within 3 s to undo it.
 - UP / DOWN switch pages: cockpit, heat table, rest table and an all-black page.
 - START again pauses: Resume, Settings, Save or Discard.
 - MENU (hold UP) opens the settings on the watch, before or during a session.
@@ -19,7 +19,7 @@ COCKPIT
 - Heart rate in your Garmin heart-rate zone colours, with a graph of the current phase and its low and high.
 - Watch temperature: yellow at the pre-warning, red at the alert. Total time and a large clock.
 
-ALERTS (vibrate, beep and screen light are each optional; each kind has its own vibration)
+ALERTS (vibration, beep and light are optional)
 - End of the heat phase and of the cool-down: three short taps.
 - Watch temperature pre-warning, default 42 C: two long buzzes, cover the watch with your hand. It warns again if the reading drops 1 C and climbs back.
 - Watch temperature alert, default 44 C: long-short-long, leave the sauna.
@@ -46,6 +46,6 @@ SETTINGS (on the watch or in the Garmin Connect app)
 - Save as activity in Garmin Connect.
 - Record as: Other (default; calories counted, the session stays out of stress statistics) or Meditation (Garmin keeps measuring stress during the session, no calories).
 
-MORE FREE APPS: Run Cockpit https://apps.garmin.com/apps/6eef6c69-8051-43f7-b2e2-db88d8d5d76c and Voice Notes https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479
+MORE FREE APPS: Run Cockpit https://apps.garmin.com/apps/6eef6c69-8051-43f7-b2e2-db88d8d5d76c, Voice Notes https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479, Coach Glance https://apps.garmin.com/apps/89c26703-facc-46fc-81ab-c012d02f5a10
 AI ASSISTANT: give yours the GitHub link.
 Questions, ideas: https://github.com/OliverKrr/garmin-connectiq/issues or a review here

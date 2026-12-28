@@ -179,10 +179,8 @@ The **beta listing** was created on 2026-12-13 with 0.1.0 and the "Beta App" opt
 embeds the screenshots); `store/screenshots/` are VM simulator captures (fenix 9 Pro 51 mm, 0.6.0) with the
 demo feed: week, today, fitness over a year, weekly load, volume per sport.
 
-The **public listing** was submitted with 1.0.0 on 2026-12-28 and waits for Garmin's approval (up to
-3 days): [apps-developer.garmin.com/apps/89c26703-facc-46fc-81ab-c012d02f5a10](https://apps-developer.garmin.com/apps/89c26703-facc-46fc-81ab-c012d02f5a10)
-(a Store page id; the app id is the manifest's `e8c89934...`; the public page is the same id under
-apps.garmin.com). Category Health & Fitness / Running, user data collected: no; the form has no
-keywords field. Once it is live, update
-"private beta" in `apps/coach-glance/README.md`, "no public listing yet" in its `COACH_SETUP.md`,
-the root `README.md` table and the other apps' "More free apps".
+The **public listing** was submitted with 1.0.0 on 2026-12-28 and was public on 2026-12-29:
+[apps.garmin.com/apps/89c26703-facc-46fc-81ab-c012d02f5a10](https://apps.garmin.com/apps/89c26703-facc-46fc-81ab-c012d02f5a10)
+(a Store page id; the app id is the manifest's `e8c89934...`; the dashboard page is the same id under
+apps-developer.garmin.com). Category Health & Fitness / Running, user data collected: no; the form has no
+keywords field. Tag `coach-glance-v1.0.0` is at the release commit, not at a later one.

@@ -4,7 +4,7 @@ An open-source monorepo of Garmin Connect IQ apps in Monkey C, one directory per
 `apps/`: the Run Cockpit data field (`run-cockpit`, public and beta listings), the Sauna Cockpit
 watch app (`sauna-cockpit`, public and beta listings), the Voice Notes watch app (`voice-notes`,
 public and beta listings; records notes and uploads them to a self-hosted server, see its README)
-and the Coach Glance watch app (`coach-glance`, beta listing only; shows the coach's daily note
+and the Coach Glance watch app (`coach-glance`, public and beta listings; shows the coach's daily note
 and load numbers from Intervals.icu). Every app has the same shape: `manifest.xml`, `monkey.jungle` and `monkey-beta.jungle`,
 `source/`, `resources/`, `tests/`, a `README.md` for users, a `CHANGELOG.md`, and its Store files
 in `store/`. Every `just` recipe that acts on an app takes its directory name and defaults to

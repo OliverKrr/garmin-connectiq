@@ -18,7 +18,7 @@ SETUP:
 2. Open Garmin Connect, then Activity and App Settings, then this data field, and set your threshold pace. Pace colouring stays off until it is set.
 3. HR zones come from your watch user profile (running zones).
 
-SETTINGS (the watch does not show setting descriptions, so they are documented here):
+SETTINGS:
 - Climb metric: Grade-adjusted pace (GAP, default) or Power. It takes the place of pace in the current and lap cells on climbs (labels GP, GL or PW, LP) and fills the bottom-right cell (average GAP or average power). GAP uses pace-zone colours and numbers and needs only altitude, best from a barometric altimeter; power needs running power (native wrist power or a power sensor).
 - Show climb metric: Auto (by grade, default) shows pace on the flat and downhill and switches to the climb metric on climbs; or Never (always pace) / Always. Average pace is always shown.
 - Grade to show the climb metric (%): in Auto, the grade at which the current and lap cells switch (default 3).
@@ -26,6 +26,6 @@ SETTINGS (the watch does not show setting descriptions, so they are documented h
 - Threshold pace (m:ss per km): your threshold running pace, e.g. 3:41. The chosen preset scales its zones from this. Example: threshold pace 4:00 with 80/20 Run puts your threshold at the zone 4/5 edge, zone 1 slower than 5:16/km, and zone 7 faster than 3:29/km.
 - Custom pace boundaries (s/km): only used when the model is Custom. Enter 4 paces (for 5 zones) or 6 paces (for 7 zones) in seconds per km, slow to fast. Example: 360,320,280,250 gives five zones with edges at 6:00, 5:20, 4:40, and 4:10 per km.
 
-MORE FREE APPS: Sauna Cockpit https://apps.garmin.com/apps/c5f36f7b-e69a-4011-b20f-05c4dcfb1681 and Voice Notes https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479
+MORE FREE APPS: Sauna Cockpit https://apps.garmin.com/apps/c5f36f7b-e69a-4011-b20f-05c4dcfb1681, Voice Notes https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479, Coach Glance https://apps.garmin.com/apps/89c26703-facc-46fc-81ab-c012d02f5a10
 AI: give your assistant the GitHub link for help. Free AI running coach setup there too.
 Questions, bugs, ideas: https://github.com/OliverKrr/garmin-connectiq/issues or a review here

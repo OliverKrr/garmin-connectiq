@@ -25,6 +25,7 @@ Requires a watch with a microphone and Connect IQ 6.0.3: fenix 8 and 9 (all size
 MORE FREE APPS
 - Run Cockpit https://apps.garmin.com/apps/6eef6c69-8051-43f7-b2e2-db88d8d5d76c
 - Sauna Cockpit https://apps.garmin.com/apps/c5f36f7b-e69a-4011-b20f-05c4dcfb1681
+- Coach Glance https://apps.garmin.com/apps/89c26703-facc-46fc-81ab-c012d02f5a10
 
 PRIVACY: your recordings go only to your own server: https://github.com/OliverKrr/garmin-connectiq/blob/main/apps/voice-notes/PRIVACY.md
 AI ASSISTANT: give yours the two GitHub links and it can help with setup and settings. An assistant that coaches you can also get your notes: the server files them into a folder it reads.

@@ -18,9 +18,8 @@ The person does this part. Coach Glance needs a supported watch
 ([list](https://github.com/OliverKrr/garmin-connectiq/blob/main/apps/coach-glance/README.md#devices)) whose activities, HRV and resting HR reach Intervals.icu; in Intervals.icu that is
 Settings, Garmin Connect.
 
-1. Search for Coach Glance in the Connect IQ app on the phone and install it. If it is not there, it
-   has no public listing yet: tell the person so and stop here, or set up the notes already, which
-   also show in the Intervals.icu calendar. (Building it from source is for developers: a copied app
+1. Install [Coach Glance from the Connect IQ Store](https://apps.garmin.com/apps/89c26703-facc-46fc-81ab-c012d02f5a10):
+   open the link on the phone, or search for it in the Connect IQ app. (Building it from source is for developers: a copied app
    gets no settings page on the phone, so the key has to go into
    `resources/settings/properties.xml` before the build.)
 2. In Intervals.icu open Settings, Developer Settings and create an API key.

@@ -16,7 +16,7 @@ goes through the [Voice Notes](../voice-notes) app (see "Talk to coach").
 1. **Data.** Your watch's activities, HRV and resting HR have to reach
    [Intervals.icu](https://intervals.icu) (free): connect Garmin Connect in its Settings.
 2. **API key.** In Intervals.icu, Settings, Developer Settings, create an API key.
-3. **App.** Install Coach Glance (still a private beta; the public Store listing is being prepared), open its settings in the Connect IQ app on the phone and enter the
+3. **App.** Install [Coach Glance from the Connect IQ Store](https://apps.garmin.com/apps/89c26703-facc-46fc-81ab-c012d02f5a10), open its settings in the Connect IQ app on the phone and enter the
    key. The week and the stats fill at the next refresh. To look around first, enter `demo`.
 4. **A coach (optional).** The week and the stats need none. For the daily note, any person with
    access to your calendar can write it, or your AI assistant can. Paste this into Claude (chat or
