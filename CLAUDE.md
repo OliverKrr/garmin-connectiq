@@ -81,9 +81,12 @@ or editing anything in an app's `store/`.
   `docs/store-screenshots.md` patches the source temporarily: revert those patches before any commit.
 
 **Guardrail.** Packaging (`just release`, `just package`, `just tag`) is local and safe to run.
-Everything outward-facing belongs to the user: the Store upload (a manual dashboard step, there
-is no API), `git push` of a tag, and `just github-release`. The one exception is a **beta** upload
-the user asks for, which a session runs in the browser (`RELEASING.md`, "A beta upload run by Claude"). Hand over the built `.iq` and never
+The Store upload (a manual dashboard step, there is no API) and `git push` of a beta's tag belong to
+the user; a session uploads only when the user asks for that upload, and runs it in the browser
+(`RELEASING.md`, "A beta upload run by Claude"). `just github-release` needs no question (Oliver,
+2026-12-28): run it for every public version as soon as its public Store page shows that version,
+so GitHub and the Store stay in sync. It pushes the version's tag and attaches `bin/<app>.iq`, so run it
+before the next build of that app. Hand over the built `.iq` and never
 report the app as published. With `push.followTags` set (as on the maintainer's machine), a
 plain `git push` also publishes every annotated tag on the pushed history. So create a release
 tag only once the user has agreed to push it, or push commits with `git push --no-follow-tags`.

@@ -76,7 +76,8 @@ Each listing shows its own "What's New", so they don't carry the same text:
    `git push origin <app>-vX.Y.Z`. This is the only durable link from a Store version to its exact
    source, since CI cannot rebuild the binary (Garmin's MFA blocks headless SDK logins). Tag
    **every** shipped version.
-5. **GitHub Release (public milestones only)** — `just github-release X.Y.Z <app>` pushes the tag
+5. **GitHub Release (every public version, without asking)** — once the public Store page shows the
+   version, `just github-release X.Y.Z <app>` pushes the tag
    and publishes a GitHub Release carrying that version's folded public note with the built `.iq`
    attached, so the repo the Store links to shows a real release history. Betas get **no** GitHub
    Release. The `.iq` is the Store bundle (archival) — sideloaders build a per-device `.prg` with
@@ -96,9 +97,9 @@ Each listing shows its own "What's New", so they don't carry the same text:
    Garmin's manual review; test on a couple of the listed device simulators before submitting.
    Bump to `1.0.0` for the public launch.
 
-> Claude prepares the `.iq`, notes, and local tag; it does **not** upload, push, or publish a release.
-> Those outward-facing steps (`git push` of a tag, `just github-release`, the dashboard submit) are
-> yours. Never report an app as "published" — hand the artifact to the human for the final submit.
+> Claude prepares the `.iq`, notes and local tag. The dashboard submit and pushing a beta's tag happen
+> only when you ask for them; the GitHub Release of a public version that is live follows by itself
+> (step 5). Never report an app as "published" before its Store page shows the version.
 
 ## A beta upload run by Claude
 

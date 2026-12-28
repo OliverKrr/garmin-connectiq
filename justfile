@@ -193,11 +193,11 @@ tag app="run-cockpit":
     echo "created local tag ${tag}"
     echo "after the Store upload is accepted, push it:  git push origin ${tag}"
 
-# Publish a GitHub Release for a PUBLIC milestone. OUTWARD-FACING: run this yourself, after the public
-# Store upload is accepted. Pushes the app-scoped tag, then creates the release with that version's
+# Publish a GitHub Release for a PUBLIC version, as soon as its public Store page shows that version (no
+# question needed) and before the next build of the app. Pushes the app-scoped tag, then creates the release with that version's
 # folded public note (its section of whats-new-public.txt) and the built .iq attached. Betas get no
 # GitHub Release. The .iq is the Store bundle (archival) — sideloaders build a per-device .prg instead.
-# Push the tag and publish a GitHub Release for a public milestone (outward-facing), e.g. `just github-release 1.0.0 sauna-cockpit`
+# Push the tag and publish a GitHub Release for a public version that is live in the Store, e.g. `just github-release 1.0.0 sauna-cockpit`
 github-release VERSION app="run-cockpit":
     #!/usr/bin/env bash
     set -euo pipefail
@@ -220,4 +220,4 @@ github-release VERSION app="run-cockpit":
 release VERSION app="run-cockpit": (bump VERSION app) (package app)
     @echo "Next: add the {{VERSION}} section to apps/{{app}}/CHANGELOG.md (+ the folded note in apps/{{app}}/store/whats-new-public.txt for a public milestone), commit, then:"
     @echo "      just publish-assist {{app}}  ->  upload in the dashboard  ->  just tag {{app}}  ->  git push the tag"
-    @echo "      public milestone only, after the upload is accepted:  just github-release {{VERSION}} {{app}}"
+    @echo "      public version only, once its Store page shows it:  just github-release {{VERSION}} {{app}}"
