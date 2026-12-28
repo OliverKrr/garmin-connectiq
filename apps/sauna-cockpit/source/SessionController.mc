@@ -19,6 +19,8 @@ const STATE_PAUSED = 2;
 const UNDO_MS = 3000;
 // A button press or an alert shows a dimmed or dark screen at full brightness this long.
 const WAKE_MS = 10000;
+// How often the temperature history is read, short enough for the alerts.
+const HISTORY_MS = 10000;
 
 // Vibration patterns, each with its own feel so the wrist tells them apart without looking:
 // a short tap acknowledges a button, three quick taps mean a phase timer ran out, two long buzzes
@@ -51,6 +53,8 @@ class SessionController {
     private var _startEpoch as Number = 0;
     private var _hr as Number or Null = null;
     private var _temp as Float or Null = null;
+    private var _historyTemp as Float or Null = null;
+    private var _historyAt as Number or Null = null;
     private var _fPhase as FitContributor.Field or Null = null;
     private var _fTemp as FitContributor.Field or Null = null;
     private var _fLapRound as FitContributor.Field or Null = null;
@@ -134,8 +138,18 @@ class SessionController {
     function hr() as Number or Null { return _hr; }
     function temp() as Float or Null { return _temp; }
 
-    // Newest internal-sensor sample, for devices whose Sensor.Info carries no temperature.
+    // Newest internal-sensor sample, for devices whose Sensor.Info carries no temperature. Read every
+    // HISTORY_MS, not on every sensor event: opening the history each second only costs battery.
     function historyTemp() as Float or Null {
+        var now = System.getTimer();
+        if (_historyAt == null || now - (_historyAt as Number) >= HISTORY_MS || now < (_historyAt as Number)) {
+            _historyAt = now;
+            _historyTemp = readHistoryTemp();
+        }
+        return _historyTemp;
+    }
+
+    private function readHistoryTemp() as Float or Null {
         if (!(Toybox has :SensorHistory) || !(SensorHistory has :getTemperatureHistory)) { return null; }
         var it = SensorHistory.getTemperatureHistory({:period => 1});
         var s = it != null ? it.next() : null;

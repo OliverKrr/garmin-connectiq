@@ -24,6 +24,7 @@ class Notes {
     var target as String? = null;
     var recTarget as String? = null;
     private var _tick as Timer.Timer = new Timer.Timer();
+    private var _ticks as Number = 0;
     private var _boot as Timer.Timer = new Timer.Timer();
 
     function initialize() {
@@ -143,8 +144,11 @@ class Notes {
         WatchUi.requestUpdate();
     }
 
+    // Every second while recording. The stamp holds for an hour, so once a minute is enough: each
+    // one is a write to the watch's storage.
     function onTick() as Void {
-        Queue.markForeground(true);
+        _ticks++;
+        if (_ticks % 60 == 0) { Queue.markForeground(true); }
         WatchUi.requestUpdate();
     }
 

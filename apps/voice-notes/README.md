@@ -8,7 +8,7 @@ them and lists them on a web page. It needs the microphone API of Connect IQ
 6.0.3 (SDK 9.3). Notes upload through the phone; LTE upload is built but switched off (see
 "Open questions").
 
-**[Get it on the Connect IQ Store](https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479)** · **[Store description](store/description.txt)** · **[Changelog](CHANGELOG.md)**
+**[Get it on the Connect IQ Store](https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479)** · **[Store description](store/description.txt)** · **[Changelog](CHANGELOG.md)** · **[Privacy](PRIVACY.md)**
 
 ## Controls
 
