@@ -116,15 +116,22 @@ class CoachView extends WatchUi.View {
         var title = ramp instanceof Float ? "RAMP " + (ramp >= 0 ? "+" : "") + ramp.format("%.1f") : "6 WEEKS";
         dc.setColor(Style.GREY, Graphics.COLOR_TRANSPARENT);
         dc.drawText(w / 2, h * 11 / 100, Graphics.FONT_XTINY, title, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-        Style.lines(dc, w * 15 / 100, h * 17 / 100, w * 70 / 100, h * 22 / 100, [f["ctl"], f["atl"]],
+        // The numbers sit above the HRV line at 59 %; where the fonts are large for the screen they
+        // move up and the chart gives way.
+        var small = dc.getFontHeight(Graphics.FONT_SMALL);
+        var statY = h * 59 / 100 - dc.getFontHeight(Graphics.FONT_XTINY) * 85 / 100 - small * 62 / 100;
+        if (statY > h * 46 / 100) { statY = h * 46 / 100; }
+        var chart = statY - small * 45 / 100 - h * 17 / 100;
+        if (chart > h * 22 / 100) { chart = h * 22 / 100; }
+        Style.lines(dc, w * 15 / 100, h * 17 / 100, w * 70 / 100, chart, [f["ctl"], f["atl"]],
             [Style.FITNESS, Style.FATIGUE], [3, 2], 0);
 
         var fit = Feed.last(f["ctl"]);
         var fat = Feed.last(f["atl"]);
         var form = Feed.form(f);
-        stat(dc, w * 27 / 100, h * 46 / 100, fit == null ? "--" : fit.toString(), "fitness", Style.FITNESS);
-        stat(dc, w * 50 / 100, h * 46 / 100, fat == null ? "--" : fat.toString(), "fatigue", Style.FATIGUE);
-        stat(dc, w * 73 / 100, h * 46 / 100, form == null ? "--" : Style.signed(form), "form", Style.formColor(form));
+        stat(dc, w * 27 / 100, statY, fit == null ? "--" : fit.toString(), "fitness", Style.FITNESS);
+        stat(dc, w * 50 / 100, statY, fat == null ? "--" : fat.toString(), "fatigue", Style.FATIGUE);
+        stat(dc, w * 73 / 100, statY, form == null ? "--" : Style.signed(form), "form", Style.formColor(form));
 
         // HRV as 7-day mean against the 28-day mean, the way the coach reads it.
         var line = "";
@@ -185,7 +192,7 @@ class CoachView extends WatchUi.View {
                 dc.setColor(Style.TEXT, Graphics.COLOR_TRANSPARENT);
                 dc.setPenWidth(w / 200 + 1);
                 dc.drawRoundedRectangle(x - _gap / 2 + 1, dotY - r - h / 60, _gap - 2,
-                    labelY + dc.getFontHeight(Graphics.FONT_XTINY) / 2 + h / 100 - (dotY - r - h / 60), r);
+                    labelY + dc.getFontHeight(Graphics.FONT_XTINY) * 45 / 100 - (dotY - r - h / 60), r);
                 dc.setPenWidth(1);
             }
             if ((d[1] as Array).size() > 0) {

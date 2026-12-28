@@ -136,8 +136,19 @@ rewriting today's note.
 
 ## Devices
 
-fēnix 8 (43, 47 mm, Pro, Solar), fēnix 9 (43, 47 mm, Pro, Pro Solar), Forerunner 965 and 970,
-MARQ Gen 3. It needs API 5.1 for notifications.
+69 round watches with Connect IQ 5.0 or newer:
+
+- **fēnix, epix, Enduro, tactix, quatix:** fēnix 7, 7 Pro, 8, 8 Pro, 9, 9 Pro and E in every size, epix
+  (Gen 2) and epix Pro, Enduro 3 and 4, and the tactix and quatix models built on them
+- **Forerunner:** 70, 165, 170, 255, 265, 570, 955, 965, 970, with their S and Music versions
+- **Venu and vívoactive:** Venu 2, 2 Plus, 2S, 3, 3S and 4, vívoactive 5 and 6
+- **Others:** Instinct 3 AMOLED, MARQ (Gen 2 and 3), Descent G2 and Mk3, D2 Mach 1, Mach 2 and
+  Air X10, Approach S50, S70 and S72
+
+The Venu 2 family and the D2 Air X10 (API 5.0) show no notification when the coach's note changes; everything else works
+the same. Not supported: rectangular screens (Venu X1, Venu Sq 2, Edge), the Instincts with a
+cut-out in the screen, the Instinct Crossover with its hands over the text, and older
+watches such as the fēnix 6 or Forerunner 245, most of which give background work too little memory.
 
 ## Development
 

@@ -80,7 +80,7 @@ class DayView extends WatchUi.View {
         var w = dc.getWidth();
         var h = dc.getHeight();
         dc.setColor(Style.GREY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h * 9 / 100, Graphics.FONT_XTINY, label(), Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(w / 2, h * 9 / 100, Graphics.FONT_XTINY, label(dc), Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
         var lines = _lines as Array<Array>;
         for (var i = 0; i < lines.size(); i++) {
             var l = lines[i];
@@ -124,11 +124,20 @@ class DayView extends WatchUi.View {
     }
 
     // "TODAY · MON 15", "TOMORROW · TUE 16", "THU 18".
-    private function label() as String {
+    // "TODAY · MON 28", or only "TODAY" where the round screen has no room for both.
+    private function label(dc as Graphics.Dc) as String {
         var m = Time.today().add(new Time.Duration(_offset * 86400));
         var g = Gregorian.info(m, Time.FORMAT_MEDIUM);
         var date = (g.day_of_week as String).toUpper() + " " + g.day;
-        return _offset == 0 ? "TODAY · " + date : (_offset == 1 ? "TOMORROW · " + date : date);
+        if (_offset > 1) {
+            return date;
+        }
+        var name = _offset == 0 ? "TODAY" : "TOMORROW";
+        var full = name + " · " + date;
+        var h = dc.getHeight();
+        var glyphs = dc.getFontHeight(Graphics.FONT_XTINY) * 6 / 10;
+        var room = Round.width(dc.getWidth(), h, h * 9 / 100 - glyphs / 2, glyphs);
+        return dc.getTextWidthInPixels(full, Graphics.FONT_XTINY) <= room ? full : name;
     }
 
     // The day as blocks: [text, font, color, prefix, prefix colour, isPill].

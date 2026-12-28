@@ -4,6 +4,10 @@ Coach Glance, versioned by [SemVer](https://semver.org/). Released through a pri
 first. `just package-beta coach-glance` regenerates the beta listing's What's New
 (`store/whats-new.txt`) from the released history below, so keep entries short and plain ASCII.
 
+## [Unreleased]
+- 54 more supported watches (69 in total): every round watch with Connect IQ 5.0 or newer, among them fenix 7 and E, epix Gen 2, Forerunner 70 to 970, Venu 2 to 4, vivoactive 5 and 6, Instinct 3 AMOLED, Enduro 3 and 4, MARQ, Descent, D2 and Approach.
+- Small screens: the numbers on the week no longer run into the HRV line, and a day's title is never cut off.
+
 ## [0.5.0] - 2026-12-28
 - Stats: a new page with the hours per week by sport (run, bike, gym, other) and each sport's weekly average.
 - Every stats page zooms with a tap or START: 6 weeks, 3 months, 6 months, 1 year. Swipes, UP and DOWN turn the pages.
