@@ -58,6 +58,17 @@ self-contained, so link other repos by public URL only, never by local path.
   `just package-beta` and `just validate-store-text`. Change their sources (`manifest.xml`,
   `store/beta-app-id`, `CHANGELOG.md`) instead.
 
+## Rules of Garmin and Intervals.icu
+
+`docs/store-and-api-rules.md` is the checklist from Garmin's review guidelines and developer agreement and
+from Intervals.icu's API terms, plus a table of when each app uses the network. Read it before starting a
+new app, before adding or changing a web request, background work, a permission, a login or stored user
+data, and before a first public listing. An app that breaks these terms can be taken down.
+
+- Fetch only when the result can have changed, and draw from Storage meanwhile. Coach Glance keeps
+  that decision in `source/Due.mc`, and `tests/DueTest.mc` counts a day's requests.
+- A new outside service gets its terms read first and its own section in that file.
+
 ## Releases and Store text
 
 `RELEASING.md` holds the release procedure, the two listings (Beta and Public, with their app ids

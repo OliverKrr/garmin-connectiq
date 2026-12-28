@@ -58,7 +58,9 @@ Each listing shows its own "What's New", so they don't carry the same text:
 
 ## Steps
 
-0. Compare `cover.png`, `hero.png` and every screenshot with the app as it is now, and redo what
+0. For a new app, or a version that changes requests, permissions, a login or stored data, go through
+   [docs/store-and-api-rules.md](docs/store-and-api-rules.md).
+   Compare `cover.png`, `hero.png` and every screenshot with the app as it is now, and redo what
    changed ([docs/store-screenshots.md](docs/store-screenshots.md)). Replace changed images on the
    dashboard with the upload.
 1. `just release X.Y.Z <app>` — bumps the version and builds `bin/<app>-beta.iq`, plus
