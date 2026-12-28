@@ -4,7 +4,7 @@ Voice Notes, versioned by [SemVer](https://semver.org/). Released through a priv
 and from 1.0.0 also a public one. `just package-beta voice-notes` regenerates the beta listing's What's New
 (`store/whats-new.txt`) from the released history below, so keep entries short and plain ASCII.
 
-## [Unreleased]
+## [1.2.1] - 2026-12-29
 - Less work while recording: the app no longer writes to the watch's storage every second.
 - A privacy notice, linked from the description.
 
@@ -45,29 +45,18 @@ and from 1.0.0 also a public one. `just package-beta voice-notes` regenerates th
 - New setting: retry waiting notes every 5 to 60 minutes (default 15).
 
 ## [0.2.1] - 2026-11-03
-- Upload results name their route (phone or LTE) and keep the error code.
-- A dropped connection or a timeout is retried twice at once before an upload gives up.
-- Playback errors show their code, and one that ended the app shows on the next start.
+- Upload results name their route (phone or LTE) and keep the error code; a dropped connection is retried twice at once.
+- Playback errors show their code.
 
 ## [0.2.0] - 2026-11-03
-- Past notes on the watch: DOWN and UP step through them from the record screen, START plays one
-  through the speaker, MENU deletes it. The app always opens on the record screen.
-- Uploaded notes stay for playback for 7 days and within 1 MB (both settings); the oldest go first.
-  Notes not uploaded yet are never deleted automatically.
+- Past notes on the watch: DOWN and UP step through them, START plays one through the speaker, MENU deletes it.
+- Uploaded notes stay for playback for 7 days and within 1 MB (both settings). Notes not uploaded yet are never deleted automatically.
 - Glance in the widget loop: how many notes wait.
-- The background retry stays out while the app is open.
 
 ## [0.1.1] - 2026-11-02
-- Fix: 0.1.0 crashed when an upload started, so right after a recording and then on every start.
-  Its request parameters were numbers, which Connect IQ rejects with a non-JSON body.
-- No crash loop: if the app stops during an upload, the next start shows where it stopped
-  ("stopped at ...") and uploads only from MENU, Upload now.
-- Upload and LTE errors show on the status line instead of closing the app.
+- Fix: 0.1.0 crashed when an upload started. If the app stops during an upload, the next start shows where.
 - Spaces or line breaks pasted into the URL or token settings are ignored.
 
 ## [0.1.0] - 2026-11-02
-- First beta: START records a note (Ogg Opus, 16 kHz mono), START or BACK stops it.
-- Notes upload in pieces to the server in the settings, through the phone or over the watch's
-  LTE, and stay on the watch until the server confirms the whole note.
+- First beta: START records a note, which uploads in pieces to the server in the settings and stays on the watch until the server confirms all of it.
 - Waiting notes retry in the background every 15 minutes and after each activity.
-- MENU: upload now, or delete the notes still waiting.

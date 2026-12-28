@@ -1,3 +1,7 @@
+Version 1.2.1 - 2026-12-29
+- Less work while recording: the app no longer writes to the watch's storage every second.
+- A privacy notice, linked from the description: your recordings go only to your own server.
+
 Version 1.2.0 - 2026-12-28
 - Pause and resume, requested on GitHub: UP (swipe down on two-button watches) or a tap on the orange button pauses a recording and continues the same note. The microphone is off while paused, and nothing uploads until you save.
 - New icon in the look all our apps share.
