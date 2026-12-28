@@ -10,6 +10,7 @@ A calendar event in the NOTE category on Intervals.icu. Its name is the headline
 LET CLAUDE WRITE IT
 Claude (chat or Claude Code) or another AI assistant can write the note every morning from your HRV, load and plan. Give it this link and ask it to set up your watch note:
 https://github.com/OliverKrr/garmin-connectiq/blob/main/apps/coach-glance/COACH_SETUP.md
+It also points to two open source projects for a coach that remembers your goals and training: coachctl and coaching-mcp.
 SETTINGS
 - Intervals.icu API key and athlete id (0 = your own).
 - Refresh every N minutes (default 30).

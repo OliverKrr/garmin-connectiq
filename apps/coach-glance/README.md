@@ -29,6 +29,10 @@ goes through the [Voice Notes](../voice-notes) app (see "Talk to coach").
    own connector, a third-party one, the [coachctl](https://github.com/OliverKrr/coachctl) command
    line or the API), how to write the note, and which rules to keep for the next day.
 
+For a coach that also remembers your goals and training, see
+[coachctl](https://github.com/OliverKrr/coachctl) (Claude Code, on your own computer) and
+[coaching-mcp](https://github.com/OliverKrr/coaching-mcp) (chat apps, on a server you host).
+
 ## Screens
 
 **The week** is the start screen: six weeks of fitness (blue) and fatigue (purple), today's
