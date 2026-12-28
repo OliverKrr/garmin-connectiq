@@ -65,8 +65,9 @@ record app="run-cockpit":
     uv run --script tools/fit_fields.py bin/vm/{{app}}-activity.fit --expect bin/vm/{{app}}-fit_contributions.json
 
 # The VM itself, e.g. `just vm start|stop|screen|peek|ssh|check` (tools/ciq-vm.sh)
+[positional-arguments]
 vm *args:
-    tools/ciq-vm.sh {{args}}
+    tools/ciq-vm.sh "$@"
 
 # Launch this Mac's simulator (a GUI window on this desktop)
 sim-local:
