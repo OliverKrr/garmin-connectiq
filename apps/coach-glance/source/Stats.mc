@@ -9,10 +9,11 @@ import Toybox.Time.Gregorian;
 // the background service, which has too little memory for a year: one Intervals.icu /totals
 // request that sums every week of the last year on the server, so the watch gets WEEKS small rows,
 // and the year's activities (date, sport and time only) in CHUNK-week pieces for the volume per
-// sport. /totals can filter by sport too, but it answers for the athlete's sport groups, and
+// sport. The whole year of activities is read once a week; in between only the last RECENT weeks
+// are read again and the older ones kept. /totals can filter by sport too, but it answers for the athlete's sport groups, and
 // strength usually sits in "Other" together with walks and skiing.
 //   "t" fetched at, epoch seconds      "d" the local day it was fetched on, YYYY-MM-DD
-//   "m" Monday of the first week
+//   "m" Monday of the first week        "tv" the whole year's volume fetched at, epoch seconds
 //   "load" training load per week (sum of the activities' icu_training_load)
 //   "ctl" "atl" "hrv" "rhr" weekly means of fitness, fatigue, HRV and resting HR
 //   "v" minutes per week and sport, keyed like Note.sportOf: "R" run, "B" bike, "S" strength,
@@ -25,6 +26,8 @@ module Stats {
     const SPORTS = ["R", "B", "S", "O"];
     const KEY = "stats";
     const MAX_AGE = 3 * 3600;
+    const RECENT = 5;
+    const VOLUME_AGE = 7 * 86400;
 
     function load() as Dictionary? {
         var s = Application.Storage.getValue(KEY);
@@ -103,6 +106,47 @@ module Stats {
             v[SPORTS[k]] = a;
         }
         return v;
+    }
+
+    // The volume per week of an older copy, in seconds, moved to weeks starting at Monday `first`, with the
+    // last RECENT weeks set to 0 for a new count. Null when the copy cannot serve: no volume, or
+    // its weeks lie more than RECENT - 1 behind.
+    function keptVolume(s as Dictionary?, first as String) as Dictionary? {
+        if (s == null || !(s["v"] instanceof Dictionary) || !(s["m"] instanceof String)) {
+            return null;
+        }
+        var shift = 0;
+        while (!weeksBefore(first, shift).equals(s["m"])) {
+            shift++;
+            if (shift >= RECENT) {
+                return null;
+            }
+        }
+        var old = s["v"] as Dictionary;
+        var v = noVolume(WEEKS);
+        for (var k = 0; k < SPORTS.size(); k++) {
+            var a = v[SPORTS[k]] as Array<Number>;
+            var b = old[SPORTS[k]];
+            if (!(b instanceof Array) || b.size() != WEEKS) {
+                return null;
+            }
+            for (var i = 0; i < WEEKS - RECENT; i++) {
+                a[i] = (b[i + shift] as Number) * 60;
+            }
+        }
+        return v;
+    }
+
+    // The date n weeks before a YYYY-MM-DD, counted from noon like Feed.day.
+    function weeksBefore(date as String, n as Number) as String {
+        if (n == 0) {
+            return date;
+        }
+        var at = Gregorian.moment({:year => (date.substring(0, 4) as String).toNumber() as Number,
+            :month => (date.substring(5, 7) as String).toNumber() as Number,
+            :day => (date.substring(8, 10) as String).toNumber() as Number, :hour => 12});
+        var g = Gregorian.utcInfo(at.subtract(new Time.Duration(n * 7 * 86400)) as Time.Moment, Time.FORMAT_SHORT);
+        return g.year.format("%04d") + "-" + (g.month as Number).format("%02d") + "-" + g.day.format("%02d");
     }
 
     // Adds the seconds of the activities that fall in the weeks from..to-1 to v. The moving time
@@ -343,13 +387,17 @@ class StatsFetch {
     private var _stats as Dictionary = {};
     private var _volume as Dictionary = {};
     private var _from as Number = 0;  // first week of the activities being loaded
+    private var _all as Boolean = false;
+    private var _volumeAt as Number = 0;
 
     function initialize(done as Method(ok as Boolean, msg as String) as Void) {
         _done = done;
         _mondays = Stats.mondays();
     }
 
-    function start() as Void {
+    // all = read the whole year of activities, also when a recent copy could serve.
+    function start(all as Boolean) as Void {
+        _all = all;
         if ("demo".equals(Application.Properties.getValue("apiKey"))) {
             Stats.save(Stats.demo());
             _done.invoke(true, "ok");
@@ -358,6 +406,10 @@ class StatsFetch {
         var opts = Fetcher.options();
         if (opts == null) {
             _done.invoke(false, "no API key");
+            return;
+        }
+        if (Refusal.waiting(Time.now().value()) == 429) {
+            _done.invoke(false, Fetcher.LIMITED);
             return;
         }
         Communications.makeWebRequest(Fetcher.url("/totals"), {
@@ -371,11 +423,22 @@ class StatsFetch {
 
     function onTotals(code as Number, data as Dictionary or String or Null) as Void {
         if (code != 200 || !(data instanceof Dictionary)) {
-            _done.invoke(false, Fetcher.explain("stats", code));
+            _done.invoke(false, Fetcher.failed("stats", code));
             return;
         }
         _stats = Stats.compact(data, _mondays);
-        _volume = Stats.noVolume(Stats.WEEKS);
+        var old = Stats.load();
+        var at = old != null ? old["tv"] : null;
+        var kept = !_all && at instanceof Number && Time.now().value() - at < Stats.VOLUME_AGE
+            ? Stats.keptVolume(old, _mondays[0]) : null;
+        if (kept != null) {
+            _volume = kept;
+            _volumeAt = at as Number;
+            _from = Stats.WEEKS - Stats.RECENT;
+        } else {
+            _volume = Stats.noVolume(Stats.WEEKS);
+            _volumeAt = Time.now().value();
+        }
         activities();
     }
 
@@ -405,9 +468,10 @@ class StatsFetch {
             var old = Stats.load();
             if (old != null && old["v"] instanceof Dictionary && (_stats["m"] as String).equals(old["m"])) {
                 _stats["v"] = old["v"];
+                _stats["tv"] = old["tv"];
             }
             store(0);
-            _done.invoke(false, Fetcher.explain("activities", code));
+            _done.invoke(false, Fetcher.failed("activities", code));
             return;
         }
         Stats.addVolume(_volume, list, _mondays, _from, to());
@@ -418,6 +482,7 @@ class StatsFetch {
         }
         Stats.toMinutes(_volume);
         _stats["v"] = _volume;
+        _stats["tv"] = _volumeAt;
         store(Time.now().value());
         _done.invoke(true, "ok");
     }

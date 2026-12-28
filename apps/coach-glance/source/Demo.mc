@@ -20,7 +20,7 @@ module Demo {
             rhr[i] = 42 + i % 3;
         }
         return {
-            "t" => Time.now().value(), "d" => Feed.day(0),
+            "t" => Time.now().value(), "tw" => Time.now().value(), "d" => Feed.day(0),
             "ctl" => ctl, "atl" => atl, "hrv" => hrv, "rhr" => rhr, "ramp" => 3.4,
             "n" => [
                 Note.parse("Tempo, but with the brakes on",

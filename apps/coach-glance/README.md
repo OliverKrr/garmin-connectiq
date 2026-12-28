@@ -71,10 +71,11 @@ DOWN or swipes turn its four pages, and a tap or START zooms the page out: 6 wee
   range shows how the past compares. The 7-day mean turns amber below the band (HRV) or above it
   (resting HR).
 
-The year comes from five small Intervals.icu requests (`/totals`, summed per week on the server,
+The year comes from small Intervals.icu requests (`/totals`, summed per week on the server,
 and `/activities` in four pieces with only date, sport and time) that run only while the app is
-open: the week screen loads it after its own refresh when the stored copy is from an earlier day or
-older than 3 hours, so the stats show at once. MENU on the stats screen loads it again.
+open. The whole year of activities is read once a week, in between only the last five weeks (two requests
+instead of five): the week screen loads it after its own refresh when the stored copy is from an earlier day or
+older than 3 hours, so the stats show at once. MENU on the stats screen loads the whole year again.
 
 MENU (hold UP) opens **Talk to coach** (only when Voice Notes is installed), **Stats** and
 **Refresh**.
@@ -90,13 +91,23 @@ for watch faces that show one.
 | --- | --- | --- |
 | Intervals.icu API key | empty | From Intervals.icu, Settings, Developer Settings. `demo` shows sample data without an account |
 | Athlete id | `0` | `0` means the key's own athlete |
-| Refresh every N minutes | 30 | Background refresh, 15 to 240 |
+| Check for a new coach note, minutes | 30 | How often the background looks for today's note in the morning, 15 to 240 |
 | Notify on new coach note | on | A notification when today's or tomorrow's note changes |
 
-The app refreshes in the background at that interval and whenever it opens on data older than
-ten minutes. Each refresh makes three requests (wellness for 42 days, the coming week's notes,
-the coming week's planned workouts without their text), far below Intervals.icu's limits. The first refresh after installing records the notes without
-notifying.
+Everything on screen comes from the watch's storage, so it shows at once and without a phone. The app asks
+Intervals.icu only when something can have changed:
+
+- **In the background, everything** (three requests: wellness for 42 days, the coming week's notes, its planned
+  workouts without their text) at the start of a day, soon after an activity, hourly in the morning until today's
+  HRV is there, and otherwise every four hours.
+- **In the background, only the notes** (one request) at the interval above from 5:00 to 11:00 until today's note is
+  there, then every two hours. So a note changed later in the day can take up to two hours to buzz.
+- **At night**, from 23:00 to 5:00, nothing.
+- **When you open the app**, the notes if they are older than ten minutes, and everything if it is older than an
+  hour. MENU, Refresh loads everything at once.
+
+That is about 25 to 35 background requests a day. When Intervals.icu answers that there were too many, the app
+waits an hour. The first refresh after installing records the notes without notifying.
 
 ## The coach note
 

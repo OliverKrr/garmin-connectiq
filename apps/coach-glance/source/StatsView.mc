@@ -32,17 +32,18 @@ class StatsView extends WatchUi.View {
 
     function onShow() as Void {
         if (!Stats.fresh(Stats.load())) {
-            fetch();
+            fetch(false);
         }
     }
 
-    function fetch() as Void {
+    // all = the whole year again instead of the recent weeks (MENU).
+    function fetch(all as Boolean) as Void {
         if (_fetch != null) {
             return;
         }
         _error = null;
         _fetch = new StatsFetch(method(:onFetched));
-        (_fetch as StatsFetch).start();
+        (_fetch as StatsFetch).start(all);
         WatchUi.requestUpdate();
     }
 
@@ -604,7 +605,7 @@ class StatsDelegate extends WatchUi.BehaviorDelegate {
 
     // MENU (hold UP) loads the year again.
     function onMenu() as Boolean {
-        _view.fetch();
+        _view.fetch(true);
         return true;
     }
 }

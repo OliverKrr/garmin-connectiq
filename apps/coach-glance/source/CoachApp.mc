@@ -6,7 +6,7 @@ import Toybox.Time;
 import Toybox.WatchUi;
 
 // Coach Glance: training load from Intervals.icu and the coach's note for today on the watch.
-// A background service refreshes every refreshMin minutes; the glance, the pages and a watch-face
+// A background service keeps it current (Due says when it asks); the glance, the pages and a watch-face
 // complication all read the same compact feed in Storage.
 (:background, :glance)
 class CoachApp extends Application.AppBase {
@@ -45,21 +45,31 @@ class CoachApp extends Application.AppBase {
     }
 
     function onSettingsChanged() as Void {
+        Refusal.keyChanged();
         schedule(true);
         WatchUi.requestUpdate();
     }
 
-    // Registers the refresh every refreshMin minutes (min 15), unless it already runs at that rate.
+    (:background, :glance)
+    static function refreshSeconds() as Number {
+        var m = Application.Properties.getValue("refreshMin");
+        return (m instanceof Number && m >= 15 ? m : 30) * 60;
+    }
+
+    // Registers the background wake-up every refreshMin minutes (min 15), unless it already runs at
+    // that rate, and the one after an activity.
     (:glance)
     static function schedule(force as Boolean) as Void {
-        var m = Application.Properties.getValue("refreshMin");
-        var mins = m instanceof Number && m >= 15 ? m : 30;
+        if (!Background.getActivityCompletedEventRegistered()) {
+            Background.registerForActivityCompletedEvent();
+        }
+        var secs = refreshSeconds();
         var current = Background.getTemporalEventRegisteredTime();
-        if (!force && current instanceof Time.Duration && current.value() == mins * 60) {
+        if (!force && current instanceof Time.Duration && current.value() == secs) {
             return;
         }
         try {
-            Background.registerForTemporalEvent(new Time.Duration(mins * 60));
+            Background.registerForTemporalEvent(new Time.Duration(secs));
         } catch (e) {
         }
     }

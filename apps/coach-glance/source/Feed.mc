@@ -5,7 +5,8 @@ import Toybox.Time.Gregorian;
 
 // The compact feed the fetch writes to Storage and the app's views read:
 //   "v"   format version (VERSION); an older feed counts as missing
-//   "t"   fetched at, epoch seconds          "d"  the local day it was fetched for, YYYY-MM-DD
+//   "t"   notes fetched at, epoch seconds    "tw" everything fetched at (Due.FULL)
+//   "d"  the local day it was fetched for, YYYY-MM-DD
 //   "ctl" "atl" "hrv" "rhr"  one Number per day, oldest first, -1 where Intervals has no value
 //   "ramp" ramp rate (Float) or null
 //   "n"   WEEK coach notes, today first (Note.parse or null)

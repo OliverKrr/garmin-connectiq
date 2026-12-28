@@ -28,12 +28,11 @@ class CoachView extends WatchUi.View {
     }
 
     function onShow() as Void {
-        var f = Feed.load();
-        var stale = f == null || Feed.age(f) != 0 || Time.now().value() - (f["t"] as Number) > 600;
-        if (stale) {
-            refresh();
-        } else {
+        var what = Due.open(Feed.load(), Time.now().value(), System.getClockTime().hour, Due.lastActivity());
+        if (what == Due.NONE) {
             prefetch();
+        } else {
+            sync(what);
         }
     }
 
@@ -44,20 +43,25 @@ class CoachView extends WatchUi.View {
             return;
         }
         _stats = new StatsFetch(method(:onStats));
-        (_stats as StatsFetch).start();
+        (_stats as StatsFetch).start(false);
     }
 
     function onStats(ok as Boolean, msg as String) as Void {
         _stats = null;
     }
 
+    // MENU, Refresh: everything, whatever Due says.
     function refresh() as Void {
+        sync(Due.FULL);
+    }
+
+    private function sync(what as Number) as Void {
         if (syncing) {
             return;
         }
         syncing = true;
         _fetcher = new Fetcher(method(:onFetched));
-        (_fetcher as Fetcher).start();
+        (_fetcher as Fetcher).start(what);
         WatchUi.requestUpdate();
     }
 

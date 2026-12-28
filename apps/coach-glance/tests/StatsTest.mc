@@ -69,3 +69,22 @@ function stats_mondaysEndThisWeek(logger as Test.Logger) as Boolean {
     return ms.size() == Stats.WEEKS && Feed.day(-back).equals(ms[ms.size() - 1])
         && Feed.day(-back - 7 * (Stats.WEEKS - 1)).equals(ms[0]) && back >= 0 && back <= 6;
 }
+
+(:test)
+function stats_keptVolumeShiftsAndClearsRecentWeeks(logger as Test.Logger) as Boolean {
+    var v = Stats.noVolume(Stats.WEEKS);
+    var run = v["R"] as Array<Number>;
+    for (var i = 0; i < Stats.WEEKS; i++) { run[i] = i; }
+    var s = {"m" => "2025-12-29", "v" => v};
+    var same = Stats.keptVolume(s, "2025-12-29") as Dictionary;
+    var next = Stats.keptVolume(s, "2026-01-05") as Dictionary;
+    var a = same["R"] as Array<Number>;
+    var b = next["R"] as Array<Number>;
+    var last = Stats.WEEKS - Stats.RECENT;
+    logger.debug([a[3], b[3], a[last - 1], a[last], b[last]].toString());
+    // The clock change in March lies between these two Mondays.
+    var spring = Stats.weeksBefore("2026-04-06", 2);
+    return a[3] == 180 && b[3] == 240 && a[last - 1] == (last - 1) * 60 && a[last] == 0 && b[last] == 0
+        && Stats.keptVolume(s, "2026-02-09") == null && Stats.keptVolume(null, "2025-12-29") == null
+        && "2026-03-23".equals(spring) && run[3] == 3;
+}

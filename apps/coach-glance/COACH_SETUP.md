@@ -197,7 +197,8 @@ https://raw.githubusercontent.com/OliverKrr/garmin-connectiq/main/apps/coach-gla
   again as plain lines.
 - **The dot is hollow:** the note has no `status`, or a word the app does not know. For a preview of a
   later day that is intended.
-- **An old note shows:** the watch refreshes every 30 minutes by default and needs the phone nearby.
+- **An old note shows:** the watch looks for today's note every 30 minutes from 5:00 to 11:00 until there is one, then every
+  two hours, not at night, and needs the phone nearby.
   MENU, Refresh loads it at once.
 - **No numbers at all:** the API key is missing or wrong in the app's settings on the phone.
 
