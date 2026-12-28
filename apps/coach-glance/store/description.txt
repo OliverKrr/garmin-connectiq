@@ -6,7 +6,10 @@ SCREENS
 - A day: go, caution or back-off status, headline, floor, plan and ceiling, the alternatives (or ...), and the coach's text, wrapped to the round screen and turned a screen at a time.
 - A glance with form and today's headline, and a Form complication for watch faces.
 THE COACH NOTE
-A calendar event in the NOTE category on Intervals.icu. Its name is the headline; its description may start with the lines status: green, amber or red; floor:; plan:; ceiling:; up to three option: lines for alternatives; followed by free text. Anyone or anything that can write such a note can coach you through this app.
+A calendar event in the NOTE category on Intervals.icu. Its name is the headline; its description may start with the lines status: green, amber or red; floor:; plan:; ceiling:; up to three option: lines for alternatives; followed by free text. Anyone or anything that can write such a note can coach you through this app. Without a coach, the week, the planned workouts and the stats still work.
+LET CLAUDE WRITE IT
+Claude (chat or Claude Code) or another AI assistant can write the note every morning from your HRV, load and plan. Give it this link and ask it to set up your watch note:
+https://github.com/OliverKrr/garmin-connectiq/blob/main/apps/coach-glance/COACH_SETUP.md
 SETTINGS
 - Intervals.icu API key and athlete id (0 = your own).
 - Refresh every N minutes (default 30).

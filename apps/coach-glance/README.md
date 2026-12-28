@@ -6,8 +6,28 @@ the note your coach left for today: a headline, a go/caution/back-off status, a 
 floor to ceiling and a few lines of why. The coach can be a person or an agent; anything that can
 write an Intervals.icu calendar note can drive it.
 
-It reads Intervals.icu only, with your own API key, and writes nothing there. A note to the coach
+It reads Intervals.icu only, with your own API key, and writes nothing there: the key stays on your phone and watch. A note to the coach
 goes through the [Voice Notes](../voice-notes) app (see "Talk to coach").
+
+## Set up
+
+1. **Data.** Your watch's activities, HRV and resting HR have to reach
+   [Intervals.icu](https://intervals.icu) (free): connect Garmin Connect in its Settings.
+2. **API key.** In Intervals.icu, Settings, Developer Settings, create an API key.
+3. **App.** Install Coach Glance (still a private beta; the public Store listing is being prepared), open its settings in the Connect IQ app on the phone and enter the
+   key. The week and the stats fill at the next refresh. To look around first, enter `demo`.
+4. **A coach (optional).** The week and the stats need none. For the daily note, any person with
+   access to your calendar can write it, or your AI assistant can. Paste this into Claude (chat or
+   Claude Code), or another assistant that can open links:
+
+   ```text
+   Read https://raw.githubusercontent.com/OliverKrr/garmin-connectiq/main/apps/coach-glance/COACH_SETUP.md
+   and help me set up the daily watch note for my Coach Glance app.
+   ```
+
+   [COACH_SETUP.md](COACH_SETUP.md) tells the assistant how to reach your calendar (Intervals.icu's
+   own connector, a third-party one, the [coachctl](https://github.com/OliverKrr/coachctl) command
+   line or the API), how to write the note, and which rules to keep for the next day.
 
 ## Screens
 
