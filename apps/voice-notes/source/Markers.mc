@@ -5,15 +5,17 @@ import Toybox.System;
 
 // The save and discard cues shown while recording, at the edge next to the button that does it,
 // as Garmin's own activity screens do: a green check by START (upper right) and a red X by BACK
-// (lower right). Pure geometry, so the hit test is unit-tested.
+// (lower right); and pause or resume by UP, at the left edge. Pure geometry, so the hit test is unit-tested.
 // Also the button hints: watches with only START and BACK (Venu 4, Venu X1, Approach S72) have no
 // DOWN or MENU key, so the hints name the swipe and the long press instead.
 module Markers {
     const SAVE = 1;
     const DISCARD = 2;
+    const PAUSE = 3;
     // Degrees above (+) or below (-) the 3 o'clock line: START and BACK on the fenix 9 Pro.
     const SAVE_DEG = 30;
     const DISCARD_DEG = -30;
+    const PAUSE_DEG = 180;
 
     // The marker's centre on a screen of width w and height h. Every supported watch has START at
     // about 2 o'clock and BACK at about 4 o'clock (simulator.json key positions, 21-31 degrees off
@@ -24,7 +26,7 @@ module Markers {
         var a = Math.toRadians(deg);
         if (w != h) {
             var dy = (w / 2 * Math.sin(a) / Math.cos(a)).toNumber();
-            return [w - radius(w, h) - m, h / 2 - dy];
+            return [Math.cos(a) < 0 ? radius(w, h) + m : w - radius(w, h) - m, h / 2 - dy];
         }
         var r = w / 2 - radius(w, h) - m;
         return [w / 2 + (r * Math.cos(a)).toNumber(), h / 2 - (r * Math.sin(a)).toNumber()];
@@ -34,11 +36,12 @@ module Markers {
         return (w < h ? w : h) / 16;
     }
 
-    // SAVE, DISCARD or 0 for a tap at (x, y); the hit area is twice the drawn radius.
+    // SAVE, DISCARD, PAUSE or 0 for a tap at (x, y); the hit area is twice the drawn radius.
     function hit(x as Number, y as Number, w as Number, h as Number) as Number {
         var reach = radius(w, h) * 2;
         if (near(x, y, center(w, h, SAVE_DEG), reach)) { return SAVE; }
         if (near(x, y, center(w, h, DISCARD_DEG), reach)) { return DISCARD; }
+        if (near(x, y, center(w, h, PAUSE_DEG), reach)) { return PAUSE; }
         return 0;
     }
 
@@ -53,7 +56,8 @@ module Markers {
         return (System.getDeviceSettings().inputButtons & System.BUTTON_INPUT_DOWN) != 0;
     }
 
-    function draw(dc as Graphics.Dc) as Void {
+    // `paused` turns the pause cue into one for resuming.
+    function draw(dc as Graphics.Dc, paused as Boolean) as Void {
         var w = dc.getWidth();
         var h = dc.getHeight();
         var r = radius(w, h);
@@ -73,5 +77,15 @@ module Markers {
         dc.drawLine(d[0] - k, d[1] - k, d[0] + k, d[1] + k);
         dc.drawLine(d[0] - k, d[1] + k, d[0] + k, d[1] - k);
         dc.setPenWidth(1);
+        var p = center(w, h, PAUSE_DEG);
+        dc.setColor(Graphics.COLOR_ORANGE, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(p[0], p[1], r);
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+        if (paused) {
+            dc.fillPolygon([[p[0] - k * 3 / 4, p[1] - k], [p[0] - k * 3 / 4, p[1] + k], [p[0] + k, p[1]]]);
+        } else {
+            dc.fillRectangle(p[0] - k, p[1] - k, k * 3 / 4, k * 2);
+            dc.fillRectangle(p[0] + k / 4, p[1] - k, k * 3 / 4, k * 2);
+        }
     }
 }

@@ -17,17 +17,22 @@ The app always opens on the record screen.
 | Button | Record screen | On a note |
 | --- | --- | --- |
 | START | Start recording; again to stop and save (green check) | Play; again to stop |
-| DOWN / UP | Step to the newest note / back. While recording: DOWN asks "Discard recording?", UP does nothing | Older note / newer note, then the record screen |
+| DOWN / UP | Step to the newest note / back. While recording: DOWN asks "Discard recording?", UP pauses and resumes | Older note / newer note, then the record screen |
 | BACK | While recording: asks "Discard recording?" (red X); yes deletes it, no keeps recording. Otherwise: leave the app | Back to the record screen |
 | MENU (hold UP) | Upload now, delete the notes still waiting, or settings | Delete this note |
 
 Two-button watches (Venu 4, Venu X1, Approach S72) have only START and BACK: swipe up and down
-step through the notes (swipe up while recording asks to discard, like DOWN), and a long press on
+step through the notes (while recording, swipe up asks to discard, like DOWN, and swipe down pauses, like UP), and a long press on
 the screen or a swipe left opens the menu; the screen says "hold: menu" and "swipe up: N notes".
 The long press and the swipe left open the menu on every watch.
 
-While recording, a green check by START and a red X by BACK show what each does; a tap on the
-check saves, a tap on the X asks to discard, other taps do nothing. A discarded recording leaves
+While recording, a green check by START, a red X by BACK and an orange pause button at the left edge
+show what each does; a tap on the check saves, on the X asks to discard, on the orange button pauses or
+resumes, other taps do nothing.
+
+**Pause:** the microphone is off, the time stands still, and nothing uploads. Resuming continues the same
+note; START saves it and BACK asks to discard, without resuming first. A short vibration confirms both.
+The longest-note setting counts recorded time only. A discarded recording leaves
 nothing on the watch and never uploads; leaving the app while recording still saves it.
 
 The record screen shows the elapsed time while recording, otherwise how many notes wait, the last
@@ -100,6 +105,10 @@ name is a lowercase word (letters, digits, hyphens).
 1. `Recorder` captures Ogg Opus, 16 kHz mono, with Garmin's noise filter when the watch has it,
    and writes the stream to `Application.Storage` in pieces of the piece size while recording.
    The recording in progress is stored too (`cur`), so a note survives the app being closed.
+   `Audio.Capture` has no pause, so pausing ends the capture and resuming starts another one, which
+   begins a new Ogg stream. `OggJoiner` turns the pieces into one stream while they arrive (it drops
+   the repeated headers and rewrites page numbers, times and checksums), so players and servers see
+   an ordinary recording.
 2. On stop the note joins the queue (`Queue`) and `Uploader` starts: through the phone when one
    is connected. Without one the note waits; the LTE route (`Communications.enableConnection`)
    is off while `Features.LTE` is false.
@@ -146,5 +155,6 @@ entry. Debug builds still offer MENU, "Upload via LTE" to test the route.
 - [Sauna Cockpit](../sauna-cockpit): sauna rounds with a countdown, heart rate and heat alerts
 - [Coach Glance](../coach-glance): your coach's daily note and the load numbers from Intervals.icu
 
-Questions about setup or settings? Give your AI assistant the link to this page, or
-[open an issue](https://github.com/OliverKrr/garmin-connectiq/issues).
+Questions, bugs or a feature you miss? [Open an issue](https://github.com/OliverKrr/garmin-connectiq/issues),
+or write a review on the app's Store page. For setup and settings, your AI assistant can help too: give it
+the link to this page.

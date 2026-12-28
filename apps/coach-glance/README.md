@@ -174,5 +174,6 @@ watches such as the fēnix 6 or Forerunner 245, most of which give background wo
 - [Sauna Cockpit](../sauna-cockpit): sauna rounds with a countdown, heart rate and heat alerts
 - [Voice Notes](../voice-notes): speak a note into the watch, read it later on your own server
 
-Questions about setup or settings? Give your AI assistant the link to this page, or
-[open an issue](https://github.com/OliverKrr/garmin-connectiq/issues).
+Questions, bugs or a feature you miss? [Open an issue](https://github.com/OliverKrr/garmin-connectiq/issues),
+or write a review on the app's Store page. For setup and settings, your AI assistant can help too: give it
+the link to this page.

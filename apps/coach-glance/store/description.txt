@@ -19,7 +19,7 @@ SETTINGS
 TALK TO COACH
 With the Voice Notes app (https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479) installed, MENU, Talk to coach records a voice note addressed to your coach.
 GOOD TO KNOW
-Works on 69 round watches with Connect IQ 5.0 or newer. Training guidance, not medical advice. Not affiliated with Intervals.icu. Questions and bugs: https://github.com/OliverKrr/garmin-connectiq/issues
+Works on 69 round watches with Connect IQ 5.0 or newer. Training guidance, not medical advice. Not affiliated with Intervals.icu. Questions, bugs, ideas: https://github.com/OliverKrr/garmin-connectiq/issues or a review here
 MORE FREE APPS
 Run Cockpit, a full-screen running data field: https://apps.garmin.com/apps/6eef6c69-8051-43f7-b2e2-db88d8d5d76c
 Sauna Cockpit, a sauna timer with heart rate: https://apps.garmin.com/apps/c5f36f7b-e69a-4011-b20f-05c4dcfb1681

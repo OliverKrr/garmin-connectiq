@@ -68,5 +68,6 @@ From the simulator (fēnix 9 Pro 51 mm) with a made-up run, on dark and light ba
 - [Voice Notes](../voice-notes): speak a note into the watch, read it later on your own server
 - [Coach Glance](../coach-glance): your coach's daily note and the load numbers from Intervals.icu
 
-Questions about setup or settings? Give your AI assistant the link to this page, or
-[open an issue](https://github.com/OliverKrr/garmin-connectiq/issues).
+Questions, bugs or a feature you miss? [Open an issue](https://github.com/OliverKrr/garmin-connectiq/issues),
+or write a review on the app's Store page. For setup and settings, your AI assistant can help too: give it
+the link to this page.

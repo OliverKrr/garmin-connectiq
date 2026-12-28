@@ -17,7 +17,7 @@ function markers_hitOnEachMarkerAndNowhereElse(logger as Test.Logger) as Boolean
     return Markers.hit(s[0], s[1], 466, 466) == Markers.SAVE
         && Markers.hit(d[0] + 20, d[1] - 20, 466, 466) == Markers.DISCARD
         && Markers.hit(233, 233, 466, 466) == 0
-        && Markers.hit(40, 233, 466, 466) == 0;
+        && Markers.hit(233, 40, 466, 466) == 0;
 }
 
 (:test)

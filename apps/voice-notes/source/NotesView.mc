@@ -1,4 +1,5 @@
 import Toybox.Application;
+import Toybox.Attention;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.System;
@@ -94,6 +95,20 @@ class Notes {
             if (recTarget != null) { Queue.tagCurrent(recTarget as String); }
             _tick.start(method(:onTick), 1000, true);
         }
+        WatchUi.requestUpdate();
+    }
+
+    // UP, a swipe down or the orange cue while recording. The short vibration tells an unintended
+    // press from a wanted one without a look at the watch.
+    function togglePause() as Void {
+        if (!recorder.isRecording()) { return; }
+        if (recorder.isPaused()) {
+            var err = recorder.resume();
+            status = err != null ? err : "";
+        } else {
+            recorder.pause();
+        }
+        if (Attention has :vibrate) { Attention.vibrate([new Attention.VibeProfile(50, 150)]); }
         WatchUi.requestUpdate();
     }
 
@@ -204,7 +219,8 @@ class NotesView extends WatchUi.View {
         var w = dc.getWidth();
         var h = dc.getHeight();
         var rec = _n.recorder.isRecording();
-        dc.setColor(rec ? Graphics.COLOR_RED : Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
+        var paused = _n.recorder.isPaused();
+        dc.setColor(rec && !paused ? Graphics.COLOR_RED : Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(w / 2, h * 40 / 100, h / 6);
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         if (rec) {
@@ -212,15 +228,19 @@ class NotesView extends WatchUi.View {
             dc.drawText(w / 2, h * 40 / 100, Graphics.FONT_MEDIUM, (s / 60) + ":" + (s % 60).format("%02d"),
                 Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
             // Clear of the red X at BACK, which sits beside the gap between these two lines.
-            if (_n.recTarget != null) {
+            var top = paused ? (_n.status.length() > 0 ? _n.status : "paused") : "";
+            if (_n.recTarget != null) { top += (paused ? ", for " : "for ") + _n.recTarget; }
+            if (top.length() > 0) {
                 dc.setColor(Graphics.COLOR_ORANGE, Graphics.COLOR_TRANSPARENT);
-                dc.drawText(w / 2, h * 12 / 100, Graphics.FONT_XTINY, "for " + _n.recTarget, Graphics.TEXT_JUSTIFY_CENTER);
+                dc.drawText(w / 2, h * 12 / 100, Graphics.FONT_XTINY, top, Graphics.TEXT_JUSTIFY_CENTER);
                 dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
             }
             dc.drawText(w / 2, h * 62 / 100, Graphics.FONT_XTINY, "START: save", Graphics.TEXT_JUSTIFY_CENTER);
+            dc.drawText(w / 2, h * 71 / 100, Graphics.FONT_XTINY,
+                (Markers.hasDown() ? "UP: " : "tap left: ") + (paused ? "resume" : "pause"), Graphics.TEXT_JUSTIFY_CENTER);
             dc.drawText(w / 2, h * 80 / 100, Graphics.FONT_XTINY,
                 Markers.hasDown() ? "BACK, DOWN: discard" : "BACK: discard", Graphics.TEXT_JUSTIFY_CENTER);
-            Markers.draw(dc);
+            Markers.draw(dc, paused);
             return;
         }
         dc.drawText(w / 2, h * 40 / 100, Graphics.FONT_SMALL, "REC",
@@ -311,7 +331,12 @@ class NotesDelegate extends WatchUi.BehaviorDelegate {
         return true;
     }
 
+    // UP: pause or resume while recording, otherwise the newer note.
     function onPreviousPage() as Boolean {
+        if (_n.recorder.isRecording()) {
+            _n.togglePause();
+            return true;
+        }
         _n.move(-1);
         return true;
     }
@@ -329,8 +354,8 @@ class NotesDelegate extends WatchUi.BehaviorDelegate {
         return false;
     }
 
-    // While recording, a tap on the green check saves and one on the red X asks to discard;
-    // other taps do nothing. Otherwise a tap does what START does.
+    // While recording, a tap on the green check saves, one on the red X asks to discard and one on
+    // the orange cue pauses or resumes; other taps do nothing. Otherwise a tap does what START does.
     function onTap(evt as WatchUi.ClickEvent) as Boolean {
         if (!_n.recorder.isRecording()) { return start(); }
         var xy = evt.getCoordinates();
@@ -340,6 +365,8 @@ class NotesDelegate extends WatchUi.BehaviorDelegate {
             _n.recorder.stop();
         } else if (which == Markers.DISCARD) {
             _n.askDiscard();
+        } else if (which == Markers.PAUSE) {
+            _n.togglePause();
         }
         return true;
     }

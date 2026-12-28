@@ -1,0 +1,22 @@
+name: Question, bug or idea
+description: Anything about one of the watch apps
+body:
+  - type: dropdown
+    id: app
+    attributes:
+      label: App
+      options: [Run Cockpit, Sauna Cockpit, Voice Notes, Coach Glance]
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: What would you like to know, fix or have?
+      description: For a bug, what you did, what you expected and what happened. This is public, so leave out tokens, keys and server addresses.
+    validations:
+      required: true
+  - type: input
+    id: watch
+    attributes:
+      label: Watch model and app version
+      placeholder: fenix 9 Pro 47 mm, 1.1.2

@@ -28,4 +28,4 @@ SETTINGS (the watch does not show setting descriptions, so they are documented h
 
 MORE FREE APPS: Sauna Cockpit https://apps.garmin.com/apps/c5f36f7b-e69a-4011-b20f-05c4dcfb1681 and Voice Notes https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479
 AI ASSISTANT: give yours the GitHub link and it can help with setup and settings.
-Bugs and ideas: https://github.com/OliverKrr/garmin-connectiq/issues
+Questions, bugs, ideas: https://github.com/OliverKrr/garmin-connectiq/issues or a review here

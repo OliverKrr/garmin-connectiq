@@ -5,6 +5,7 @@ and from 1.0.0 also a public one. `just package-beta voice-notes` regenerates th
 (`store/whats-new.txt`) from the released history below, so keep entries short and plain ASCII.
 
 ## [Unreleased]
+- Pause and resume: UP (swipe down on two-button watches) or a tap on the orange button pauses a recording and continues the same note. The microphone is off while paused, and nothing uploads until you save.
 - New icon in the look all our apps share.
 
 ## [1.1.2] - 2026-12-19
