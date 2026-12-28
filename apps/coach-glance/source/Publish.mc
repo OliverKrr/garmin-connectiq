@@ -38,30 +38,54 @@ module Publish {
         var first = !(seen instanceof Dictionary);
         var old = first ? {} : seen as Dictionary;
         var now = {} as Dictionary;
-        var title = null;
+        var day = 0;
         var note = null;
         var dates = [Feed.day(0), Feed.day(1)];
         for (var i = 0; i < 2; i++) {
             var n = Feed.dayOf(f, i)[0] as Dictionary?;
             var fp = Note.fingerprint(n);
             now[dates[i]] = fp;
-            if (title == null && n != null && fp.length() > 0 && !fp.equals(old[dates[i]])) {
-                title = i == 0 ? "Coach · today" : "Coach · tomorrow";
+            if (note == null && n != null && fp.length() > 0 && !fp.equals(old[dates[i]])) {
+                day = i;
                 note = n;
             }
         }
         Application.Storage.setValue(SEEN_KEY, now as Dictionary<Application.PropertyKeyType, Application.PropertyValueType>);
-        if (first || title == null || !notify || !enabled() || !(Toybox has :Notifications)) {
+        if (first || note == null || !notify || !enabled() || !(Toybox has :Notifications)) {
             return;
         }
         var n = note as Dictionary;
         try {
-            Notifications.showNotification(title, Note.str(n["h"]), {
-                :body => Note.str(n["b"]),
+            Notifications.showNotification(title(n, day), day == 0 ? "Coach, today" : "Coach, tomorrow", {
+                :body => text(n),
+                :actions => [{:label => "Open", :data => "open"}],
                 :dismissPrevious => true
             });
         } catch (e) {
         }
+    }
+
+    // The watch first shows the icon and this title alone; the subtitle and body follow only once the
+    // notification is opened. So the title says what the note says, not that there is one.
+    function title(n as Dictionary, day as Number) as String {
+        var h = Note.str(n["h"]);
+        if (h.length() == 0) {
+            h = Note.str(n["p"]);
+        }
+        if (h.length() == 0) {
+            h = "new coach note";
+        }
+        return (day == 0 ? "Today: " : "Tomorrow: ") + h;
+    }
+
+    // Plan, then the reason; a note without either still says something.
+    function text(n as Dictionary) as String {
+        var p = Note.str(n["p"]);
+        var b = Note.str(n["b"]);
+        if (p.length() > 0) {
+            return b.length() > 0 ? p + "\n" + b : p;
+        }
+        return b.length() > 0 ? b : "Open Coach Glance for the week.";
     }
 
     function enabled() as Boolean {

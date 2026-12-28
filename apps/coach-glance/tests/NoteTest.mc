@@ -152,3 +152,14 @@ function feed_cacheFollowsStoredTime(logger as Test.Logger) as Boolean {
     logger.debug([same, fresh, gone].toString());
     return same && fresh && gone;
 }
+
+(:test)
+function publish_notificationTitleCarriesTheHeadline(logger as Test.Logger) as Boolean {
+    var full = Note.parse("Tempo", "status: green\nplan: 5x1 km\nHRV normal.");
+    var bare = Note.parse("", "plan: 40' easy");
+    var empty = Note.parse(null, null);
+    logger.debug([Publish.title(full, 0), Publish.text(full), Publish.title(empty, 1)].toString());
+    return "Today: Tempo".equals(Publish.title(full, 0)) && "5x1 km\nHRV normal.".equals(Publish.text(full))
+        && "Tomorrow: 40' easy".equals(Publish.title(bare, 1)) && Publish.text(bare).length() > 0
+        && "Tomorrow: new coach note".equals(Publish.title(empty, 1)) && Publish.text(empty).length() > 0;
+}

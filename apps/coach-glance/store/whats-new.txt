@@ -1,3 +1,10 @@
+Version 1.0.1 - 2026-12-29
+- Fixed: a notification showed only "Coach, today" and never the headline. Now it starts with the headline, and opening it shows the plan and the reason.
+- Far fewer requests: about 30 a day in the background instead of 144, and none at night. Load and HRV are fetched when they can have changed (new day, after an activity, in the morning until HRV is there), and in between only the coach's notes. Everything still shows at once from the watch.
+- A coach note changed after 11:00 can take up to two hours to notify; opening the app loads it.
+- Stats load with two requests instead of five on most days.
+- When Intervals.icu limits the requests, the app waits an hour instead of asking again.
+
 Version 1.0.0 - 2026-12-28
 - First public release; the same app as 0.6.0.
 

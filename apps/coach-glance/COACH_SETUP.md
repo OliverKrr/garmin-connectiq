@@ -70,7 +70,9 @@ person to open Coach Glance (or MENU, Refresh). Done when they see the headline 
 ### 5. Every day
 
 Offer a schedule if you have one: a scheduled task in a chat app, or cron with an agent's headless
-mode. Morning works best, after the night's HRV has synced. A write tool that asks for permission
+mode. Morning works best, after the night's HRV has synced. The watch looks for today's note every 30
+minutes from 5:00 to 11:00, so pick a time in there; a note written later shows up within two hours. No
+watch setting has to change for that. A write tool that asks for permission
 stops an unattended run, so the person allows it once beforehand. Check that a scheduled run sees the
 saved rules; if not, put them into its prompt. Watch the first run with the person. Without a schedule, "write my
 watch note" each morning does the same.
