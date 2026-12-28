@@ -5,6 +5,10 @@ first. `just package-beta coach-glance` regenerates the beta listing's What's Ne
 (`store/whats-new.txt`) from the released history below, so keep entries short and plain ASCII.
 
 ## [Unreleased]
+- Stats: a new page with the hours per week by sport (run, bike, gym, other) and each sport's weekly average.
+- Every stats page zooms with a tap or START: 6 weeks, 3 months, 6 months, 1 year. Swipes, UP and DOWN turn the pages.
+- Fixed: from the clock change in March to the one in October, the stats before March would have stayed empty.
+- Titles and hints on the stats pages are no longer cut off by the round screen.
 - New icon in the look all our apps share.
 
 ## [0.4.0] - 2026-12-19

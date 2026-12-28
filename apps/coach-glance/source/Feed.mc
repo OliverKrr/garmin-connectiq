@@ -172,8 +172,9 @@ module Feed {
     }
 
     // YYYY-MM-DD of today plus offset days, in the watch's local time.
+    // Counted from noon: from midnight, a clock change in between could land on the day before.
     function day(offset as Number) as String {
-        var m = Time.today().add(new Time.Duration(offset * 86400));
+        var m = Time.today().add(new Time.Duration(offset * 86400 + 43200));
         var g = Gregorian.info(m, Time.FORMAT_SHORT);
         return g.year.format("%04d") + "-" + (g.month as Number).format("%02d") + "-" + g.day.format("%02d");
     }

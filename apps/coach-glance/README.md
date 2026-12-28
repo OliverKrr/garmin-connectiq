@@ -27,22 +27,28 @@ whole screens: UP, DOWN, swipes, START or a tap turn a screen, and past the last
 next day. A swipe left jumps straight to the next day. BACK or a swipe right returns to the week.
 
 **Stats** opens with a tap on the chart or the numbers above the strip, or from the menu. UP,
-DOWN or swipes turn its three pages; BACK or a swipe right returns to the week.
+DOWN or swipes turn its four pages, and a tap or START zooms the page out: 6 weeks → 3 months →
+6 months → 1 year. Each page keeps its own range. BACK or a swipe right returns to the week.
 
 - *Fitness*: fitness and fatigue, with form under them in Intervals.icu's zones (transition, fresh,
-  grey zone, optimal, high risk), and how much fitness changed. A tap or START zooms out: 6 weeks
-  (daily) → 3 months → 6 months → 1 year (weekly means).
-- *Load per week*: the training load of the last 12 weeks; this week's bar is white, with the load
-  still planned from tomorrow on as an outline above it, and a dashed line at the average of the 4
-  weeks before.
-- *HRV and resting HR*: the last 6 weeks, daily values thin and the 7-day mean thick, over a band
-  for the normal range (mean ± 1 SD of those 6 weeks). The 7-day mean turns amber below the band
-  (HRV) or above it (resting HR).
+  grey zone, optimal, high risk), and how much fitness changed. Daily values for 6 weeks, weekly
+  means beyond.
+- *Load*: the training load per week; this week's bar is white, with the load still planned from
+  tomorrow on as an outline above it. The amber line is the average of the 4 weeks before, drawn
+  as a curve from 6 months on.
+- *Volume*: hours per week, stacked by sport in the week strip's colours (run, bike, gym, other),
+  this week and last, and each sport's average per week over the range. Moving time counts, or
+  elapsed time where an activity has none. Activities that reached Intervals.icu through Strava
+  are missing, because Strava does not let Intervals.icu pass them on.
+- *HRV and resting HR*: daily values thin and the 7-day mean thick for 6 weeks, weekly means beyond.
+  The band is your normal range now (mean ± 1 SD of the last 6 weeks) at every zoom, so a longer
+  range shows how the past compares. The 7-day mean turns amber below the band (HRV) or above it
+  (resting HR).
 
-The year comes from one Intervals.icu request (`/totals`, summed per week on the server) that runs
-only while the app is open: the week screen loads it after its own refresh when the stored copy is
-from an earlier day or older than 3 hours, so the stats show at once. MENU on the stats screen
-loads it again.
+The year comes from five small Intervals.icu requests (`/totals`, summed per week on the server,
+and `/activities` in four pieces with only date, sport and time) that run only while the app is
+open: the week screen loads it after its own refresh when the stored copy is from an earlier day or
+older than 3 hours, so the stats show at once. MENU on the stats screen loads it again.
 
 MENU (hold UP) opens **Talk to coach** (only when Voice Notes is installed), **Stats** and
 **Refresh**.

@@ -35,6 +35,33 @@ function stats_meanSdRollingAndAverageLoad(logger as Test.Logger) as Boolean {
 }
 
 (:test)
+function stats_volumePerSportAndWeek(logger as Test.Logger) as Boolean {
+    var ms = ["2026-11-30", "2026-12-07", "2026-12-14", "2026-12-21"];
+    var v = Stats.noVolume(4);
+    Stats.addVolume(v, [
+        {"start_date_local" => "2026-12-06T23:10:00", "type" => "TrailRun", "moving_time" => 3600},
+        {"start_date_local" => "2026-12-07T06:00:00", "type" => "VirtualRide", "moving_time" => 1800},
+        {"start_date_local" => "2026-12-13T18:00:00", "type" => "WeightTraining", "moving_time" => 0, "elapsed_time" => 2700},
+        {"start_date_local" => "2026-12-13T19:00:00", "type" => "AlpineSki", "moving_time" => 7200},
+        {"id" => "strava-stub"},
+        {"start_date_local" => "2026-11-29T10:00:00", "type" => "Run", "moving_time" => 999},
+        {"start_date_local" => "2026-12-14T00:00:00", "type" => "Run", "moving_time" => 999}
+    ], ms, 0, 2);
+    // The next piece brings the activity on the border again: it counts once.
+    Stats.addVolume(v, [
+        {"start_date_local" => "2026-12-14T00:00:00", "type" => "Run", "moving_time" => 1200},
+        {"start_date_local" => "2026-12-22T00:00:00", "type" => "Run", "moving_time" => 6000}
+    ], ms, 2, 4);
+    Stats.toMinutes(v);
+    var all = Stats.volume(v);
+    var avg = Stats.avgVolume(v, 13);
+    logger.debug([v, all, avg].toString());
+    // Averages: the three complete weeks, not the running one.
+    return all[0] == 60 && all[1] == 30 + 45 + 120 && all[2] == 20 && all[3] == 100
+        && (v["S"] as Array)[1] == 45 && avg[0] == 27 && avg[1] == 10 && avg[2] == 15 && avg[3] == 40;
+}
+
+(:test)
 function stats_mondaysEndThisWeek(logger as Test.Logger) as Boolean {
     var ms = Stats.mondays();
     var back = Stats.sinceMonday();

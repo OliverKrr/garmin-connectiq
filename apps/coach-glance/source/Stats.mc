@@ -7,15 +7,22 @@ import Toybox.Time.Gregorian;
 
 // Long-range numbers for the stats screen. They are fetched only when that screen opens, never by
 // the background service, which has too little memory for a year: one Intervals.icu /totals
-// request that sums every week of the last year on the server, so the watch gets WEEKS small rows.
+// request that sums every week of the last year on the server, so the watch gets WEEKS small rows,
+// and the year's activities (date, sport and time only) in CHUNK-week pieces for the volume per
+// sport. /totals can filter by sport too, but it answers for the athlete's sport groups, and
+// strength usually sits in "Other" together with walks and skiing.
 //   "t" fetched at, epoch seconds      "d" the local day it was fetched on, YYYY-MM-DD
 //   "m" Monday of the first week
 //   "load" training load per week (sum of the activities' icu_training_load)
 //   "ctl" "atl" "hrv" "rhr" weekly means of fitness, fatigue, HRV and resting HR
+//   "v" minutes per week and sport, keyed like Note.sportOf: "R" run, "B" bike, "S" strength,
+//       "O" other (0 where there was none)
 // Every series has WEEKS Numbers, oldest first, the last being the current week; -1 where
 // Intervals has no value (a week without activities has load 0).
 module Stats {
     const WEEKS = 53;
+    const CHUNK = 14;
+    const SPORTS = ["R", "B", "S", "O"];
     const KEY = "stats";
     const MAX_AGE = 3 * 3600;
 
@@ -28,9 +35,9 @@ module Stats {
         Application.Storage.setValue(KEY, s as Dictionary<Application.PropertyKeyType, Application.PropertyValueType>);
     }
 
-    // Fetched today and less than MAX_AGE ago.
+    // Complete, fetched today and less than MAX_AGE ago.
     function fresh(s as Dictionary?) as Boolean {
-        return s != null && Feed.day(0).equals(s["d"]) && s["t"] instanceof Number
+        return s != null && s["v"] instanceof Dictionary && Feed.day(0).equals(s["d"]) && s["t"] instanceof Number
             && Time.now().value() - (s["t"] as Number) < MAX_AGE;
     }
 
@@ -83,6 +90,108 @@ module Stats {
             }
         }
         return {"m" => mondays[0], "load" => load, "ctl" => ctl, "atl" => atl, "hrv" => hrv, "rhr" => rhr};
+    }
+
+    // Zeroes per sport, to be filled by addVolume.
+    function noVolume(n as Number) as Dictionary {
+        var v = {};
+        for (var k = 0; k < SPORTS.size(); k++) {
+            var a = new [n] as Array<Number>;
+            for (var i = 0; i < n; i++) {
+                a[i] = 0;
+            }
+            v[SPORTS[k]] = a;
+        }
+        return v;
+    }
+
+    // Adds the seconds of the activities that fall in the weeks from..to-1 to v. The moving time
+    // counts, or the elapsed time where there is none.
+    function addVolume(v as Dictionary, activities as Array, mondays as Array<String>, from as Number, to as Number) as Void {
+        var starts = new [mondays.size()] as Array<Number>;
+        for (var i = 0; i < starts.size(); i++) {
+            starts[i] = dayNumber(mondays[i]);
+        }
+        for (var r = 0; r < activities.size(); r++) {
+            var act = activities[r];
+            if (!(act instanceof Dictionary) || !(act["start_date_local"] instanceof String)) {
+                continue;
+            }
+            var d = dayNumber(act["start_date_local"] as String);
+            var i = starts.size() - 1;
+            while (i >= 0 && starts[i] > d) {
+                i--;
+            }
+            if (i < from || i >= to) {
+                continue;
+            }
+            var secs = Feed.whole(act["moving_time"]);
+            if (secs <= 0) {
+                secs = Feed.whole(act["elapsed_time"]);
+            }
+            if (secs > 0) {
+                var a = v[Note.sportOf(act["type"])] as Array<Number>;
+                a[i] = a[i] + secs;
+            }
+        }
+    }
+
+    // "2026-12-28..." as 20261228, to compare dates; 0 when it is none.
+    function dayNumber(s as String) as Number {
+        if (s.length() < 10) {
+            return 0;
+        }
+        var y = (s.substring(0, 4) as String).toNumber();
+        var m = (s.substring(5, 7) as String).toNumber();
+        var d = (s.substring(8, 10) as String).toNumber();
+        return y == null || m == null || d == null ? 0 : y * 10000 + m * 100 + d;
+    }
+
+    // Seconds to whole minutes, in place.
+    function toMinutes(v as Dictionary) as Void {
+        for (var k = 0; k < SPORTS.size(); k++) {
+            var a = v[SPORTS[k]] as Array<Number>;
+            for (var i = 0; i < a.size(); i++) {
+                a[i] = (a[i] + 30) / 60;
+            }
+        }
+    }
+
+    // Minutes per week over all sports.
+    function volume(v as Dictionary) as Array<Number> {
+        var n = (v["R"] as Array).size();
+        var out = new [n] as Array<Number>;
+        for (var i = 0; i < n; i++) {
+            out[i] = 0;
+            for (var k = 0; k < SPORTS.size(); k++) {
+                out[i] = out[i] + (v[SPORTS[k]] as Array<Number>)[i];
+            }
+        }
+        return out;
+    }
+
+    // Per sport, the mean minutes per week of the last n weeks without the running one. Weeks
+    // before the first activity of the year do not count, so a new account is not averaged down.
+    function avgVolume(v as Dictionary, n as Number) as Array<Number> {
+        var all = volume(v);
+        var end = all.size() - 1;
+        var from = all.size() - n;
+        if (from < 0) { from = 0; }
+        var start = 0;
+        while (start < end && all[start] == 0) {
+            start++;
+        }
+        if (start > from) { from = start; }
+        var out = new [SPORTS.size()] as Array<Number>;
+        for (var k = 0; k < SPORTS.size(); k++) {
+            var a = v[SPORTS[k]] as Array<Number>;
+            var sum = 0;
+            for (var i = from; i < end; i++) {
+                sum += a[i];
+            }
+            out[k] = end > from ? (sum + (end - from) / 2) / (end - from) : 0;
+        }
+        return out;
     }
 
     // One number of a /totals Stats object (count, total, avg, stddev), rounded, or dflt.
@@ -206,16 +315,34 @@ module Stats {
             rhr[i] = (45 - i / 26 + Math.sin(i * 0.5)).toNumber();
         }
         load[WEEKS - 1] = 120;
+        var v = noVolume(WEEKS);
+        var run = v["R"] as Array<Number>;
+        var bike = v["B"] as Array<Number>;
+        var gym = v["S"] as Array<Number>;
+        var other = v["O"] as Array<Number>;
+        for (var i = 0; i < WEEKS; i++) {
+            var easy = i % 4 == 3 ? 60 : 100;
+            run[i] = ((150 + i + 40 * Math.sin(i * 0.9)) * easy / 100).toNumber();
+            bike[i] = ((90 + 60 * Math.sin(i * 0.25)) * easy / 100).toNumber();
+            gym[i] = i % 5 == 0 ? 40 : 80;
+            other[i] = i % 6 == 2 ? 120 : 0;
+        }
+        run[WEEKS - 1] = 65;
+        bike[WEEKS - 1] = 0;
+        gym[WEEKS - 1] = 40;
         var ms = mondays();
         return {"t" => Time.now().value(), "d" => Feed.day(0), "m" => ms[0],
-            "load" => load, "ctl" => ctl, "atl" => atl, "hrv" => hrv, "rhr" => rhr};
+            "load" => load, "ctl" => ctl, "atl" => atl, "hrv" => hrv, "rhr" => rhr, "v" => v};
     }
 }
 
-// The stats screen's one request, run in the app (not the background) when the screen opens.
+// The stats screen's requests, one after the other, run in the app (not the background).
 class StatsFetch {
     private var _done as Method(ok as Boolean, msg as String) as Void;
     private var _mondays as Array<String>;
+    private var _stats as Dictionary = {};
+    private var _volume as Dictionary = {};
+    private var _from as Number = 0;  // first week of the activities being loaded
 
     function initialize(done as Method(ok as Boolean, msg as String) as Void) {
         _done = done;
@@ -247,10 +374,57 @@ class StatsFetch {
             _done.invoke(false, Fetcher.explain("stats", code));
             return;
         }
-        var s = Stats.compact(data, _mondays);
-        s["t"] = Time.now().value();
-        s["d"] = Feed.day(0);
-        Stats.save(s);
+        _stats = Stats.compact(data, _mondays);
+        _volume = Stats.noVolume(Stats.WEEKS);
+        activities();
+    }
+
+    // The activities of CHUNK weeks from _from on.
+    private function activities() as Void {
+        var opts = Fetcher.options();
+        if (opts == null) {
+            _done.invoke(false, "no API key");
+            return;
+        }
+        Communications.makeWebRequest(Fetcher.url("/activities"), {
+            "oldest" => _mondays[_from],
+            "newest" => (to() < Stats.WEEKS ? _mondays[to()] : Feed.day(1)) + "T00:00:00",
+            "fields" => "start_date_local,type,moving_time,elapsed_time"
+        }, opts, method(:onActivities));
+    }
+
+    private function to() as Number {
+        return _from + Stats.CHUNK < Stats.WEEKS ? _from + Stats.CHUNK : Stats.WEEKS;
+    }
+
+    function onActivities(code as Number, data as Dictionary or String or Null) as Void {
+        var list = data as Object;
+        if (code != 200 || !(list instanceof Array)) {
+            // The rest of the stats is good: show it with the volume from before, and leave the
+            // copy marked old, so the next look tries again.
+            var old = Stats.load();
+            if (old != null && old["v"] instanceof Dictionary && (_stats["m"] as String).equals(old["m"])) {
+                _stats["v"] = old["v"];
+            }
+            store(0);
+            _done.invoke(false, Fetcher.explain("activities", code));
+            return;
+        }
+        Stats.addVolume(_volume, list, _mondays, _from, to());
+        _from = to();
+        if (_from < Stats.WEEKS) {
+            activities();
+            return;
+        }
+        Stats.toMinutes(_volume);
+        _stats["v"] = _volume;
+        store(Time.now().value());
         _done.invoke(true, "ok");
+    }
+
+    private function store(at as Number) as Void {
+        _stats["t"] = at;
+        _stats["d"] = Feed.day(0);
+        Stats.save(_stats);
     }
 }
