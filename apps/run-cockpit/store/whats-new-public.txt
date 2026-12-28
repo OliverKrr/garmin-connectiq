@@ -1,3 +1,7 @@
+Version 1.4.0 - 2026-12-28
+- Records its grade-adjusted pace (GAP) in your activity: current GAP, the grade and the climb metric shown every second, plus lap and average GAP, as Connect IQ fields in Garmin Connect and the exported FIT file. The app asks for the FIT Contributor permission for this.
+- New icon in the look all our apps share.
+
 Version 1.3.2 - 2026-10-18
 - Grade-adjusted pace (GAP) as the climb metric, with power as the alternative: on climbs the current and lap cells switch from pace to GAP, and the bottom row shows average GAP - the flat pace your effort on a hill is worth, coloured by your pace zones and calibrated to Garmin's own GAP.
 - Current pace is a 10-second rolling pace; the Current-pace window setting is gone.
