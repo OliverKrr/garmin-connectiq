@@ -1,20 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="720" viewBox="0 0 1440 720">
   <rect width="1440" height="720" fill="#05080F"/>
-  <g transform="translate(70,90) scale(2.2)">
-    <circle cx="35" cy="35" r="33" fill="#0E1726" stroke="#2A2A2A" stroke-width="2"/>
-    <polyline points="14,45 25,39.5 36,33 51,23" fill="none" stroke="#3FA9F5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-    <polyline points="14,32 25,37.5 36,26.5 51,35.5" fill="none" stroke="#D966FF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="51" cy="49" r="5.6" fill="#4CD964"/>
-  </g>
+  <g transform="translate(51,77) scale(0.9)"><circle cx="100" cy="100" r="74" fill="#0E1726" stroke="#2C3850" stroke-width="10"/><path d="M100 26 A74 74 0 1 1 35.91 137.00" fill="none" stroke="#D966FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(10.00 10.00) scale(0.9)"><path d="M54 130 L84 114 L110 100 L146 70" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 92 L82 104 L110 74 L146 98" fill="none" stroke="#D966FF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g></g>
   <text x="70" y="330" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="68" font-weight="700" fill="#FFFFFF">Coach Glance</text>
   <text x="70" y="395" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" fill="#B8C2D0">Your coach's notes for the week,</text>
   <text x="70" y="437" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" fill="#B8C2D0">a workout range from floor to ceiling,</text>
-  <text x="70" y="479" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" fill="#B8C2D0">and the load Garmin does not show.</text>
+  <text x="70" y="479" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" fill="#B8C2D0">fitness, load and hours per sport.</text>
   <text x="70" y="560" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" fill="#3FA9F5">Reads Intervals.icu · open source</text>
   <defs>
     <clipPath id="c"><circle cx="0" cy="0" r="160"/></clipPath>
   </defs>
   <g transform="translate(830,230)"><circle r="172" fill="#1C1C1E"/><g clip-path="url(#c)"><image x="-160" y="-160" width="320" height="320" xlink:href="screenshots/01-week.png"/></g></g>
   <g transform="translate(1210,230)"><circle r="172" fill="#1C1C1E"/><g clip-path="url(#c)"><image x="-160" y="-160" width="320" height="320" xlink:href="screenshots/02-today.png"/></g></g>
-  <g transform="translate(1020,520)"><circle r="172" fill="#1C1C1E"/><g clip-path="url(#c)"><image x="-160" y="-160" width="320" height="320" xlink:href="screenshots/03-tomorrow.png"/></g></g>
+  <g transform="translate(1020,520)"><circle r="172" fill="#1C1C1E"/><g clip-path="url(#c)"><image x="-160" y="-160" width="320" height="320" xlink:href="screenshots/05-volume.png"/></g></g>
 </svg>

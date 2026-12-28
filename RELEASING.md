@@ -169,5 +169,6 @@ The **beta listing** was created on 2026-12-13 with 0.1.0 and the "Beta App" opt
 [apps-developer.garmin.com/apps/9a20f381-03e1-4ba9-be6e-0ca012b159c7](https://apps-developer.garmin.com/apps/9a20f381-03e1-4ba9-be6e-0ca012b159c7)
 (a Store page id, not the app id). Category Health & Fitness / Running, user data collected: no.
 `store/cover.svg` and `hero.svg` are the image sources (`just store-images coach-glance`; the hero
-embeds the screenshots); `store/screenshots/` are VM simulator captures with the demo feed. No
-public listing yet: it waits for real use.
+embeds the screenshots); `store/screenshots/` are VM simulator captures (fenix 9 Pro 51 mm, 0.6.0) with the
+demo feed: week, today, fitness over a year, weekly load, volume per sport. No public listing yet:
+it still needs `store/whats-new-public.txt`, a category and keywords.
