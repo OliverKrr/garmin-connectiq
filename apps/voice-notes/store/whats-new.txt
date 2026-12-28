@@ -1,3 +1,7 @@
+Version 1.2.0 - 2026-12-28
+- Pause and resume: UP (swipe down on two-button watches) or a tap on the orange button pauses a recording and continues the same note. The microphone is off while paused, and nothing uploads until you save.
+- New icon in the look all our apps share.
+
 Version 1.1.2 - 2026-12-19
 - A tap on the red X while recording asks to discard again, as documented; it used to stop and save the note. A tap on the green check saves.
 

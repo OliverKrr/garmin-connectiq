@@ -4,7 +4,7 @@ Voice Notes, versioned by [SemVer](https://semver.org/). Released through a priv
 and from 1.0.0 also a public one. `just package-beta voice-notes` regenerates the beta listing's What's New
 (`store/whats-new.txt`) from the released history below, so keep entries short and plain ASCII.
 
-## [Unreleased]
+## [1.2.0] - 2026-12-28
 - Pause and resume: UP (swipe down on two-button watches) or a tap on the orange button pauses a recording and continues the same note. The microphone is off while paused, and nothing uploads until you save.
 - New icon in the look all our apps share.
 
