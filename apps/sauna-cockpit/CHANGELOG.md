@@ -7,6 +7,8 @@ short and plain ASCII. The public listing's What's New is `store/whats-new-publi
 by hand, one folded entry per public milestone.
 
 ## [Unreleased]
+
+## [1.0.2] - 2026-12-28
 - New icon in the look all our apps share.
 
 ## [1.0.1] - 2026-12-19

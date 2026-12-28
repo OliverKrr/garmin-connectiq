@@ -47,5 +47,5 @@ SETTINGS (on the watch or in the Garmin Connect app)
 - Record as: Other (default; calories counted, the session stays out of stress statistics) or Meditation (Garmin keeps measuring stress during the session, no calories).
 
 MORE FREE APPS: Run Cockpit https://apps.garmin.com/apps/6eef6c69-8051-43f7-b2e2-db88d8d5d76c and Voice Notes https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479
-AI ASSISTANT: give yours the GitHub link for help.
+AI ASSISTANT: give yours the GitHub link.
 Questions, ideas: https://github.com/OliverKrr/garmin-connectiq/issues or a review here
