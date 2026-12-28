@@ -127,6 +127,14 @@ service you host yourself: it transcribes each note with Whisper and lists them 
 README's "Run your own" section sets it up in four steps, ending with the URL and token to put into
 this app's settings. Any other server that implements the endpoint above works too.
 
+## An AI coach
+
+Your notes can reach an assistant that coaches you. Say "coach" first, or use "Talk to coach" in
+[Coach Glance](../coach-glance), and a [voice-notes](https://github.com/OliverKrr/voice-notes) server with a coach
+inbox files the transcript into a folder an agent such as Claude Code reads.
+[coachctl](https://github.com/OliverKrr/coachctl) gives that agent the training record, and Coach Glance
+shows its answer on the watch ([setup guide for the assistant](../coach-glance/COACH_SETUP.md)).
+
 ## Testing in the simulator
 
 Debug builds (`just build`, `just dev voice-notes`) add two MENU items the beta leaves out: "Test

@@ -62,6 +62,12 @@ From the simulator (fēnix 9 Pro 51 mm) with a made-up run, on dark and light ba
 <img src="store/screenshots/03-descent-dark.png" width="220" alt="A fast descent: back to pace">
 <img src="store/screenshots/04-steady-light.png" width="220" alt="Steady running on a light background">
 
+## An AI running coach
+
+Claude or another assistant can plan with your training data and put a daily note on the watch: what
+to run today, from the least that counts to the most a good day allows. Start with
+[Coach Glance](../coach-glance) and its [setup guide for the assistant](../coach-glance/COACH_SETUP.md).
+
 ## More apps
 
 - [Sauna Cockpit](../sauna-cockpit): sauna rounds with a countdown, heart rate and heat alerts

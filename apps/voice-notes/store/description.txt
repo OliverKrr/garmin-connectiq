@@ -26,5 +26,5 @@ MORE FREE APPS
 - Run Cockpit https://apps.garmin.com/apps/6eef6c69-8051-43f7-b2e2-db88d8d5d76c
 - Sauna Cockpit https://apps.garmin.com/apps/c5f36f7b-e69a-4011-b20f-05c4dcfb1681
 
-AI ASSISTANT: give yours the two GitHub links and it can help with setup and settings.
+AI ASSISTANT: give yours the two GitHub links and it can help with setup and settings. An assistant that coaches you can also get your notes: the server files them into a folder it reads.
 QUESTIONS, BUGS, IDEAS: open an issue at https://github.com/OliverKrr/garmin-connectiq/issues (best for a conversation), write a review here, or use Contact Developer.
