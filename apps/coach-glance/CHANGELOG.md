@@ -5,6 +5,8 @@ first. `just package-beta coach-glance` regenerates the beta listing's What's Ne
 (`store/whats-new.txt`) from the released history below, so keep entries short and plain ASCII.
 
 ## [Unreleased]
+
+## [0.6.0] - 2026-12-28
 - 54 more supported watches (69 in total): every round watch with Connect IQ 5.0 or newer, among them fenix 7 and E, epix Gen 2, Forerunner 70 to 970, Venu 2 to 4, vivoactive 5 and 6, Instinct 3 AMOLED, Enduro 3 and 4, MARQ, Descent, D2 and Approach.
 - Small screens: the numbers on the week no longer run into the HRV line, and a day's title is never cut off.
 
