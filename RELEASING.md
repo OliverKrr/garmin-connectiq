@@ -73,6 +73,9 @@ Each listing shows its own "What's New", so they don't carry the same text:
    validation, paste the listing's own "What's New" (and the description when it changed), submit.
    - Beta: `bin/<app>-beta.iq`; paste `store/description.txt` + `store/whats-new.txt`.
    - Public: `bin/<app>.iq`; paste `store/description.txt` + `store/whats-new-public.txt`.
+   A public upload always goes with the beta upload of the same version. Afterwards compare both listings of
+   every app: signed in, `latestExternalVersion` from the dashboard's
+   `/api/appsLibraryExternalServices/api/asw/apps/<page id>` (Run Cockpit's beta stayed on 1.3.2 when 1.4.0 went public).
 4. **Tag the source** — after the upload is accepted, `just tag <app>` creates the annotated,
    app-scoped tag `<app>-vX.Y.Z` at the shipped commit (local only), then push it:
    `git push origin <app>-vX.Y.Z`. This is the only durable link from a Store version to its exact
@@ -126,7 +129,7 @@ its own `file_upload` does the same once Chrome is signed in to apps-developer.g
 
 | Track | App id | Name | Visibility | Artifact | Store page |
 |---|---|---|---|---|---|
-| Beta | `2aa9eff51b0642519e6214de6db52342` | Run Cockpit (Beta) | Private / unlisted | `bin/run-cockpit-beta.iq` | none (private) |
+| Beta | `2aa9eff51b0642519e6214de6db52342` | Run Cockpit (Beta) | Private / unlisted | `bin/run-cockpit-beta.iq` | [dashboard only](https://apps-developer.garmin.com/apps/5f713bad-3e25-4455-9f1b-a1cff9e59aa3) (private) |
 | Public | `5f713bad3e2544559f1ba1cff9e59aa3` | Run Cockpit | Public | `bin/run-cockpit.iq` | [apps.garmin.com/apps/6eef6c69-8051-43f7-b2e2-db88d8d5d76c](https://apps.garmin.com/apps/6eef6c69-8051-43f7-b2e2-db88d8d5d76c) |
 
 The public listing was created on 2026-06-29. Category: running data field; keywords: running,
