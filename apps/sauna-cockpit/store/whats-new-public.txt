@@ -1,3 +1,6 @@
+Version 1.0.3 - 2026-12-29
+- Less battery on watches that give apps no live temperature: the temperature history is read every 10 seconds instead of every second.
+
 Version 1.0.2 - 2026-12-28
 - New icon in the look all our apps share. The app itself works as before.
 

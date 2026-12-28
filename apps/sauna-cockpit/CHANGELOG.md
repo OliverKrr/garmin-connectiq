@@ -7,6 +7,8 @@ short and plain ASCII. The public listing's What's New is `store/whats-new-publi
 by hand, one folded entry per public milestone.
 
 ## [Unreleased]
+
+## [1.0.3] - 2026-12-29
 - Less battery on watches that give apps no live temperature: the temperature history is read every 10 seconds instead of every second.
 
 ## [1.0.2] - 2026-12-28
