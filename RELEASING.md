@@ -176,8 +176,10 @@ The **beta listing** was created on 2026-12-13 with 0.1.0 and the "Beta App" opt
 embeds the screenshots); `store/screenshots/` are VM simulator captures (fenix 9 Pro 51 mm, 0.6.0) with the
 demo feed: week, today, fitness over a year, weekly load, volume per sport.
 
-The **public listing** is prepared as 1.0.0 and not uploaded: the manifest's app id
-`e8c899342628418e8df1e26b82524d1a`, category Health & Fitness / Running, user data collected: no,
-keywords running, coach, Intervals.icu, training load, fitness, form, HRV. Once it is live, update
+The **public listing** was submitted with 1.0.0 on 2026-12-28 and waits for Garmin's approval (up to
+3 days): [apps-developer.garmin.com/apps/89c26703-facc-46fc-81ab-c012d02f5a10](https://apps-developer.garmin.com/apps/89c26703-facc-46fc-81ab-c012d02f5a10)
+(a Store page id; the app id is the manifest's `e8c89934...`; the public page is the same id under
+apps.garmin.com). Category Health & Fitness / Running, user data collected: no; the form has no
+keywords field. Once it is live, update
 "private beta" in `apps/coach-glance/README.md`, "no public listing yet" in its `COACH_SETUP.md`,
 the root `README.md` table and the other apps' "More free apps".
