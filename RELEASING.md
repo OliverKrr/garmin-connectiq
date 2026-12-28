@@ -127,8 +127,9 @@ its own `file_upload` does the same once Chrome is signed in to apps-developer.g
 | Public | `5f713bad3e2544559f1ba1cff9e59aa3` | Run Cockpit | Public | `bin/run-cockpit.iq` | [apps.garmin.com/apps/6eef6c69-8051-43f7-b2e2-db88d8d5d76c](https://apps.garmin.com/apps/6eef6c69-8051-43f7-b2e2-db88d8d5d76c) |
 
 The public listing was created on 2026-06-29. Category: running data field; keywords: running,
-pace, power, training zones, 80/20, threshold, terrain. Its screenshots are on-watch captures from
-real runs; the simulator fallback is `docs/store-screenshots.md`.
+pace, power, training zones, 80/20, threshold, terrain. Its screenshots are `just shoot`
+captures (fenix 9 Pro 51 mm, 1.3.2, GAP as the climb metric); on-watch captures from a real run are
+welcome replacements when they show the current screen.
 
 # Sauna Cockpit
 

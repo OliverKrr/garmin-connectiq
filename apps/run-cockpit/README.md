@@ -55,11 +55,12 @@ field, so check that budget before adding one.
 
 ## Screenshots
 
-On-watch captures from real runs on an Enduro 3 (280x280, sunlight/MIP palette):
+From the simulator (fēnix 9 Pro 51 mm) with a made-up run, on dark and light backgrounds:
 
-![A surge: current pace and heart rate in zone 3](store/screenshots/01-surge.png)
-![Easy start: current pace in the grey avoid zone, power coloured by zone](store/screenshots/02-easy-start-power.png)
-![Steady run with heart rate just into zone 3](store/screenshots/03-hr-zone3.png)
+<img src="store/screenshots/01-steady-dark.png" width="220" alt="Steady running: pace in zone 3, heart rate in zone 4">
+<img src="store/screenshots/02-climb-gap.png" width="220" alt="A climb: the current and lap cells show grade-adjusted pace">
+<img src="store/screenshots/03-descent-dark.png" width="220" alt="A fast descent: back to pace">
+<img src="store/screenshots/04-steady-light.png" width="220" alt="Steady running on a light background">
 
 ## More apps
 

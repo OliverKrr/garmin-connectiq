@@ -140,7 +140,7 @@ the voice-notes repo shows the same picture in its README.
 
 - Screenshots: PNG at the device's native resolution is fine (280×280 for Enduro 3);
   up to 5 per listing.
-- Run Cockpit's listing screenshots live in `apps/run-cockpit/store/screenshots/` (on-watch captures from
-  real runs; the simulator pipeline above is the fallback when a scene cannot be caught on a run).
+- Run Cockpit's listing screenshots live in `apps/run-cockpit/store/screenshots/`: four of `just shoot`'s
+  six captures. On-watch captures from a real run can replace them when they show the current screen.
 - Every app's `store/` also holds `cover.png` 500×500 and `hero.png` 1440×720
   (regenerate from the SVGs with `just store-images <app>`).

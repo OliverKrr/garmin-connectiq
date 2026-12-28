@@ -77,9 +77,8 @@ or editing anything in an app's `store/`.
   a screen they will not get. `docs/store-screenshots.md` says how to capture ("Watch apps") and draw them.
 - When an app's listing goes public, add its Store link to the "More free apps" part of the other
   apps' `store/description.txt` and to the root `README.md` table.
-- Run Cockpit's Store screenshots in `apps/run-cockpit/store/screenshots/` are on-watch captures. For the simulator
-  fallback, follow `docs/store-screenshots.md` and revert its temporary source patches before
-  any commit.
+- Run Cockpit's Store screenshots come from `just shoot` (about 15 min, in the VM). The manual fallback in
+  `docs/store-screenshots.md` patches the source temporarily: revert those patches before any commit.
 
 **Guardrail.** Packaging (`just release`, `just package`, `just tag`) is local and safe to run.
 Everything outward-facing belongs to the user: the Store upload (a manual dashboard step, there
