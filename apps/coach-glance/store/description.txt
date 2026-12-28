@@ -1,5 +1,6 @@
 Your coach's notes for the week and the load numbers Garmin does not show, on the watch: fitness, fatigue and form from Intervals.icu, HRV against its baseline, and a workout range from floor to ceiling. Open source: https://github.com/OliverKrr/garmin-connectiq
-It reads your Intervals.icu account with your own API key (Intervals.icu, Settings, Developer Settings) and writes nothing. Enter the key in the app settings (Connect IQ app on the phone); the key demo shows sample data.
+WHAT YOU NEED
+A free Intervals.icu account that receives your Garmin activities, HRV and resting HR, and its API key (Intervals.icu, Settings, Developer Settings). Enter the key in the app settings (Connect IQ app on the phone). To look around first, enter demo as the key for sample data. The app only reads your account and sends the key only to Intervals.icu.
 SCREENS
 - The week: six weeks of fitness and fatigue, form, ramp rate, HRV and resting HR, and the coming seven days as bars: height for the planned training load, colour for the sport, a dot above in the colour of the coach's status. Tap a day to pick it, tap again to open it. From 18:00 it starts on tomorrow.
 - Stats: tap the chart. Four pages, each from 6 weeks to a year: fitness, fatigue and form; training load per week against your 4-week average and the plan; hours per week by sport; HRV and resting HR against their normal range.
@@ -14,6 +15,11 @@ It also points to two open source projects for a coach that remembers your goals
 SETTINGS
 - Intervals.icu API key and athlete id (0 = your own).
 - Refresh every N minutes (default 30).
-- Notify when the coach's note changes (default on).
+- Notify when the coach's note changes (default on; needs Connect IQ 5.1 or newer).
 TALK TO COACH
-With the Voice Notes app installed, MENU, Talk to coach records a voice note addressed to your coach.
+With the Voice Notes app (https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479) installed, MENU, Talk to coach records a voice note addressed to your coach.
+GOOD TO KNOW
+Works on 69 round watches with Connect IQ 5.0 or newer. Training guidance, not medical advice. Not affiliated with Intervals.icu. Questions and bugs: https://github.com/OliverKrr/garmin-connectiq/issues
+MORE FREE APPS
+Run Cockpit, a full-screen running data field: https://apps.garmin.com/apps/6eef6c69-8051-43f7-b2e2-db88d8d5d76c
+Sauna Cockpit, a sauna timer with heart rate: https://apps.garmin.com/apps/c5f36f7b-e69a-4011-b20f-05c4dcfb1681

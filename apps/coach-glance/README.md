@@ -1,5 +1,7 @@
 # Coach Glance
 
+![Coach Glance — your coach's note and your training load on a Garmin watch](store/hero.png)
+
 A watch app with a glance for runners coached through [Intervals.icu](https://intervals.icu): the
 numbers Garmin does not show (Intervals' fitness, fatigue and form, HRV against its baseline), plus
 the note your coach left for today: a headline, a go/caution/back-off status, a workout range from
@@ -134,6 +136,16 @@ recording at once, shows "for coach", and uploads the note with `target=coach`. 
 inbox without needing a keyword, where an agent can pick it up and answer, for instance by
 rewriting today's note.
 
+## Screenshots
+
+From the simulator (fēnix 9 Pro 51 mm) with the sample data of the API key `demo`:
+
+<img src="store/screenshots/01-week.png" width="180" alt="The week: fitness and form, HRV, and seven days as bars">
+<img src="store/screenshots/02-today.png" width="180" alt="Today: status, headline, floor, plan and ceiling">
+<img src="store/screenshots/03-fitness-year.png" width="180" alt="Fitness, fatigue and form over a year">
+<img src="store/screenshots/04-load.png" width="180" alt="Training load per week">
+<img src="store/screenshots/05-volume.png" width="180" alt="Hours per week by sport">
+
 ## Devices
 
 69 round watches with Connect IQ 5.0 or newer:
@@ -155,3 +167,12 @@ watches such as the fēnix 6 or Forerunner 245, most of which give background wo
 `just build coach-glance`, `just test coach-glance` (the note parser and feed tests),
 `just screenshot coach-glance`. With the API key `demo` the app shows the sample feed from
 `source/Demo.mc`, which is how the screenshots are made.
+
+## More apps
+
+- [Run Cockpit](../run-cockpit): a full-screen running page with pace, heart rate and power by zone
+- [Sauna Cockpit](../sauna-cockpit): sauna rounds with a countdown, heart rate and heat alerts
+- [Voice Notes](../voice-notes): speak a note into the watch, read it later on your own server
+
+Questions about setup or settings? Give your AI assistant the link to this page, or
+[open an issue](https://github.com/OliverKrr/garmin-connectiq/issues).

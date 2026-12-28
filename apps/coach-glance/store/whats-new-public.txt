@@ -1,0 +1,6 @@
+Version 1.0.0 - 2026-12-28
+- First public release: your coach's daily note from Intervals.icu on the watch, with a go, caution or back-off status, a workout range from floor to ceiling, alternatives and the reason why. A person or an AI assistant can write it.
+- The week on one screen: fitness, fatigue and form, ramp rate, HRV and resting HR, and the coming seven days as bars for the planned load, coloured by sport.
+- Stats pages from 6 weeks to a year: fitness and form, weekly load against your average and the plan, hours per sport, HRV and resting HR against their normal range.
+- A glance, a Form complication for watch faces and, on Connect IQ 5.1 or newer, a notification when the coach's note changes.
+- 69 round watches with Connect IQ 5.0 or newer. The key demo shows sample data without an account.
