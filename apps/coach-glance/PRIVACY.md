@@ -1,7 +1,7 @@
 # Coach Glance: privacy notice
 
 Coach Glance is a free, open-source Garmin watch app by
-([OliverKrr](https://github.com/OliverKrr)). It is not affiliated with Intervals.icu or Garmin.
+[OliverKrr](https://github.com/OliverKrr). It is not affiliated with Intervals.icu or Garmin.
 
 **What it reads.** With your permission, from your own Intervals.icu account: wellness and load values
 (fitness, fatigue, form, HRV, resting heart rate), your activities' and weeks' totals (sport, duration,
