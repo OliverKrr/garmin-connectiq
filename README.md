@@ -95,6 +95,11 @@ The official **Monkey C** extension reads an app's `manifest.xml` and `monkey.ju
 - [**coaching-mcp**](https://github.com/OliverKrr/coaching-mcp): the multi-user coaching server for chat apps such as Claude or ChatGPT
 - [**hevy2garmin**](https://github.com/OliverKrr/hevy2garmin): puts Hevy gym workouts on Garmin Connect with exercises, sets and weights
 
+## Support
+
+The apps are free, with no paid features. If one is useful to you, you can
+[leave a tip on Ko-fi](https://ko-fi.com/oliverkrr). It is optional and unlocks nothing.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
