@@ -1,3 +1,7 @@
+Version 1.3.0 - 2026-12-29
+- A paused note stays paused when you leave the app: open it again to resume, save or discard it. Before, leaving saved and uploaded it. The glance shows "paused note".
+- Fixed: leaving the app while recording could hold back uploads in the background for up to an hour.
+
 Version 1.2.1 - 2026-12-29
 - Less work while recording: the app no longer writes to the watch's storage every second.
 - A privacy notice, linked from the description.

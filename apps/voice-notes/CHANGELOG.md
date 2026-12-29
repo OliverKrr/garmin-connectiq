@@ -4,7 +4,7 @@ Voice Notes, versioned by [SemVer](https://semver.org/). Released through a priv
 and from 1.0.0 also a public one. `just package-beta voice-notes` regenerates the beta listing's What's New
 (`store/whats-new.txt`) from the released history below, so keep entries short and plain ASCII.
 
-## [Unreleased]
+## [1.3.0] - 2026-12-29
 - A paused note stays paused when you leave the app: open it again to resume, save or discard it. Before, leaving saved and uploaded it. The glance shows "paused note".
 - Fixed: leaving the app while recording could hold back uploads in the background for up to an hour.
 
