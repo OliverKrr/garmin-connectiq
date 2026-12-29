@@ -1,3 +1,8 @@
+Version 1.3.1 - 2026-12-29
+- BACK leaves the app while a note is paused and keeps the note; it used to ask to discard. The red X now sits by DOWN (lower left) while paused.
+- Fixed: a recording continued after a pause could end the app when the watch handed over much audio at once.
+- Fixed: after closing "Discard recording?" with BACK, BACK and the red X did nothing and the saved note uploaded late.
+
 Version 1.3.0 - 2026-12-29
 - A paused note stays paused when you leave the app, requested on GitHub: open it again to resume, save or discard it. Before, leaving saved and uploaded it. The glance shows "paused note" meanwhile.
 - Fixed: leaving the app while recording could hold back uploads in the background for up to an hour.
