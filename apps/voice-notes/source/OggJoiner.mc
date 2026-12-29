@@ -109,16 +109,13 @@ class OggJoiner {
 
     // Fits a page into the stream; false when it is a repeated header to leave out.
     private function take(page as ByteArray) as Boolean {
-        var ended = 0;  // packets that end on this page
-        for (var i = 0; i < page[26]; i++) {
-            if (page[HEADER + i] < 255) { ended++; }
-        }
         if (_skip > 0) {
-            _skip -= ended;
+            _skip -= packetEnds(page);
             return false;
         }
         if (_packets < HEADER_PACKETS) {
-            _packets = _packets + ended > HEADER_PACKETS ? HEADER_PACKETS : _packets + ended;
+            var ended = _packets + packetEnds(page);
+            _packets = ended > HEADER_PACKETS ? HEADER_PACKETS : ended;
         }
         var time = granule(page);
         if (_joining) {
@@ -131,6 +128,14 @@ class OggJoiner {
         _seq++;
         if (time >= 0) { _last = time; }
         return true;
+    }
+
+    private function packetEnds(page as ByteArray) as Number {
+        var ended = 0;
+        for (var i = 0; i < page[26]; i++) {
+            if (page[HEADER + i] < 255) { ended++; }
+        }
+        return ended;
     }
 
     private function number(b as ByteArray, at as Number) as Number {
@@ -163,35 +168,54 @@ class OggJoiner {
     }
 }
 
-// Ogg's checksum: CRC-32 with polynomial 0x04C11DB7, highest bit first, starting at 0.
+// Ogg's checksum: CRC-32 with polynomial 0x04C11DB7, highest bit first, starting at 0. Works on four
+// bits at a time from small tables: after a stall the watch hands over many pages at once, and the
+// watchdog ends the app when one call takes too long. Bit by bit, 10 pages were enough (simulator,
+// 2026-12-29).
 module OggCrc {
     const POLY = 0x04C11DB7;
+    // What the four bits shifted out at the top add back.
+    const CARRY = [0, 79764919, 159529838, 222504665, 319059676, 398814059, 445009330, 507990021,
+        638119352, 583659535, 797628118, 726387553, 890018660, 835552979, 1015980042, 944750013] as Array<Number>;
+    // x^(8 * 2^k) for k = 0..15, enough for the longest Ogg page (65307 bytes).
+    const POWERS = [256, 65536, 79764919, 1225615245, -391883259, 1975404215, -433943791, 1451220459,
+        -1996611017, 243629681, 1879172134, 123593394, -248873072, -256597567, 1492413452, -1019651362] as Array<Number>;
+    // The 16 small multiples of each power, made at first use.
+    var _multiples as Array<Array<Number>?> = new [16] as Array<Array<Number>?>;
 
     function add(crc as Number, byte as Number) as Number {
         crc ^= byte << 24;
-        for (var i = 0; i < 8; i++) {
-            crc = crc < 0 ? (crc << 1) ^ POLY : crc << 1;
-        }
-        return crc;
+        crc = (crc << 4) ^ CARRY[(crc >> 28) & 15];
+        return (crc << 4) ^ CARRY[(crc >> 28) & 15];
     }
 
-    // The checksum after n more zero bytes, in about log2(n) steps: multiplies by x^(8n).
+    // The checksum after n more zero bytes (n < 65536): multiplies by x^(8n), one step per set bit of n.
     function addZeros(crc as Number, n as Number) as Number {
-        var power = 0x100;  // x^8
-        while (n > 0) {
-            if ((n & 1) != 0) { crc = multiply(crc, power); }
-            power = multiply(power, power);
+        for (var k = 0; n > 0; k++) {
+            if ((n & 1) != 0) {
+                var m = multiples(k);
+                var r = 0;
+                for (var i = 28; i >= 0; i -= 4) {
+                    r = (r << 4) ^ CARRY[(r >> 28) & 15] ^ m[(crc >> i) & 15];
+                }
+                crc = r;
+            }
             n = n >> 1;
         }
         return crc;
     }
 
-    function multiply(a as Number, b as Number) as Number {
-        var r = 0;
-        for (var i = 31; i >= 0; i--) {
-            r = r < 0 ? (r << 1) ^ POLY : r << 1;
-            if (((b >> i) & 1) != 0) { r ^= a; }
+    function multiples(k as Number) as Array<Number> {
+        if (_multiples[k] == null) {
+            var m = new [16] as Array<Number>;
+            m[0] = 0;
+            m[1] = POWERS[k];
+            for (var i = 2; i < 16; i++) {
+                var h = m[i / 2];
+                m[i] = (h < 0 ? (h << 1) ^ POLY : h << 1) ^ ((i & 1) != 0 ? m[1] : 0);
+            }
+            _multiples[k] = m;
         }
-        return r;
+        return _multiples[k] as Array<Number>;
     }
 }

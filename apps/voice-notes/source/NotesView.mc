@@ -27,6 +27,7 @@ class Notes {
     private var _tick as Timer.Timer = new Timer.Timer();
     private var _ticks as Number = 0;
     private var _boot as Timer.Timer = new Timer.Timer();
+    private var _unanswered as Timer.Timer = new Timer.Timer();
 
     function initialize() {
         recorder = new Recorder(method(:onRecorded));
@@ -62,6 +63,7 @@ class Notes {
         _closing = true;
         _tick.stop();
         _boot.stop();
+        _unanswered.stop();
         player.stop();
         if (recorder.isPaused()) { recorder.suspend(); } else { recorder.abort(); }
     }
@@ -180,7 +182,7 @@ class Notes {
         WatchUi.requestUpdate();
     }
 
-    // BACK or the red X while recording: ask first; the recording keeps running meanwhile.
+    // DOWN or the red X, and BACK unless paused: ask first; the recording keeps running meanwhile.
     function askDiscard() as Void {
         if (!recorder.isRecording() || confirming) { return; }
         confirming = true;
@@ -188,8 +190,19 @@ class Notes {
             new DiscardDelegate(self), WatchUi.SLIDE_LEFT);
     }
 
+    // The main screen is back. BACK closes the question without an answer, and that means no; the
+    // moment's wait lets a real answer come first.
+    function onShown() as Void {
+        if (confirming) { _unanswered.start(method(:onUnanswered), 300, false); }
+    }
+
+    function onUnanswered() as Void {
+        if (confirming) { answerDiscard(false); }
+    }
+
     function answerDiscard(yes as Boolean) as Void {
         confirming = false;
+        _unanswered.stop();
         if (yes) {
             if (recorder.isRecording()) {
                 recorder.discard();
@@ -224,6 +237,10 @@ class NotesView extends WatchUi.View {
     function initialize(n as Notes) {
         View.initialize();
         _n = n;
+    }
+
+    function onShow() as Void {
+        _n.onShown();
     }
 
     function onUpdate(dc as Graphics.Dc) as Void {
@@ -261,8 +278,13 @@ class NotesView extends WatchUi.View {
             dc.drawText(w / 2, h * 62 / 100, Graphics.FONT_XTINY, "START: save", Graphics.TEXT_JUSTIFY_CENTER);
             dc.drawText(w / 2, h * 71 / 100, Graphics.FONT_XTINY,
                 (Markers.hasDown() ? "UP: " : "tap left: ") + (paused ? "resume" : "pause"), Graphics.TEXT_JUSTIFY_CENTER);
+            var down = Markers.hasDown();
             dc.drawText(w / 2, h * 80 / 100, Graphics.FONT_XTINY,
-                Markers.hasDown() ? "BACK, DOWN: discard" : "BACK: discard", Graphics.TEXT_JUSTIFY_CENTER);
+                paused ? (down ? "DOWN: discard" : "swipe up: discard") : (down ? "BACK, DOWN: discard" : "BACK: discard"),
+                Graphics.TEXT_JUSTIFY_CENTER);
+            if (paused) {
+                dc.drawText(w / 2, h * 89 / 100, Graphics.FONT_XTINY, "BACK: leave", Graphics.TEXT_JUSTIFY_CENTER);
+            }
             Markers.draw(dc, paused);
             return;
         }
@@ -344,7 +366,7 @@ class NotesDelegate extends WatchUi.BehaviorDelegate {
         return true;
     }
 
-    // DOWN: like BACK while recording (asks to discard), otherwise the next note.
+    // DOWN: asks to discard while recording or paused, otherwise the next note.
     function onNextPage() as Boolean {
         if (_n.recorder.isRecording()) {
             _n.askDiscard();
@@ -365,7 +387,9 @@ class NotesDelegate extends WatchUi.BehaviorDelegate {
     }
 
     // BACK while recording asks to discard the note; on a note it returns to the record screen.
+    // While paused it leaves the app like on the idle screen: onStop keeps the note paused.
     function onBack() as Boolean {
+        if (_n.recorder.isPaused()) { return false; }
         if (_n.recorder.isRecording()) {
             _n.askDiscard();
             return true;
@@ -378,18 +402,22 @@ class NotesDelegate extends WatchUi.BehaviorDelegate {
     }
 
     // While recording, a tap on the green check saves, one on the red X asks to discard and one on
-    // the orange cue pauses or resumes; other taps do nothing. Otherwise a tap does what START does.
+    // the orange cue pauses or resumes; while paused, one on the grey arrow leaves the app. Other taps
+    // do nothing. Otherwise a tap does what START does.
     function onTap(evt as WatchUi.ClickEvent) as Boolean {
         if (!_n.recorder.isRecording()) { return start(); }
         var xy = evt.getCoordinates();
         var s = System.getDeviceSettings();
-        var which = Markers.hit(xy[0], xy[1], s.screenWidth, s.screenHeight);
+        var which = Markers.hit(xy[0], xy[1], s.screenWidth, s.screenHeight,
+            _n.recorder.isPaused());
         if (which == Markers.SAVE) {
             _n.recorder.stop();
         } else if (which == Markers.DISCARD) {
             _n.askDiscard();
         } else if (which == Markers.PAUSE) {
             _n.togglePause();
+        } else if (which == Markers.LEAVE) {
+            WatchUi.popView(WatchUi.SLIDE_RIGHT);
         }
         return true;
     }

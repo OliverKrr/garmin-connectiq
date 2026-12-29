@@ -17,8 +17,8 @@ The app always opens on the record screen.
 | Button | Record screen | On a note |
 | --- | --- | --- |
 | START | Start recording; again to stop and save (green check) | Play; again to stop |
-| DOWN / UP | Step to the newest note / back. While recording: DOWN asks "Discard recording?", UP pauses and resumes | Older note / newer note, then the record screen |
-| BACK | While recording: asks "Discard recording?" (red X); yes deletes it, no keeps recording. Otherwise: leave the app | Back to the record screen |
+| DOWN / UP | Step to the newest note / back. While recording or paused: DOWN asks "Discard recording?", UP pauses and resumes | Older note / newer note, then the record screen |
+| BACK | While recording: asks "Discard recording?" (red X); yes deletes it, no keeps recording. While paused: leave the app, the note stays paused. Otherwise: leave the app | Back to the record screen |
 | MENU (hold UP) | Upload now, delete the notes still waiting, or settings | Delete this note |
 
 Two-button watches (Venu 4, Venu X1, Approach S72) have only START and BACK: swipe up and down
@@ -28,14 +28,16 @@ The long press and the swipe left open the menu on every watch.
 
 While recording, a green check by START, a red X by BACK and an orange pause button at the left edge
 show what each does; a tap on the check saves, on the X asks to discard, on the orange button pauses or
-resumes, other taps do nothing.
+resumes, other taps do nothing. While paused, a grey arrow takes the place by BACK and leaves the app, and the
+red X sits at the lower left, by DOWN.
 
 **Pause:** the microphone is off, the time stands still, and nothing uploads. Resuming continues the same
-note; START saves it and BACK asks to discard, without resuming first. A short vibration confirms both.
+note; START saves it and DOWN (swipe up on two-button watches) asks to discard, without resuming first. A short
+vibration confirms pausing and resuming.
 The longest-note setting counts recorded time only. A discarded recording leaves
 nothing on the watch and never uploads.
 
-**Leaving the app:** a paused note stays paused. The next start shows it with its recorded time, however
+**Leaving the app:** pause, then BACK. A paused note stays paused. The next start shows it with its recorded time, however
 often the app was closed in between, and it uploads only after START saves it. The glance says
 "paused note" meanwhile, and other waiting notes still upload in the background. Leaving while
 the recording runs saves the note, and it uploads in the background or at the next start; pause first to

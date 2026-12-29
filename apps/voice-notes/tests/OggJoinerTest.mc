@@ -150,7 +150,34 @@ function markers_pauseSitsLeftAndIsHit(logger as Test.Logger) as Boolean {
     var round = Markers.center(466, 466, Markers.PAUSE_DEG);
     var square = Markers.center(448, 486, Markers.PAUSE_DEG);
     logger.debug("round " + round + " square " + square);
-    return round[0] < 60 && round[1] == 233 && Markers.hit(round[0], round[1], 466, 466) == Markers.PAUSE
+    return round[0] < 60 && round[1] == 233 && Markers.hit(round[0], round[1], 466, 466, false) == Markers.PAUSE
         && square[0] < 60 && square[0] > Markers.radius(448, 486) && square[1] == 243
-        && Markers.hit(square[0], square[1], 448, 486) == Markers.PAUSE;
+        && Markers.hit(square[0], square[1], 448, 486, false) == Markers.PAUSE;
+}
+
+// Many pages in one call, as after a stall. The watchdog that ends the app does not run in unit
+// tests, so this checks the result only; the budget was measured in the running app.
+(:test)
+function ogg_manyPagesAtOnceAfterAPause(logger as Test.Logger) as Boolean {
+    var j = new OggJoiner();
+    var out = j.feed(OggPages.piece(77, 2));
+    j.nextPiece();
+    out.addAll(j.feed(OggPages.piece(88, 30)));
+    out.addAll(j.end());
+    var pages = OggPages.list(out);
+    logger.debug(pages);
+    return pages.find("bad") == null && pages.find("/88/") == null && pages.find("4/32000/77/") != null;
+}
+
+(:test)
+function ogg_zerosMatchForALongPage(logger as Test.Logger) as Boolean {
+    // Reference value from a separate CRC implementation.
+    return OggCrc.addZeros(0x12345678, 65285) == 1616649992;
+}
+
+(:test)
+function ogg_checksumMatchesTheStandard(logger as Test.Logger) as Boolean {
+    var c = 0;
+    for (var i = 1; i <= 9; i++) { c = OggCrc.add(c, 0x30 + i); }
+    return c == 0x89A1897F;  // published check value of this CRC (CRC-32/POSIX without the final inversion)
 }
