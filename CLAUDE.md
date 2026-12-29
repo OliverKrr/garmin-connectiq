@@ -86,6 +86,10 @@ or editing anything in an app's `store/`.
   `cover`, `hero` or `store/screenshots/` shows updates those images in the same change. Before every
   release, compare each image with the app as it is now; people decide by them, and an old one shows
   a screen they will not get. `docs/store-screenshots.md` says how to capture ("Watch apps") and draw them.
+- Every app has two listings, and each keeps its own version, texts and images: a change reaches the beta
+  only when it is uploaded there too, and images only through Edit Details. After every upload or image
+  change run `just check-listings` for public and beta (`RELEASING.md`, "Listing check"), and call the
+  listings up to date only when it passes.
 - When an app's listing goes public, add its Store link to the "More free apps" part of the other
   apps' `store/description.txt` and to the root `README.md` table.
 - Run Cockpit's Store screenshots come from `just shoot` (about 15 min, in the VM). The manual fallback in

@@ -16,6 +16,7 @@ Each app keeps its Store files with the app:
 |---|---|
 | `apps/<app>/manifest.xml` `id` | The public listing's app id. `just package-public` compiles the manifest as it is |
 | `apps/<app>/store/beta-app-id` | The beta listing's app id. `just package-beta` writes it, with the "(Beta)" name, into the generated `manifest-beta.xml` (gitignored) |
+| `apps/<app>/store/listings.json` | The page ids of the public and the beta listing, for `just check-listings` |
 | `apps/<app>/CHANGELOG.md` | The granular per-iteration log, source of the beta What's New |
 | `apps/<app>/store/description.txt` | Description paste file, authored; serves both listings |
 | `apps/<app>/store/whats-new.txt` | Beta What's New paste file, regenerated from the changelog |
@@ -73,9 +74,11 @@ Each listing shows its own "What's New", so they don't carry the same text:
    validation, paste the listing's own "What's New" (and the description when it changed), submit.
    - Beta: `bin/<app>-beta.iq`; paste `store/description.txt` + `store/whats-new.txt`.
    - Public: `bin/<app>.iq`; paste `store/description.txt` + `store/whats-new-public.txt`.
-   A public upload always goes with the beta upload of the same version. Afterwards compare both listings of
-   every app: signed in, `latestExternalVersion` from the dashboard's
-   `/api/appsLibraryExternalServices/api/asw/apps/<page id>` (Run Cockpit's beta stayed on 1.3.2 when 1.4.0 went public).
+   A public upload always goes with the beta upload of the same version, and **an upload never touches the
+   images**: a listing keeps its old icon, hero and screenshots until they are replaced under Edit Details,
+   on the beta as on the public listing.
+   Then run the listing check below for every app. The upload is done when it says `ok` for both
+   listings, or when only a version differs that Garmin has not switched over yet (up to a few hours).
 4. **Tag the source** — after the upload is accepted, `just tag <app>` creates the annotated,
    app-scoped tag `<app>-vX.Y.Z` at the shipped commit (local only), then push it:
    `git push origin <app>-vX.Y.Z`. This is the only durable link from a Store version to its exact
@@ -87,6 +90,18 @@ Each listing shows its own "What's New", so they don't carry the same text:
    attached, so the repo the Store links to shows a real release history. Betas get **no** GitHub
    Release. The `.iq` is the Store bundle (archival) — sideloaders build a per-device `.prg` with
    `just build <app>`.
+
+## Listing check
+
+`just check-listings` compares each listing with the repo: version, description, What's New, icon, hero and
+every screenshot. The beta listings need the signed-in dashboard: run the snippet from
+`python3 tools/check_listings.py --js` in its tab, save the JSON it returns to `bin/betas.json`, then
+`just check-listings bin/betas.json`. Run it after every upload, and whenever a file in `store/` changed.
+Until December 2026 only versions were compared, and only on the public side: Run Cockpit's beta stayed on
+1.3.2 after 1.4.0 went public, and three betas kept their old icons and screenshots.
+
+To replace images: Edit Details on the listing (`…/apps/<page id>/edit`). The file inputs are, in order, hero,
+icon, each screenshot, and an empty one that adds a screenshot. The form can take 30 seconds to appear.
 
 ## A new app's first listings (one-time)
 
@@ -118,6 +133,7 @@ so this runs in a signed-in browser, never as a script:
    continue. The green box must say Status: Verified with the manifest's beta app id.
 3. Replace Description and What's New with `store/description.txt` and `store/whats-new.txt`,
    then Submit. The listing page shows the new What's New.
+   When an image differs, replace it under Edit Details; the "Listing check" above must then pass.
 4. `just tag <app>`; pushing the tag is still the user's.
 
 Attaching files: both browsers attach the `.iq` themselves, so the whole run needs no click from

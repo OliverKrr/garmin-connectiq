@@ -123,6 +123,10 @@ store-images app="run-cockpit":
 # description.txt and whats-new-public.txt are checked as-is (authored); whats-new.txt is
 # regenerated from the app's CHANGELOG.md. All must stay within the Store's 4000-char
 # plain-ASCII limit (no < or >). Without an app it checks every app with a store/ dir.
+# Compare the Store listings with the repo: version, texts, images (betas need the JSON, see RELEASING.md "Listing check")
+check-listings betas="":
+    python3 tools/check_listings.py {{betas}}
+
 # Validate Store text and regenerate whats-new.txt, e.g. `just validate-store-text sauna-cockpit`
 validate-store-text app="":
     python3 tools/validate_store_text.py {{app}}
@@ -174,6 +178,7 @@ publish-assist app="run-cockpit": (validate-store-text app)
     @test -f apps/{{app}}/store/whats-new-public.txt && echo "Public : upload bin/{{app}}.iq      -> public listing; paste description + whats-new-public.txt" || true
     @echo "After  : once the upload is accepted -> just tag {{app}} -> git push origin the tag"
     @echo "         public milestone only        -> just github-release <version> {{app}}"
+    @echo "Then   : replace changed images under Edit Details (beta AND public), then: just check-listings"
     @echo "Upload here (open in a browser): https://apps-developer.garmin.com"
 
 # Create an annotated, app-scoped git tag at the current manifest version (LOCAL only — push it
