@@ -42,8 +42,10 @@ adding a service, and when its date has changed. The Garmin pages only show thei
   [rejection in 2024](https://forums.garmin.com/developer/connect-iq/f/discussion/362127/can-t-we-have-a-donation-link-in-the-app-description-any-more)
   say yes, a [Garmin employee](https://forums.garmin.com/developer/connect-iq/i/bug-reports/connect-iq-store-product-page-misleading-information-on-monetization-status)
   says no for an otherwise free app. In the Store, 407 of 416 such listings updated since July 2026 show "Free" (public
-  search, sorted by keywords, 2026-12-29). So read the text beside the question at each upload and answer "No" unless
-  it names voluntary tips. If a review rejects the line, take it out of all four descriptions and resubmit.
+  search, sorted by keywords, 2026-12-29). The form itself says "Select Yes if: Your app asks for tips or donations"
+  (read 2026-12-29). Oliver has read that and decided on "No", as most such listings do: the apps are free, never ask,
+  and a tip unlocks nothing. So keep "No" at each upload; ask again only if the form's wording changes. If a review
+  rejects the line, take it out of all four descriptions and resubmit.
 - **SDK** (DA I.b). No SDK or device files in this repo.
 - **A leak** (DA Exhibit A II). Tell Garmin at once if the developer account or the signing key may be in other hands.
 
