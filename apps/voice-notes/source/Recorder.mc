@@ -9,7 +9,8 @@ import Toybox.WatchUi;
 
 // Records one note as Ogg Opus 16 kHz mono and writes it to the Queue in parts of the
 // `partKb` setting while recording, so memory holds at most one part. A pause ends the capture, so the
-// microphone is off; resuming starts another one, and OggJoiner makes one recording of them.
+// microphone is off; resuming starts another one, and OggJoiner makes one recording of them. A
+// paused note outlives the app: suspend() on exit, restore() on the next start.
 class Recorder {
     private var _buf as ByteArray = []b;
     private var _partBytes as Number = 16384;
@@ -19,6 +20,7 @@ class Recorder {
     private var _pausing as Boolean = false;  // the capture was stopped, its last data is on the way
     private var _paused as Boolean = false;
     private var _saving as Boolean = false;  // save as soon as that data is here
+    private var _stored as Boolean = false;  // paused, and the Queue holds all of it (suspend)
     private var _ogg as OggJoiner = new OggJoiner();
     private var _timer as Timer.Timer = new Timer.Timer();
     private var _onFinished as Method(error as String?) as Void;
@@ -61,6 +63,18 @@ class Recorder {
     function start() as String? {
         if (_recording) { return null; }
         if (!supported() || !Audio.Capture.isFormatSupported(Recorder.format())) { return "no Opus recording"; }
+        reset();
+        var err = prepare();
+        if (err != null) { return err; }
+        var now = Time.now().value();
+        lastId = now.format("%d") + "-" + (Math.rand() % 100000).format("%05d");
+        Queue.begin(lastId as String, now);
+        _recording = true;
+        capture();
+        return null;
+    }
+
+    private function reset() as Void {
         var kb = Application.Properties.getValue("partKb") as Number;
         _partBytes = (kb < 1 ? 1 : kb > 32 ? 32 : kb) * 1024 - 64;
         _buf = []b;
@@ -70,14 +84,51 @@ class Recorder {
         _pausing = false;
         _paused = false;
         _saving = false;
-        var err = prepare();
-        if (err != null) { return err; }
-        var now = Time.now().value();
-        lastId = now.format("%d") + "-" + (Math.rand() % 100000).format("%05d");
-        Queue.begin(lastId as String, now);
+        _stored = false;
+    }
+
+    // App exit while paused: the note stays on the watch, paused, until restore(). A note already
+    // being saved, or one that no longer fits into the storage, is finished instead.
+    function suspend() as Void {
+        if (!isPaused() || _saving) {
+            abort();
+            return;
+        }
+        if (!_stored) {
+            try {
+                if (_buf.size() > 0) { Queue.addPart(_buf); }
+                _buf = []b;
+                _stored = Queue.suspendCurrent(_doneMs, _ogg.state(), _ogg.held());
+            } catch (e) {
+                _stored = false;
+            }
+            if (!_stored) {
+                abort();
+                return;
+            }
+        }
+        _recording = false;  // data still on its way comes too late
+    }
+
+    // App start: takes up a note that was paused when the app closed, still paused. The microphone
+    // stays untouched until resume(). False when there is none.
+    function restore() as Boolean {
+        var cur = Queue.suspended();
+        if (_recording || cur == null) { return false; }
+        reset();
+        var held = Application.Storage.getValue(Queue.heldKey(cur["id"] as String)) as ByteArray?;
+        _ogg.restore(cur["ogg"] as Dictionary, held == null ? []b : held);
+        _doneMs = cur["ms"] as Number;
+        lastId = cur["id"] as String;
         _recording = true;
-        capture();
-        return null;
+        _paused = true;
+        _stored = true;
+        return true;
+    }
+
+    // Not asked while paused: after restore() the capture was never set up.
+    private function capturing() as Boolean {
+        return !_paused && Audio.Capture.getState() == Audio.Capture.CAPTURE_CAPTURING;
     }
 
     private function prepare() as String? {
@@ -124,9 +175,15 @@ class Recorder {
         _ogg.nextPiece();
         var err = prepare();
         if (err != null) { return err; }
+        unstore();
         _paused = false;
         capture();
         return null;
+    }
+
+    private function unstore() as Void {
+        if (_stored) { Queue.clearSuspension(); }
+        _stored = false;
     }
 
     function stop() as Void {
@@ -135,7 +192,7 @@ class Recorder {
             _saving = true;  // onComplete saves; a second press does not wait for it
             return;
         }
-        if (Audio.Capture.getState() == Audio.Capture.CAPTURE_CAPTURING) {
+        if (capturing()) {
             Audio.Capture.stop();  // flushes the rest through onData, then onComplete
         } else {
             complete();
@@ -146,7 +203,7 @@ class Recorder {
     function abort() as Void {
         if (!_recording) { return; }
         _timer.stop();
-        if (Audio.Capture.getState() == Audio.Capture.CAPTURE_CAPTURING) { Audio.Capture.stop(); }
+        if (capturing()) { Audio.Capture.stop(); }
         complete();
     }
 
@@ -157,7 +214,8 @@ class Recorder {
         _timer.stop();
         _recording = false;
         _buf = []b;
-        if (Audio.Capture.getState() == Audio.Capture.CAPTURE_CAPTURING) { Audio.Capture.stop(); }
+        if (capturing()) { Audio.Capture.stop(); }
+        _stored = false;
         Queue.discardCurrent();
         _onFinished.invoke("discarded");
     }
@@ -197,6 +255,7 @@ class Recorder {
 
     private function complete() as Void {
         if (!_recording) { return; }
+        unstore();  // first, so the held page is not in the storage twice
         _buf.addAll(_ogg.end());
         if (_buf.size() > 0 && _error == null) { flush(_buf); }
         _buf = []b;

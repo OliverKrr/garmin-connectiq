@@ -27,7 +27,7 @@ class UploadService extends System.ServiceDelegate {
             Background.exit(null);  // the app uploads itself
             return;
         }
-        Queue.finish(null);
+        Queue.salvage();
         _uploader = new Uploader(method(:onDone), null);
         (_uploader as Uploader).start();
     }

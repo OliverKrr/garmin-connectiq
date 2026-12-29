@@ -28,16 +28,16 @@ class NotesApp extends Application.AppBase {
 
     function onStop(state as Dictionary?) as Void {
         if (_notes != null) {
-            Queue.markForeground(false);
-            (_notes as Notes).player.stop();
-            (_notes as Notes).recorder.abort();
+            (_notes as Notes).close();
             scheduleRetry();
+            // Last, so nothing sets it again: the stamp keeps the background service out.
+            Queue.markForeground(false);
         }
     }
 
     function getInitialView() as [WatchUi.Views] or [WatchUi.Views, WatchUi.InputDelegates] {
         // A note the app did not get to finish (killed while recording) joins the queue.
-        Queue.finish(null);
+        Queue.salvage();
         if (Background has :registerForActivityCompletedEvent) {
             Background.registerForActivityCompletedEvent();
         }
@@ -55,8 +55,14 @@ class NotesApp extends Application.AppBase {
 
     function startAddressed() as Void {
         _start = null;  // held only so the one-shot timer is not collected before it fires
-        if (_notes != null && !(_notes as Notes).recorder.isRecording()) {
-            (_notes as Notes).toggle();
+        if (_notes == null) { return; }
+        var notes = _notes as Notes;
+        if (!notes.recorder.isRecording()) {
+            notes.toggle();
+        } else if (notes.recorder.isPaused()) {
+            // A note left paused comes first; the target stays for the next recording.
+            notes.status = "save or discard first";
+            WatchUi.requestUpdate();
         }
     }
 

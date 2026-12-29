@@ -71,6 +71,31 @@ class OggJoiner {
         return out;
     }
 
+    // For a paused note that outlives the app: everything but the held page, small enough to sit in
+    // one Storage value. An incomplete page is left out; the next piece would drop it anyway.
+    function state() as Dictionary {
+        return {"raw" => _raw, "join" => _joining, "pkt" => _packets, "skip" => _skip, "ser" => _serial,
+            "seq" => _seq, "base" => _base, "last" => _last};
+    }
+
+    // The newest page, not passed on yet: nextPiece() may still have to clear its "last page" flag.
+    function held() as ByteArray {
+        return _held;
+    }
+
+    function restore(state as Dictionary, held as ByteArray) as Void {
+        _in = []b;
+        _held = held;
+        _raw = state["raw"] as Boolean;
+        _joining = state["join"] as Boolean;
+        _packets = state["pkt"] as Number;
+        _skip = state["skip"] as Number;
+        _serial = state["ser"] as Number;
+        _seq = state["seq"] as Number;
+        _base = (state["base"] as Long).toLong();
+        _last = (state["last"] as Long).toLong();
+    }
+
     // The length of the page `b` starts with, 0 while it is incomplete, -1 when it is no Ogg page.
     private function pageLength(b as ByteArray) as Number {
         if (b.size() < HEADER) { return 0; }

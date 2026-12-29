@@ -33,7 +33,13 @@ resumes, other taps do nothing.
 **Pause:** the microphone is off, the time stands still, and nothing uploads. Resuming continues the same
 note; START saves it and BACK asks to discard, without resuming first. A short vibration confirms both.
 The longest-note setting counts recorded time only. A discarded recording leaves
-nothing on the watch and never uploads; leaving the app while recording still saves it.
+nothing on the watch and never uploads.
+
+**Leaving the app:** a paused note stays paused. The next start shows it with its recorded time, however
+often the app was closed in between, and it uploads only after START saves it. The glance says
+"paused note" meanwhile, and other waiting notes still upload in the background. Leaving while
+the recording runs saves the note, and it uploads in the background or at the next start; pause first to
+continue it later.
 
 The record screen shows the elapsed time while recording, otherwise how many notes wait, the last
 upload result and how many notes are on the watch. The result names its route and keeps the error
@@ -41,7 +47,7 @@ code, e.g. `LTE: all uploaded` or `phone: upload failed (-1004, 3 tries)`; `bg:`
 background service. A playback error shows under the note with its code; one that ended the app
 shows on the next start as `last playback: ...`.
 A note shows its date, length, size and whether it is uploaded. The glance in the widget loop
-shows how many notes wait.
+shows how many notes wait, or that a note is paused.
 
 ## Devices
 
@@ -98,7 +104,8 @@ Another watch app can open Voice Notes with `System.Intent` and the argument `{"
 as [Coach Glance](../coach-glance)'s "Talk to coach" does. The app then starts recording at once and
 shows "for <name>" while it records; the saved note keeps the name and uploads with
 `&target=<name>`, which a voice-notes server uses to file it into that inbox without a keyword. The
-name is a lowercase word (letters, digits, hyphens).
+name is a lowercase word (letters, digits, hyphens). While a paused note is open, nothing starts: the app
+says "save or discard first" and keeps the name for the next recording.
 
 ## How a note travels
 
@@ -108,7 +115,8 @@ name is a lowercase word (letters, digits, hyphens).
    `Audio.Capture` has no pause, so pausing ends the capture and resuming starts another one, which
    begins a new Ogg stream. `OggJoiner` turns the pieces into one stream while they arrive (it drops
    the repeated headers and rewrites page numbers, times and checksums), so players and servers see
-   an ordinary recording.
+   an ordinary recording. When the app closes on a paused note, `cur` also keeps the joiner's
+   state, and the last Ogg page is stored beside it, because resuming has to clear its "last page" flag.
 2. On stop the note joins the queue (`Queue`) and `Uploader` starts: through the phone when one
    is connected. Without one the note waits; the LTE route (`Communications.enableConnection`)
    is off while `Features.LTE` is false.
@@ -118,7 +126,8 @@ name is a lowercase word (letters, digits, hyphens).
    or a timeout (`-2`, `-3`, `-300`, `-1004`) is retried twice at once before the run gives up.
 4. While notes wait, a background service (`UploadService`) retries every retryMin minutes (default 15) and after
    each recorded activity, without opening the app. It stays out while the app is open (the app
-   stamps `fg` in Storage), so the two never save the note list at the same time.
+   stamps `fg` in Storage), so the two never save the note list at the same time. It queues a recording
+   the app could not finish, but leaves a paused one alone.
 5. Uploaded notes stay for playback (`Player` streams their stored pieces to the speaker) until
    `Queue.prune()` removes them under the two cleanup settings.
 

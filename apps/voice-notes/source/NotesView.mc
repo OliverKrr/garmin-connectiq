@@ -23,6 +23,7 @@ class Notes {
     // space's inbox. recTarget names the target of the recording running now.
     var target as String? = null;
     var recTarget as String? = null;
+    private var _closing as Boolean = false;  // the app is leaving: start no upload
     private var _tick as Timer.Timer = new Timer.Timer();
     private var _ticks as Number = 0;
     private var _boot as Timer.Timer = new Timer.Timer();
@@ -46,6 +47,23 @@ class Notes {
         } else {
             _boot.start(method(:upload), 1500, false);
         }
+        if (Recorder.supported() && recorder.restore()) {
+            status = "";
+            var to = (Queue.suspended() as Dictionary)["to"];
+            recTarget = to instanceof String ? to : null;
+            _tick.start(method(:onTick), 1000, true);
+        }
+    }
+
+    // App exit: a paused note stays paused for the next start, a running recording is saved. What
+    // waits then goes up in the background or at the next start: an upload begun here would die
+    // with the app.
+    function close() as Void {
+        _closing = true;
+        _tick.stop();
+        _boot.stop();
+        player.stop();
+        if (recorder.isPaused()) { recorder.suspend(); } else { recorder.abort(); }
     }
 
     // All notes, newest first.
@@ -158,7 +176,7 @@ class Notes {
         recTarget = null;
         System.println("recorded: " + status + ", waiting " + Queue.count());
         NotesApp.scheduleRetry();
-        if (!confirming) { upload(); }
+        if (!confirming && !_closing) { upload(); }
         WatchUi.requestUpdate();
     }
 
@@ -233,7 +251,8 @@ class NotesView extends WatchUi.View {
                 Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
             // Clear of the red X at BACK, which sits beside the gap between these two lines.
             var top = paused ? (_n.status.length() > 0 ? _n.status : "paused") : "";
-            if (_n.recTarget != null) { top += (paused ? ", for " : "for ") + _n.recTarget; }
+            // A message takes the whole line: with the target behind it, it would not fit.
+            if (_n.recTarget != null && (!paused || _n.status.length() == 0)) { top += (paused ? ", for " : "for ") + _n.recTarget; }
             if (top.length() > 0) {
                 dc.setColor(Graphics.COLOR_ORANGE, Graphics.COLOR_TRANSPARENT);
                 dc.drawText(w / 2, h * 12 / 100, Graphics.FONT_XTINY, top, Graphics.TEXT_JUSTIFY_CENTER);

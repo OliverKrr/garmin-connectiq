@@ -8,13 +8,17 @@ import Toybox.Time;
 // first: {"id", "rec" (unix s), "dur" (s), "n" (parts), "sent" (parts acknowledged), "kb" (size),
 // "up" (uploaded)}. Uploaded notes stay for playback until prune() removes them; waiting notes are
 // never removed automatically. A recording in progress is "cur" ({"id", "rec", "n", "b"}), so a note
-// survives the app being killed mid-recording. Shared by the app, its glance and its background
+// survives the app being killed mid-recording. A note paused when the app closed stays "cur", with
+// "paused" (true), "ms" (recorded) and "ogg" (the joiner's state) added and the joiner's held page
+// under "<id>:held"; nothing queues it until it is saved. Shared by the app, its glance and its background
 // service.
 (:background, :glance)
 module Queue {
     const KEY = "q";
     const CURRENT = "cur";
     const COUNTS = "qc";
+    const MAX_VALUE = 32704;  // bytes in one Storage value (32 KB), with room for its overhead
+
     // Background retry interval while notes wait: the retryMin setting, at least the platform's
     // 5 minutes.
     function retrySeconds() as Number {
@@ -125,7 +129,54 @@ module Queue {
         for (var p = 0; p < (cur["n"] as Number); p++) {
             Application.Storage.deleteValue(partKey(cur["id"] as String, p));
         }
+        Application.Storage.deleteValue(heldKey(cur["id"] as String));
         Application.Storage.deleteValue(CURRENT);
+    }
+
+    function heldKey(id as String) as String {
+        return id + ":held";
+    }
+
+    // The note that was paused when the app closed, or null.
+    function suspended() as Dictionary? {
+        var cur = Application.Storage.getValue(CURRENT) as Dictionary?;
+        return cur != null && cur["paused"] == true ? cur : null;
+    }
+
+    // Keeps the recording in progress as a paused note while the app is closed. False when it does
+    // not fit into the storage; it is then an ordinary recording in progress, as before.
+    function suspendCurrent(ms as Number, ogg as Dictionary, held as ByteArray) as Boolean {
+        var cur = Application.Storage.getValue(CURRENT) as Dictionary?;
+        if (cur == null || held.size() > MAX_VALUE) { return false; }
+        var key = heldKey(cur["id"] as String);
+        try {
+            if (held.size() > 0) { Application.Storage.setValue(key, held); }
+            cur["paused"] = true;
+            cur["ms"] = ms;
+            cur["ogg"] = ogg;
+            Application.Storage.setValue(CURRENT, cur as Dictionary<Application.PropertyKeyType, Application.PropertyValueType>);
+        } catch (e) {
+            Application.Storage.deleteValue(key);
+            return false;
+        }
+        return true;
+    }
+
+    // The suspended note goes on, or is about to be saved: an ordinary recording in progress again.
+    function clearSuspension() as Void {
+        var cur = suspended();
+        if (cur == null) { return; }
+        cur.remove("paused");
+        cur.remove("ms");
+        cur.remove("ogg");
+        Application.Storage.setValue(CURRENT, cur as Dictionary<Application.PropertyKeyType, Application.PropertyValueType>);
+        Application.Storage.deleteValue(heldKey(cur["id"] as String));
+    }
+
+    // Queues a recording the app did not get to finish (killed while recording). A note left
+    // paused is not one: it waits for its owner.
+    function salvage() as Void {
+        if (suspended() == null) { finish(null); }
     }
 
     // The note `id` while it has not started uploading: removes it and returns true.
