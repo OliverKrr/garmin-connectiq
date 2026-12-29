@@ -35,13 +35,15 @@ adding a service, and when its date has changed. The Garmin pages only show thei
   say what an app runs on. Never suggest that Garmin or another service made or approved the app. Ship only
   images, fonts and code we may use.
 - **Reviews** (GL 4c). Never rate our own apps, and never offer anything for a review.
-- **Money** (DA II.c, GL 4d). Asking for tips or donations already counts as monetizing. Keep the tip link in the
-  GitHub README and out of Store descriptions and the apps: in 2024 Garmin
-  [rejected a free app](https://forums.garmin.com/developer/connect-iq/f/discussion/362127/can-t-we-have-a-donation-link-in-the-app-description-any-more)
-  over a donation link unless it was flagged "Payment Required". A Garmin employee later wrote that
-  [tips need no flag](https://forums.garmin.com/developer/connect-iq/i/bug-reports/connect-iq-store-product-page-misleading-information-on-monetization-status)
-  in an otherwise free app; no official page says so (checked 2026-12-29). Before adding a link to a listing, read the
-  text beside the dashboard's monetization question.
+- **Money** (DA II.c, GL 4d). Asking for tips or donations already counts as monetizing. Our descriptions carry one
+  line with a voluntary tip link, near the end, saying that it unlocks nothing; the apps themselves never ask. Garmin's
+  sources disagree on whether that needs the monetization answer "Yes", which shows a "Payment" label instead of "Free":
+  the [developer FAQ](https://forums.garmin.com/developer/connect-iq/w/wiki/4/new-developer-faq) and a
+  [rejection in 2024](https://forums.garmin.com/developer/connect-iq/f/discussion/362127/can-t-we-have-a-donation-link-in-the-app-description-any-more)
+  say yes, a [Garmin employee](https://forums.garmin.com/developer/connect-iq/i/bug-reports/connect-iq-store-product-page-misleading-information-on-monetization-status)
+  says no for an otherwise free app. In the Store, 407 of 416 such listings updated since July 2026 show "Free" (public
+  search, sorted by keywords, 2026-12-29). So read the text beside the question at each upload and answer "No" unless
+  it names voluntary tips. If a review rejects the line, take it out of all four descriptions and resubmit.
 - **SDK** (DA I.b). No SDK or device files in this repo.
 - **A leak** (DA Exhibit A II). Tell Garmin at once if the developer account or the signing key may be in other hands.
 

@@ -29,4 +29,5 @@ MORE FREE APPS
 
 PRIVACY: your recordings go only to your own server: https://github.com/OliverKrr/garmin-connectiq/blob/main/apps/voice-notes/PRIVACY.md
 AI ASSISTANT: give yours the two GitHub links and it can help with setup and settings. An assistant that coaches you can also get your notes: the server files them into a folder it reads.
+TIPS: this app is free. If you like it, you can leave a voluntary tip (it unlocks nothing extra): https://ko-fi.com/oliverkrr
 QUESTIONS, BUGS, IDEAS: open an issue at https://github.com/OliverKrr/garmin-connectiq/issues (best for a conversation), write a review here, or use Contact Developer.

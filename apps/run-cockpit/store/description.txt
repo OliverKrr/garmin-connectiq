@@ -24,8 +24,9 @@ SETTINGS:
 - Grade to show the climb metric (%): in Auto, the grade at which the current and lap cells switch (default 3).
 - Pace zone model: how pace zones are defined. Off disables pace colouring. The presets (80/20 Run, Joe Friel Run, CTS Run, MyProCoach Run) derive zones from your threshold pace. Custom uses your own boundaries. The 80/20 Run model labels its seven zones 1, 2, X, 3, Y, 4, 5 - X and Y are the easy "avoid" zones and are shown in grey.
 - Threshold pace (m:ss per km): your threshold running pace, e.g. 3:41. The chosen preset scales its zones from this. Example: threshold pace 4:00 with 80/20 Run puts your threshold at the zone 4/5 edge, zone 1 slower than 5:16/km, and zone 7 faster than 3:29/km.
-- Custom pace boundaries (s/km): only used when the model is Custom. Enter 4 paces (for 5 zones) or 6 paces (for 7 zones) in seconds per km, slow to fast. Example: 360,320,280,250 gives five zones with edges at 6:00, 5:20, 4:40, and 4:10 per km.
+- Custom pace boundaries (s/km): only for the Custom model. Enter 4 paces (5 zones) or 6 paces (7 zones), slow to fast. Example: 360,320,280,250 gives five zones with edges at 6:00, 5:20, 4:40, and 4:10 per km.
 
 MORE FREE APPS: Sauna Cockpit https://apps.garmin.com/apps/c5f36f7b-e69a-4011-b20f-05c4dcfb1681, Voice Notes https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479, Coach Glance https://apps.garmin.com/apps/89c26703-facc-46fc-81ab-c012d02f5a10
 AI: give your assistant the GitHub link for help. Free AI running coach setup there too.
+Voluntary tips (unlock nothing): https://ko-fi.com/oliverkrr
 Questions, bugs, ideas: https://github.com/OliverKrr/garmin-connectiq/issues or a review here

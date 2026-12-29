@@ -35,9 +35,8 @@ AFTER THE SESSION
 - History of the last 50 sessions on the watch, with 7- and 30-day totals. MENU on a session deletes it.
 - The activity is saved to Garmin Connect with extra fields per lap and session. GPS stays off.
 
-SETTINGS (on the watch or in the Garmin Connect app)
-- Heat phase target (default 12 min) and whether it alerts.
-- Cool-down target (default 15 min) and whether it alerts.
+SETTINGS (on the watch or in Garmin Connect)
+- Heat and cool-down target (default 12 and 15 min), each with or without alert.
 - Watch temperature pre-warning (42 C) and alert (44 C); 0 turns either off.
 - Heart-rate alert (off by default).
 - Screen during heat and during rest: Normal or Dim (default Dim).
@@ -48,4 +47,5 @@ SETTINGS (on the watch or in the Garmin Connect app)
 
 MORE FREE APPS: Run Cockpit https://apps.garmin.com/apps/6eef6c69-8051-43f7-b2e2-db88d8d5d76c, Voice Notes https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479, Coach Glance https://apps.garmin.com/apps/89c26703-facc-46fc-81ab-c012d02f5a10
 AI ASSISTANT: give yours the GitHub link.
+Voluntary tips (unlock nothing): https://ko-fi.com/oliverkrr
 Questions, ideas: https://github.com/OliverKrr/garmin-connectiq/issues or a review here
