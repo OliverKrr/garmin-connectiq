@@ -56,16 +56,20 @@ ip() {
   tart ip "$VM" --wait 120
 }
 
-# SSH reaches the VM through its guest agent instead of its address: a VPN on the host can route
-# the VM's subnet into its tunnel, and every connection to the address then times out.
+# SSH takes the VM's address when port 22 answers there, else its guest agent: a VPN on the host
+# can route the VM's subnet into its tunnel, and every connection to the address then times out.
+# The agent is only the fallback because it drops a connection that carries much data ("Transport
+# became inactive", tart 2.43.0, mostly from 20 MB on).
 # IdentityAgent=none keeps the host's SSH agent (and any approval prompt it raises) out of this;
 # the host key is new with every clone, so it is not pinned.
+# Calls share one connection that closes a minute after the last: the guest's nc outlives a closed
+# connection, and with one per call the guest agent hung for good after about 50 calls.
 SSH_CONFIG=$STATE/ssh_config
 mkdir -p "$STATE"
 cat >"$SSH_CONFIG" <<EOF
 Host $VM
   User $VM_USER
-  ProxyCommand tart exec -i $VM /usr/bin/nc 127.0.0.1 22
+  ProxyCommand sh -c 'a=\$(tart ip $VM 2>/dev/null) && nc -z -G 2 "\$a" 22 2>/dev/null && exec nc "\$a" 22; exec tart exec -i $VM /usr/bin/nc 127.0.0.1 22'
   IdentityFile "$KEY"
   IdentityAgent none
   IdentitiesOnly yes
@@ -74,6 +78,9 @@ Host $VM
   LogLevel ERROR
   ConnectTimeout 10
   ServerAliveInterval 30
+  ControlMaster auto
+  ControlPath "$STATE/cm-%C"
+  ControlPersist 60
 EOF
 vssh() { ssh -F "$SSH_CONFIG" "$VM" "$@"; }
 vrsync() { rsync -az -e "ssh -F '$SSH_CONFIG'" "$@"; }
@@ -105,7 +112,7 @@ install_key() {
   chmod 700 "$askpass"
   for _ in $(seq 60); do
     vssh true 2>/dev/null && { rm -f "$askpass"; return 0; }
-    SSH_ASKPASS=$askpass SSH_ASKPASS_REQUIRE=force vssh -o PubkeyAuthentication=no \
+    SSH_ASKPASS=$askpass SSH_ASKPASS_REQUIRE=force vssh -o PubkeyAuthentication=no -o ControlPath=none \
       'mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys' \
       <"$KEY.pub" 2>/dev/null || sleep 3
   done
@@ -386,7 +393,11 @@ case "$cmd" in
   create) need_tart && { exists && echo "$VM exists" || tart clone "$IMAGE" "$VM"; } ;;
   provision) provision ;;
   start) start && echo "$VM up" ;;
-  stop) need_tart && { running && tart stop "$VM" || echo "$VM is not running"; } ;;
+  stop)
+    need_tart
+    ssh -F "$SSH_CONFIG" -O exit "$VM" 2>/dev/null || true
+    { running && tart stop "$VM"; } || echo "$VM is not running"
+    ;;
   screen) start && open "vnc://$VM_USER@$(ip)" ;;
   check)
     start

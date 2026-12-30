@@ -55,8 +55,9 @@ Point `tools/fit_fields.py` at any other activity FIT to read what a watch wrote
   sparse) and 8 GB RAM to spare while the VM runs.
 - The Connect IQ SDK and the target devices installed on the host with the SDK Manager. The VM
   copies them, so it never needs a Garmin login.
-- Tart: `brew install cirruslabs/cli/tart`, or the notarized `tart.tar.gz` from its
-  [GitHub releases](https://github.com/cirruslabs/tart/releases) when the tap does not load.
+- Tart: the notarized `tart.tar.gz` from its [GitHub releases](https://github.com/openai/tart/releases) (Cirrus Labs' project moved
+  there; the images stayed), unpacked to `~/Applications/tart.app`, with a wrapper on the PATH that runs
+  `~/Applications/tart.app/Contents/MacOS/tart`. `brew install openai/tools/tart` also wants `softnet`, which this setup does not use.
 
 ## One-time setup
 
@@ -82,7 +83,7 @@ clear the notice.
 
 - **SSH hangs or the VM has no internet:** a VPN on the host may have claimed the VM's subnet
   (`netstat -rn -f inet | grep 192.168.64` shows a `utun` interface), such as a Tailscale exit node
-  without "Allow local network access". The recipes reach the VM through its guest agent, so they keep
+  without "Allow local network access". The recipes then reach the VM through its guest agent, so they keep
   working, but a VM booted meanwhile stays offline: fix the VPN, then `just vm stop` and re-run.
 - **Scripted clicks time out** (`AppleEvent timed out`): a permission dialog is open in the VM; look with
   `just vm peek`. Script the GUI only through `just vm ssh`, whose session has the permission. `tart exec`
