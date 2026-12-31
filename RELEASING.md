@@ -140,6 +140,9 @@ Attaching files: both browsers attach the `.iq` themselves, so the whole run nee
 the user. In the desktop app's browser pane (normally signed in to the dashboard), `file_upload`
 takes the hidden input that `find` reports as `button "File Path" type="file"`; in Claude in Chrome
 its own `file_upload` does the same once Chrome is signed in to apps-developer.garmin.com.
+The pane's `file_upload` works only in a session the user started on that computer. One started by another
+session, from another device or running unattended is refused (2026-12-31): there the user picks the file with
+**Choose file**, or runs the upload in a session of their own.
 
 # Run Cockpit
 
