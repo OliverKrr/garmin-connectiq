@@ -293,10 +293,10 @@ class NotesView extends WatchUi.View {
         dc.drawText(w / 2, h * 12 / 100, Graphics.FONT_XTINY, "START to record", Graphics.TEXT_JUSTIFY_CENTER);
         var q = Queue.count();
         var all = Queue.notes().size();
-        var headline = q == 0 ? "all uploaded" : q + " waiting";
-        dc.drawText(w / 2, h * 62 / 100, Graphics.FONT_SMALL, headline, Graphics.TEXT_JUSTIFY_CENTER);
+        var head = headline(q, all);
+        dc.drawText(w / 2, h * 62 / 100, Graphics.FONT_SMALL, head, Graphics.TEXT_JUSTIFY_CENTER);
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        if (!_n.status.equals(headline)) {
+        if (!_n.status.equals(head)) {
             dc.drawText(w / 2, h * 75 / 100, Graphics.FONT_XTINY, _n.status, Graphics.TEXT_JUSTIFY_CENTER);
         }
         if (all > 0) {
@@ -308,6 +308,12 @@ class NotesView extends WatchUi.View {
             // No MENU key on two-button watches: say how to reach the menu, at the bottom edge.
             dc.drawText(w / 2, h * 92 / 100, Graphics.FONT_XTINY, "hold: menu", Graphics.TEXT_JUSTIFY_CENTER);
         }
+    }
+
+    // The line under the record button. Without any note, "all uploaded" would claim an upload that never was.
+    static function headline(waiting as Number, all as Number) as String {
+        if (waiting > 0) { return waiting + " waiting"; }
+        return all > 0 ? "all uploaded" : "no notes yet";
     }
 
     private function drawNote(dc as Graphics.Dc, note as Dictionary) as Void {

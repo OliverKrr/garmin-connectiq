@@ -4,6 +4,9 @@ Voice Notes, versioned by [SemVer](https://semver.org/). Released through a priv
 and from 1.0.0 also a public one. `just package-beta voice-notes` regenerates the beta listing's What's New
 (`store/whats-new.txt`) from the released history below, so keep entries short and plain ASCII.
 
+## [1.3.2] - 2026-12-31
+- Fixed: before the first note, the record screen said "all uploaded". Now it says "no notes yet".
+
 ## [1.3.1] - 2026-12-29
 - BACK leaves the app while a note is paused and keeps the note; it used to ask to discard. The red X now sits by DOWN (lower left) while paused.
 - Fixed: a recording continued after a pause could end the app when the watch handed over much audio at once.

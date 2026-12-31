@@ -1,3 +1,6 @@
+Version 1.3.2 - 2026-12-31
+- Fixed: before the first note, the record screen said "all uploaded". Now it says "no notes yet".
+
 Version 1.3.1 - 2026-12-29
 - BACK leaves the app while a note is paused and keeps the note; it used to ask to discard. The red X now sits by DOWN (lower left) while paused.
 - Fixed: a recording continued after a pause could end the app when the watch handed over much audio at once.
