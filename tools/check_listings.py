@@ -12,6 +12,7 @@ Each app's listing page ids are in apps/<app>/store/listings.json. Exits 1 on an
 import hashlib
 import json
 import sys
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
@@ -42,8 +43,14 @@ def text_sha(text: str) -> str:
 
 def fetch(url: str) -> bytes:
     request = urllib.request.Request(url, headers={"Accept": "application/json, image/*"})
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return response.read()
+    # One of the ~70 downloads now and then hangs; a second try gets through.
+    for last_try in (False, True):
+        try:
+            with urllib.request.urlopen(request, timeout=15) as response:
+                return response.read()
+        except OSError as error:
+            if last_try or isinstance(error, urllib.error.HTTPError):
+                raise
 
 
 def public_listing(page_id: str) -> dict:
