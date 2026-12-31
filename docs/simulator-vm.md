@@ -88,6 +88,12 @@ clear the notice.
 - **Scripted clicks time out** (`AppleEvent timed out`): a permission dialog is open in the VM; look with
   `just vm peek`. Script the GUI only through `just vm ssh`, whose session has the permission. `tart exec`
   has none and raises that dialog.
+- **A white screenshot, or a test that takes minutes:** a permission dialog holds the simulator; look with
+  `just vm peek`. Loading Voice Notes raises one for the microphone when the VM has audio, so the recipes boot
+  it without (`tart run --no-audio`), which also keeps this machine's microphone out of the VM.
+
+To record a real note in the VM, boot it with the host's microphone and speakers: `just vm stop`, then
+`CIQ_VM_AUDIO=1 just vm start`, and answer the microphone dialog over `just vm screen`. `just vm stop` ends that.
 
 `CIQ_VM` (default `ciq-sim`), `CIQ_VM_IMAGE`, `CIQ_VM_USER` and `CIQ_VM_PASS` override the
 defaults. The VM is reachable from the host only, over Tart's private network.

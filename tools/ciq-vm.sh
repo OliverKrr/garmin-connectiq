@@ -21,7 +21,7 @@
 # test, dev, screenshot, shoot, record and just first sync the working tree into the VM; inside
 # the VM (CIQ_IN_VM is set there) the same commands run on its own simulator. Everything the VM
 # wrote to its bin/ comes back to bin/vm/, never bin/: the VM signs with a throwaway key.
-# CIQ_DEVICE and CIQ_FIT_K are passed through.
+# CIQ_DEVICE and CIQ_FIT_K are passed through. CIQ_VM_AUDIO=1 boots the VM with the host's audio.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -91,7 +91,13 @@ boot() {
   exists || die "no VM $VM; run 'tools/ciq-vm.sh create' first"
   running && return 0
   mkdir -p "$STATE"
-  nohup tart run --no-graphics "$VM" >"$STATE/run.log" 2>&1 &
+  # By default Tart gives the guest this machine's microphone and speakers. The simulator then asks
+  # for the microphone when it loads Voice Notes, and stands still behind that dialog: a white
+  # screenshot, and every later test waits. Without audio it never asks.
+  local audio=--no-audio
+  [ -z "${CIQ_VM_AUDIO:-}" ] || audio=
+  # shellcheck disable=SC2086
+  nohup tart run --no-graphics $audio "$VM" >"$STATE/run.log" 2>&1 &
   echo "booting $VM headless (log: $STATE/run.log)"
 }
 
@@ -217,6 +223,7 @@ guest_screenshot() {
   defaults write com.garmin.connectiq.simulator NSNavLastRootDirectory -string "$PWD/bin"
   rm -f "bin/$app.png"
   tools/sim_shot.sh shot "$app"
+  [ -s "bin/$app.png" ] || die "the simulator saved no bin/$app.png; look with 'just vm peek'"
 }
 
 # Quit the simulator and drop its persisted app settings (File > Reset All App Data).
@@ -411,6 +418,8 @@ case "$cmd" in
     if [ -n "${CIQ_IN_VM:-}" ]; then
       "guest_$cmd" "$@"
     else
+      # An earlier run's picture must not pass for this one's.
+      [ "$cmd" != screenshot ] || rm -f "bin/vm/${1:-run-cockpit}.png"
       start && sync_tree && guest tools/ciq-vm.sh "$cmd" "$@"
     fi
     ;;

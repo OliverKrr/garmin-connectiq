@@ -128,7 +128,7 @@ tell application \"System Events\"
     keystroke return
     delay 1.0
   end tell
-end tell" >/dev/null
+end tell" >/dev/null || return 1
   echo "saved $1.png"
 }
 
