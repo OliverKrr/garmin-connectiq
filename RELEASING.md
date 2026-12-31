@@ -5,8 +5,8 @@ Every app releases the same way: a private **Beta** listing and, once the app is
 directory name (`run-cockpit` by default). The per-app sections below hold each app's listing ids,
 links and history.
 
-There is **no Garmin upload API** — the upload is a manual web step at
-https://apps-developer.garmin.com. The pipeline prepares everything; you click submit.
+There is **no Garmin upload API** — the upload is a web step at
+https://apps-developer.garmin.com, which Claude runs in the signed-in browser ("An upload run by Claude").
 
 ## Files
 
@@ -117,22 +117,21 @@ icon, each screenshot, and an empty one that adds a screenshot. The form can tak
    Garmin's manual review; test on a couple of the listed device simulators before submitting.
    Bump to `1.0.0` for the public launch.
 
-> Claude prepares the `.iq`, notes and local tag. The dashboard submit happens
-> only when you ask for it; the tag is pushed as soon as the upload is accepted (step 4), and the GitHub Release of a public version that is live follows by itself
+> Claude prepares the `.iq`, notes and tag, and uploads and submits when you ask for the release; the tag is pushed as soon as the upload is accepted (step 4), and the GitHub Release of a public version that is live follows by itself
 > (step 5). Never report an app as "published" before its Store page shows the version.
 
-## A beta upload run by Claude
+## An upload run by Claude
 
-When the user asks for it, a session uploads a **beta** itself (Oliver, 2026-12-13); a public
-upload stays the user's click. Garmin has no upload API and its sign-in asks for a second factor,
+When the user asks for a release, the session uploads and submits it itself, **beta and public**
+(Oliver, 2026-12-31). Garmin has no upload API and its sign-in asks for a second factor,
 so this runs in a signed-in browser, never as a script:
 
-1. `just package-beta <app>` (or `just release`), commit, push with `--no-follow-tags`.
+1. `just package-beta <app>` or `just package-public <app>` (or `just release` for both), commit, push with `--no-follow-tags`.
 2. In the browser, the listing's **Upload New Version** (a new app: **Upload an App** with "This
-   app is for testing purposes only" ticked): attach `bin/<app>-beta.iq`, enter the version,
-   continue. The green box must say Status: Verified with the manifest's beta app id.
-3. Replace Description and What's New with `store/description.txt` and `store/whats-new.txt`,
-   then Submit. The listing page shows the new What's New.
+   app is for testing purposes only" ticked): attach `bin/<app>-beta.iq` (public: `bin/<app>.iq`), enter the version,
+   continue. The green box must say Status and Signature: Verified, with the app id of that listing.
+3. Replace Description and What's New with `store/description.txt` and `store/whats-new.txt` (public:
+   `store/whats-new-public.txt`), then Submit. A public version then shows "Version update pending" until Garmin approves it. The listing page shows the new What's New.
    When an image differs, replace it under Edit Details; the "Listing check" above must then pass.
 4. `just tag <app>`, then push the tag without asking: `git push origin <app>-vX.Y.Z`.
 

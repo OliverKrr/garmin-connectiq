@@ -96,14 +96,13 @@ or editing anything in an app's `store/`.
   `docs/store-screenshots.md` patches the source temporarily: revert those patches before any commit.
 
 **Guardrail.** Packaging (`just release`, `just package`, `just tag`) is local and safe to run.
-The Store upload (a manual dashboard step, there is no API) belongs to
-the user; a session uploads only when the user asks for that upload, and runs it in the browser
-(`RELEASING.md`, "A beta upload run by Claude"). Push a version's tag without asking once its upload is accepted, beta or
+The Store upload has no API: when the user asks for a release, the session uploads and submits it itself in the
+browser, beta and public alike, and leaves no step of it to the user (Oliver, 2026-12-31; `RELEASING.md`, "An upload run by Claude"). Push a version's tag without asking once its upload is accepted, beta or
 public (Oliver, 2026-12-31): `git push origin <app>-vX.Y.Z`. `just github-release` needs no question (Oliver,
 2026-12-28): run it for every public version as soon as its public Store page shows that version,
 so GitHub and the Store stay in sync. It pushes the version's tag and attaches `bin/<app>.iq`, so run it
-before the next build of that app. Hand over the built `.iq` and never
-report the app as published. With `push.followTags` set (as on the maintainer's machine), a
+before the next build of that app. Never report a version as published before the
+Store page shows it. With `push.followTags` set (as on the maintainer's machine), a
 plain `git push` also publishes every annotated tag on the pushed history. So create a release
 tag only after the upload is accepted, or push commits with `git push --no-follow-tags`.
 
@@ -111,4 +110,4 @@ tag only after the upload is accepted, or push commits with `git push --no-follo
 https://apps-developer.garmin.com in the session's built-in browser (the Claude desktop app's
 browser pane) without asking, so the dashboard is ready beside the paste files
 `just publish-assist <app>` names. The user is normally signed in there; if a login page shows,
-they sign in. The upload and the submit stay the user's, as above.
+they sign in. Then upload and submit as above.
