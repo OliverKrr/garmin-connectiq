@@ -140,8 +140,8 @@ the user. In the desktop app's browser pane (normally signed in to the dashboard
 takes the hidden input that `find` reports as `button "File Path" type="file"`; in Claude in Chrome
 its own `file_upload` does the same once Chrome is signed in to apps-developer.garmin.com.
 Run the upload in the session the user talks to, never in one that Claude started from it: there the pane
-refuses `file_upload` without asking. In a session the user started from another device it waited for their approval (both seen
-2026-12-31); in sessions opened in the app on the computer itself, on an older app version, about 80 uploads ran without a question. Which of the two matters is open. So release from such a session, and
+refuses `file_upload` without asking. In a session the user started from another device it waited for their approval; in one opened in the app on the
+computer itself it asks nothing, even with Remote Control switched on (all seen 2026-12-31, the last two on the same app version). So release from such a session, and
 if `get_session` says `startedViaRemoteControl`, say before the call that a question is coming. After typing the version, look up the button's ref again: the page rebuilds it, and a click on the old one does nothing.
 
 # Run Cockpit
