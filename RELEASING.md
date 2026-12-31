@@ -117,8 +117,8 @@ icon, each screenshot, and an empty one that adds a screenshot. The form can tak
    Garmin's manual review; test on a couple of the listed device simulators before submitting.
    Bump to `1.0.0` for the public launch.
 
-> Claude prepares the `.iq`, notes and local tag. The dashboard submit and pushing a beta's tag happen
-> only when you ask for them; the GitHub Release of a public version that is live follows by itself
+> Claude prepares the `.iq`, notes and local tag. The dashboard submit happens
+> only when you ask for it; the tag is pushed as soon as the upload is accepted (step 4), and the GitHub Release of a public version that is live follows by itself
 > (step 5). Never report an app as "published" before its Store page shows the version.
 
 ## A beta upload run by Claude
@@ -134,7 +134,7 @@ so this runs in a signed-in browser, never as a script:
 3. Replace Description and What's New with `store/description.txt` and `store/whats-new.txt`,
    then Submit. The listing page shows the new What's New.
    When an image differs, replace it under Edit Details; the "Listing check" above must then pass.
-4. `just tag <app>`; pushing the tag is still the user's.
+4. `just tag <app>`, then push the tag without asking: `git push origin <app>-vX.Y.Z`.
 
 Attaching files: both browsers attach the `.iq` themselves, so the whole run needs no click from
 the user. In the desktop app's browser pane (normally signed in to the dashboard), `file_upload`
