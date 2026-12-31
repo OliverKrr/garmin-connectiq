@@ -137,7 +137,7 @@ package app="run-cockpit": (package-beta app)
 
 # Validates the Store text, writes apps/<app>/manifest-beta.xml from manifest.xml with the beta
 # listing's app id (apps/<app>/store/beta-app-id) and the "(Beta)" name, and compiles for every
-# product in the manifest. Local only; the upload is a manual dashboard step.
+# product in the manifest. Local only; the upload is a step in Garmin's web dashboard.
 # Build the signed beta .iq of an app with Store files in apps/<app>/store/, e.g. `just package-beta sauna-cockpit`
 package-beta app="run-cockpit":
     python3 tools/validate_store_text.py {{app}}
@@ -163,11 +163,11 @@ bump VERSION app="run-cockpit":
     python3 -c "import re; p='apps/{{app}}/manifest.xml'; s=open(p).read(); s=re.sub(r'(<iq:application[^>]* version=\")[0-9.]+(\")', r'\g<1>{{VERSION}}\g<2>', s); open(p,'w').write(s)"
     @grep -oE '<iq:application[^>]* version="[0-9.]+"' apps/{{app}}/manifest.xml
 
-# Prepare the manual Store upload: print version, paste files, checklist, dashboard URL.
-# Does NOT upload or open a browser — publishing is a manual, outward-facing step.
-# Print the manual Store upload checklist for an app, e.g. `just publish-assist sauna-cockpit`
+# Prepare the Store upload in the dashboard: print version, paste files, checklist, dashboard URL.
+# Does NOT upload or open a browser — see RELEASING.md, "An upload run by Claude".
+# Print the Store upload checklist for an app, e.g. `just publish-assist sauna-cockpit`
 publish-assist app="run-cockpit": (validate-store-text app)
-    @echo "=== {{app}} — Connect IQ Store upload (MANUAL) ==="
+    @echo "=== {{app}} — Connect IQ Store upload (in the dashboard) ==="
     @grep -oE '<iq:application[^>]*' apps/{{app}}/manifest.xml | grep -oE '[[:space:]]version="[0-9.]+"'
     @echo "--- Paste files (select all + copy + paste) ---"
     @echo "Description (both) : apps/{{app}}/store/description.txt"
@@ -222,7 +222,7 @@ github-release VERSION app="run-cockpit":
     printf '%s\n' "${notes}" | gh release create "${tag}" bin/{{app}}.iq --title "${title} {{VERSION}}" --notes-file -
     echo "published GitHub Release ${tag}"
 
-# Bump + package a release of an app, then remind to finish manually, e.g. `just release 0.2.0 sauna-cockpit`
+# Bump + package a release of an app, then print the steps that follow, e.g. `just release 0.2.0 sauna-cockpit`
 release VERSION app="run-cockpit": (bump VERSION app) (package app)
     @echo "Next: add the {{VERSION}} section to apps/{{app}}/CHANGELOG.md (+ the folded note in apps/{{app}}/store/whats-new-public.txt for a public milestone), commit, then:"
     @echo "      just publish-assist {{app}}  ->  upload in the dashboard  ->  just tag {{app}}  ->  git push the tag"

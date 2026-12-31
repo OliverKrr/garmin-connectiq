@@ -140,8 +140,8 @@ the user. In the desktop app's browser pane (normally signed in to the dashboard
 takes the hidden input that `find` reports as `button "File Path" type="file"`; in Claude in Chrome
 its own `file_upload` does the same once Chrome is signed in to apps-developer.garmin.com.
 Run the upload in the session the user talks to, never in one that Claude started from it: there the pane
-refuses `file_upload` without asking. In the user's own session it may wait for their approval first
-(both seen 2026-12-31), so say that the approval is pending.
+refuses `file_upload` without asking. In the user's own session it waits for their approval (both seen
+2026-12-31), so say before the call that a question is coming. After typing the version, look up the button's ref again: the page rebuilds it, and a click on the old one does nothing.
 
 # Run Cockpit
 
