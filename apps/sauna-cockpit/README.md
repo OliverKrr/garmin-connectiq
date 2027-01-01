@@ -2,6 +2,8 @@
 
 ![Sauna Cockpit — sauna rounds on a Garmin watch](store/hero.png)
 
+Screens, buttons and every setting with pictures: [oliverkrr.de/projects/sauna-cockpit](https://oliverkrr.de/projects/sauna-cockpit/)
+
 A Connect IQ **watch app** for sauna sessions: alternating heat and cool-down phases, a countdown
 per phase, live heart rate and watch temperature with alerts, per-round statistics, and an on-watch
 history of past sessions. Built for the fēnix 9 Pro, which the popular "Sauna Timer" app does not

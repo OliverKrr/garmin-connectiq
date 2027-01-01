@@ -2,6 +2,8 @@
 
 ![Voice Notes — record on the watch, read on your own server](store/hero.png)
 
+Screens, buttons and every setting with pictures: [oliverkrr.de/projects/voice-notes](https://oliverkrr.de/projects/voice-notes/)
+
 A watch app that records voice notes and uploads them to a server you run
 ([voice-notes](https://github.com/OliverKrr/voice-notes)), which transcribes
 them and lists them on a web page. It needs the microphone API of Connect IQ

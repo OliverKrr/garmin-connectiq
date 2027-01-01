@@ -2,6 +2,8 @@
 
 ![Run Cockpit — a full-screen running data field for Garmin](store/hero.png)
 
+Screens, buttons and every setting with pictures: [oliverkrr.de/projects/run-cockpit](https://oliverkrr.de/projects/run-cockpit/)
+
 **Run Cockpit** is a full-screen [Garmin Connect IQ](https://developer.garmin.com/connect-iq/)
 **data field** for running. One glanceable page shows current / lap / average **pace or power** —
 coloured by training zone — **heart rate** with a fractional zone number, a live **time-in-zone**

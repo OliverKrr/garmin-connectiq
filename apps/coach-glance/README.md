@@ -2,6 +2,8 @@
 
 ![Coach Glance — your coach's note and your training load on a Garmin watch](store/hero.png)
 
+Screens, buttons and every setting with pictures: [oliverkrr.de/projects/coach-glance](https://oliverkrr.de/projects/coach-glance/)
+
 A watch app with a glance for runners coached through [Intervals.icu](https://intervals.icu): the
 numbers Garmin does not show (Intervals' fitness, fatigue and form, HRV against its baseline), plus
 the note your coach left for today: a headline, a go/caution/back-off status, a workout range from

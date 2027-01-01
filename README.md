@@ -11,6 +11,8 @@ own `CHANGELOG.md`, and its Store listing files in `store/`.
 | <img src="apps/voice-notes/store/cover.png" width="80" alt=""> | **[Voice Notes](apps/voice-notes)** — records voice notes and uploads them to a self-hosted [voice-notes](https://github.com/OliverKrr/voice-notes) server for transcription | Watch app | [Public](https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479) + beta |
 | <img src="apps/coach-glance/store/cover.png" width="80" alt=""> | **[Coach Glance](apps/coach-glance)** — your coach's daily note from Intervals.icu (status, workout range from floor to ceiling, why) and the load numbers Garmin does not show; talk back through Voice Notes | Watch app | [Public](https://apps.garmin.com/apps/89c26703-facc-46fc-81ab-c012d02f5a10) + beta |
 
+Screens, buttons and every setting with pictures, and how the apps play together: **[oliverkrr.de](https://oliverkrr.de/)**
+
 ## Ask your AI assistant
 
 Everything here is meant to be read by an assistant too. Give Claude, ChatGPT or another one that can
