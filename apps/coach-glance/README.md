@@ -11,6 +11,8 @@ write an Intervals.icu calendar note can drive it.
 You sign in with your Intervals.icu account. The app only reads there and has no server of its own; the access stays on your watch. See the [privacy notice](PRIVACY.md). A note to the coach
 goes through the [Voice Notes](../voice-notes) app (see "Talk to coach").
 
+![A coach writes a note into the Intervals.icu calendar, and the watch shows it](store/flow.svg)
+
 ## Set up
 
 1. **Data.** Your watch's activities, HRV and resting HR have to reach

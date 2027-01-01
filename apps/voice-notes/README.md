@@ -10,6 +10,8 @@ them and lists them on a web page. It needs the microphone API of Connect IQ
 
 **[Get it on the Connect IQ Store](https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479)** · **[Store description](store/description.txt)** · **[Changelog](CHANGELOG.md)** · **[Privacy](PRIVACY.md)**
 
+![You speak into the watch, your server writes it down, and the first word sorts it to mail, calendar or an agent](store/flow.svg)
+
 ## Screens
 
 <img src="store/screenshots/01-recording.png" width="180" alt="Recording: time, save, pause and discard">
