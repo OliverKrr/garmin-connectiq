@@ -1,4 +1,3 @@
-import Toybox.Application;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
@@ -9,10 +8,13 @@ import Toybox.WatchUi;
 
 // The start screen: six weeks of fitness and fatigue, today's numbers, and the coming week as a
 // strip of bars: height = planned training load, colour = sport, the dot above = the coach note's
-// status. UP/DOWN or a swipe moves the frame from day to day, a tap anywhere on the strip picks a
-// day, START or a tap on the picked day opens it, a tap on the chart or numbers above the strip
-// opens the stats screen. From 18:00 the frame starts on tomorrow.
+// status. UP/DOWN or a swipe moves the frame from day to day and to the chart, a tap anywhere on the
+// strip picks a day, START or a tap on the picked day opens it, and START on the chart or a tap on
+// the chart or numbers above the strip opens the stats screen. From 18:00 the frame starts on tomorrow.
 class CoachView extends WatchUi.View {
+    // UP from the first day and DOWN from the last reach the chart, so the stats open without a touch screen.
+    static const CHART = -1;
+    // The framed stop: CHART or a day, 0 = today.
     var day as Number = 0;
     var syncing as Boolean = false;
     private var _fetcher as Fetcher?;
@@ -70,9 +72,6 @@ class CoachView extends WatchUi.View {
         syncing = false;
         _fetcher = null;
         if (ok) {
-            if (Access.token() != null && Access.key() != null && !Access.demo()) {
-                Application.Properties.setValue("apiKey", "");  // the sign-in works: the old key is not needed
-            }
             Publish.after(false);  // the user is looking already: record, don't buzz
             prefetch();
         }
@@ -80,7 +79,7 @@ class CoachView extends WatchUi.View {
     }
 
     function step(by as Number) as Void {
-        day = (day + by + Feed.WEEK) % Feed.WEEK;
+        day = (day - CHART + by + Feed.WEEK + 1) % (Feed.WEEK + 1) + CHART;
         WatchUi.requestUpdate();
     }
 
@@ -101,14 +100,14 @@ class CoachView extends WatchUi.View {
     }
 
     function hasFeed() as Boolean {
-        return Feed.load() != null;
+        return Access.any() && Feed.load() != null;
     }
 
     function onUpdate(dc as Graphics.Dc) as Void {
         dc.setColor(Style.TEXT, Graphics.COLOR_BLACK);
         dc.clear();
         var f = Feed.load();
-        if (f == null) {
+        if (f == null || !Access.any()) {  // values from a version with an API key do not show without a sign-in
             empty(dc);
             return;
         }
@@ -151,6 +150,12 @@ class CoachView extends WatchUi.View {
         var rhr = Feed.last(f["rhr"]);
         if (rhr != null) {
             line = line.length() > 0 ? line + " · RHR " + rhr : "RHR " + rhr;
+        }
+        if (day == CHART) {
+            dc.setColor(Style.TEXT, Graphics.COLOR_TRANSPARENT);
+            dc.setPenWidth(w / 200 + 1);
+            dc.drawRoundedRectangle(w * 13 / 100, h * 15 / 100, w * 74 / 100, chart + h * 4 / 100, w / 16);
+            dc.setPenWidth(1);
         }
         dc.setColor(Style.SOFT, Graphics.COLOR_TRANSPARENT);
         dc.drawText(w / 2, h * 59 / 100, Graphics.FONT_XTINY, line, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
@@ -224,11 +229,14 @@ class CoachView extends WatchUi.View {
             dc.drawText(x, labelY, Graphics.FONT_XTINY, weekday(i).substring(0, 2) as String,
                 Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
         }
-        var d = days[day];
-        var n = d[0] as Dictionary?;
-        var line = n != null ? Note.str(n["h"]) : "";
-        if (line.length() == 0) {
-            line = Pages.workoutLine(d[1], "Rest day");
+        var line = "START: stats";
+        if (day != CHART) {
+            var d = days[day];
+            var n = d[0] as Dictionary?;
+            line = n != null ? Note.str(n["h"]) : "";
+            if (line.length() == 0) {
+                line = Pages.workoutLine(d[1], "Rest day");
+            }
         }
         dc.setColor(Style.TEXT, Graphics.COLOR_TRANSPARENT);
         dc.drawText(w / 2, h * 87 / 100, Graphics.FONT_XTINY, Style.fit(dc, line, Graphics.FONT_XTINY, w * 62 / 100),
@@ -245,7 +253,7 @@ class CoachView extends WatchUi.View {
         var w = dc.getWidth();
         var h = dc.getHeight();
         var st = Feed.status();
-        if (Access.header() == null) {
+        if (!Access.any()) {
             st = "Press START to sign in with Intervals.icu.";
         }
         dc.setColor(Style.TEXT, Graphics.COLOR_TRANSPARENT);

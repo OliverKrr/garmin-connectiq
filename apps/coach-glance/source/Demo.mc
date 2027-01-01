@@ -2,7 +2,7 @@ import Toybox.Lang;
 import Toybox.Math;
 import Toybox.Time;
 
-// API key "demo": a made-up feed instead of Intervals.icu, for trying the app without an account
+// MENU, Sample data: a made-up feed instead of Intervals.icu, for trying the app without an account
 // and for Store screenshots.
 (:background)
 module Demo {

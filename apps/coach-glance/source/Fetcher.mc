@@ -31,7 +31,8 @@ class Fetcher {
         }
         var opts = Access.options();
         if (opts == null) {
-            finish(false, "not signed in");
+            Application.Storage.deleteValue(Summary.KEY);  // the glance shows the status instead of old values
+            finish(false, "open to sign in");
             return;
         }
         if (Refusal.waiting(Time.now().value()) == 429) {
@@ -135,13 +136,13 @@ class Fetcher {
 
     // Also used by the stats screen's request (StatsFetch).
     static function url(path as String) as String {
-        return "https://intervals.icu/api/v1/athlete/" + athlete() + path;
+        return "https://intervals.icu/api/v1/athlete/0" + path;
     }
 
     // The message for a failed request; also makes the next ones wait when Intervals.icu refused it.
     static function failed(what as String, code as Number) as String {
         Refusal.note(code);
-        if (code == 401 && Access.token() != null) {
+        if (code == 401) {
             Refusal.ended();
         }
         if (code == 401 || code == 403) {
@@ -154,10 +155,5 @@ class Fetcher {
             return "no phone connection";
         }
         return what + " failed (" + code + ")";
-    }
-
-    static function athlete() as String {
-        var a = Application.Properties.getValue("athleteId");
-        return a instanceof String && a.length() > 0 ? a : "0";
     }
 }

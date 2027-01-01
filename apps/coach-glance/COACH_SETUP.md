@@ -24,9 +24,8 @@ Settings, Garmin Connect.
 2. On the watch, open Coach Glance and press START twice. The phone shows a notification from Garmin Connect.
 3. Open it, sign in to Intervals.icu and allow activities, wellness and calendar.
 
-Done when the watch shows the person's fitness and fatigue. Without an account, `demo` as the API key in the app's
-settings (Connect IQ app on the phone) shows sample data. Version 1.0.1 and older have no sign-in: there the person
-puts an API key from Intervals.icu (Settings, Developer Settings) into that field, never into this conversation.
+Done when the watch shows the person's fitness and fatigue. Without an account, hold UP (MENU) and
+choose Sample data. Version 1.0.1 and older have no sign-in: update the app first.
 
 ### 2. Your access to the calendar
 

@@ -26,22 +26,35 @@ function pkce_verifierIsRandomAndUrlSafe(logger as Test.Logger) as Boolean {
 }
 
 (:test)
-function access_tokenGoesBeforeTheKey(logger as Test.Logger) as Boolean {
-    var before = Application.Properties.getValue("apiKey");
+function access_signInGoesBeforeTheSampleData(logger as Test.Logger) as Boolean {
     Application.Storage.deleteValue(Access.TOKEN_KEY);
-    Application.Properties.setValue("apiKey", "");
-    var none = Access.options();
-    Application.Properties.setValue("apiKey", "abc");
-    var key = Access.header();
-    var keyGone = Access.refused(401);
+    Application.Storage.deleteValue(Access.DEMO_KEY);
+    var none = !Access.any() && Access.options() == null;
+    Account.sample(true);
+    var sample = Access.demo() && Access.any() && Access.options() == null;
     Application.Storage.setValue(Access.TOKEN_KEY, "t1");
-    var token = Access.header();
-    var tokenGone = Access.refused(401);
+    var o = Access.options() as Dictionary;
+    var token = !Access.demo() && "Bearer t1".equals((o[:headers] as Dictionary)["Authorization"]);
     Application.Storage.deleteValue(Access.TOKEN_KEY);
-    Application.Properties.setValue("apiKey", before as Application.PropertyValueType);
-    logger.debug([none, key, keyGone, token, tokenGone].toString());
-    return none == null && "Basic QVBJX0tFWTphYmM=".equals(key) && "Bearer t1".equals(token)
-        && "key refused (401)".equals(keyGone) && "signed out: sign in again".equals(tokenGone);
+    Account.sample(false);
+    logger.debug([none, sample, token].toString());
+    return none && sample && token && !Access.any();
+}
+
+// UP and DOWN reach the chart between the last day and today, both ways round.
+(:test)
+function week_buttonsReachTheChart(logger as Test.Logger) as Boolean {
+    var v = new CoachView();
+    v.day = 0;
+    v.step(-1);
+    var up = v.day;
+    v.step(-1);
+    var last = v.day;
+    v.step(1);
+    var down = v.day;
+    v.step(1);
+    logger.debug([up, last, down, v.day].toString());
+    return up == CoachView.CHART && last == Feed.WEEK - 1 && down == CoachView.CHART && v.day == 0;
 }
 
 // A token answer stores the token, forgets the verifier and empties what belonged to another account.

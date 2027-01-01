@@ -1,6 +1,4 @@
 <properties>
-    <property id="apiKey" type="string"></property>
-    <property id="athleteId" type="string">0</property>
     <property id="refreshMin" type="number">30</property>
     <property id="notify" type="boolean">true</property>
 </properties>

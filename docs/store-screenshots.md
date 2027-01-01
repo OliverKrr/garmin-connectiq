@@ -125,7 +125,7 @@ just build                                 # rebuild clean
 1. Copy `apps/<app>` to a temporary folder outside the repo and give it an app id of its own.
 2. There, add a view that feeds made-up data through the app's real model and draws the app's real
    view, picked by a `const SCENE`, and return it from `getInitialView()`. Coach Glance needs no such
-   view for its data: the API key `demo` loads the sample feed.
+   view for its data: MENU, Sample data loads the sample feed (`Access.DEMO_KEY` in Storage).
 3. Build one `.prg` per scene, copy them into the VM (`just vm ssh` runs commands there), and for each:
    load it with `monkeydo`, wait about 10 s, and run `tools/sim_shot.sh shot <name>`.
 

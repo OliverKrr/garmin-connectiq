@@ -344,7 +344,7 @@ module Stats {
         return sum;
     }
 
-    // API key "demo": a made-up year.
+    // MENU, Sample data: a made-up year.
     function demo() as Dictionary {
         var load = new [WEEKS] as Array<Number>;
         var ctl = new [WEEKS] as Array<Number>;

@@ -1,7 +1,8 @@
-Version 1.1.0 - 2027-01-01
-- Sign in with your Intervals.icu account instead of an API key: press START, then open the notification on your phone. Read access only, with no server in between.
-- An API key entered before keeps working until you sign in (MENU, Sign in); it is then deleted.
+Version 1.2.0 - 2027-01-01
+- Sign in with your Intervals.icu account instead of an API key: press START, then open the notification on your phone. Read access only, with no server in between. After this update, sign in once; the API key setting is gone.
 - MENU, Sign out ends the access and deletes the loaded values from the watch.
+- Everything works with the buttons alone: UP and DOWN also reach the chart, and START opens the stats there.
+- Sample data without an account: MENU, Sample data.
 
 Version 1.0.1 - 2026-12-29
 - Fixed: a notification about a new coach note showed no headline. Now it starts with the headline, and opening it shows the plan and the reason.
@@ -13,4 +14,4 @@ Version 1.0.0 - 2026-12-28
 - The week on one screen: fitness, fatigue and form, ramp rate, HRV and resting HR, and the coming seven days as bars for the planned load, coloured by sport.
 - Stats pages from 6 weeks to a year: fitness and form, weekly load against your average and the plan, hours per sport, HRV and resting HR against their normal range.
 - A glance, a Form complication for watch faces and, on Connect IQ 5.1 or newer, a notification when the coach's note changes.
-- 69 round watches with Connect IQ 5.0 or newer. The key demo shows sample data without an account.
+- 69 round watches with Connect IQ 5.0 or newer. Sample data without an account.

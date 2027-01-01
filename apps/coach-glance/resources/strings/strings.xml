@@ -3,8 +3,6 @@
     <string id="AppNameBeta">Coach Glance (Beta)</string>
     <string id="CompName">Form</string>
     <string id="CompShort">FORM</string>
-    <string id="SetApiKey">API key (not needed: sign in on the watch; demo = sample data)</string>
-    <string id="SetAthleteId">Athlete id (0 = yourself)</string>
     <string id="SetRefreshMin">Check for a new coach note, minutes</string>
     <string id="SetNotify">Notify when the coach note changes</string>
 </strings>

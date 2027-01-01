@@ -1,10 +1,11 @@
 Your coach's notes for the week and the load numbers Garmin does not show, on the watch: fitness, fatigue and form from Intervals.icu, HRV against its baseline, and a workout range from floor to ceiling. Open source: https://github.com/OliverKrr/garmin-connectiq
 WHAT YOU NEED
-A free Intervals.icu account that receives your Garmin activities, HRV and resting HR. Open the app, press START and sign in to Intervals.icu on your phone. The app only reads activities, wellness and calendar, and has no server of its own; MENU, Sign out ends the access. To look around first, enter demo as the API key in the app settings for sample data.
+A free Intervals.icu account that receives your Garmin activities, HRV and resting HR. Open the app, press START and sign in to Intervals.icu on your phone. The app only reads activities, wellness and calendar, and has no server of its own; MENU, Sign out ends the access. To look around first, hold UP (MENU) and choose Sample data.
 SCREENS
 - The week: six weeks of fitness and fatigue, form, ramp rate, HRV and resting HR, and the coming seven days as bars: height for the planned training load, colour for the sport, a dot above in the colour of the coach's status. Tap a day to pick it, tap again to open it. From 18:00 it starts on tomorrow.
-- Stats: tap the chart. Four pages, each from 6 weeks to a year: fitness, fatigue and form; training load per week against your 4-week average and the plan; hours per week by sport; HRV and resting HR against their normal range.
+- Stats: tap the chart, or go there with UP and DOWN and press START. Four pages, each from 6 weeks to a year: fitness, fatigue and form; training load per week against your 4-week average and the plan; hours per week by sport; HRV and resting HR against their normal range.
 - A day: go, caution or back-off status, headline, floor, plan and ceiling, the alternatives (or ...), and the coach's text, wrapped to the round screen and turned a screen at a time.
+- Every screen works with the buttons alone, without touch.
 - A glance with form and today's headline, and a Form complication for watch faces.
 THE COACH NOTE
 A calendar event in the NOTE category on Intervals.icu. Its name is the headline; its description may start with the lines status: green, amber or red; floor:; plan:; ceiling:; up to three option: lines for alternatives; followed by free text. Anyone or anything that can write such a note can coach you through this app. Without a coach, the week, the planned workouts and the stats still work.
@@ -13,7 +14,6 @@ Claude (chat or Claude Code) or another AI assistant can write the note every mo
 https://github.com/OliverKrr/garmin-connectiq/blob/main/apps/coach-glance/COACH_SETUP.md
 It also points to two open source projects for a coach that remembers your goals and training: coachctl and coaching-mcp.
 SETTINGS
-- API key (not needed, only for demo or a key from before 1.1.0) and athlete id (0 = your own).
 - Check for a new coach note every N minutes in the morning (default 30); later in the day every two hours, at night never. Opening the app updates it.
 - Notify when the coach's note changes (default on; needs Connect IQ 5.1 or newer).
 TALK TO COACH

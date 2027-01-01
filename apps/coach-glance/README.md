@@ -18,8 +18,7 @@ goes through the [Voice Notes](../voice-notes) app (see "Talk to coach").
 2. **App.** Install [Coach Glance from the Connect IQ Store](https://apps.garmin.com/apps/89c26703-facc-46fc-81ab-c012d02f5a10).
 3. **Sign in.** Open the app on the watch and press START twice. A notification on the phone opens Intervals.icu's
    sign-in; allow activities, wellness and calendar. The week and the stats then fill by themselves. To look around
-   first, enter `demo` as the API key in the app's settings (Connect IQ app on the phone). Version 1.0.1 and older
-   have no sign-in: create an API key in Intervals.icu (Settings, Developer Settings) and enter it there.
+   first, hold UP (MENU) and choose Sample data. Version 1.0.1 and older have no sign-in: update the app.
 4. **A coach (optional).** The week and the stats need none. For the daily note, any person with
    access to your calendar can write it, or your AI assistant can. Paste this into Claude (chat or
    Claude Code), or another assistant that can open links:
@@ -45,7 +44,7 @@ seven days as a strip of bars. A bar's height is the day's planned training load
 the sport of its biggest workout (teal run, blue bike, lilac strength, grey other); a rest day is a
 flat stub. The dot above is the coach note's status (green go, amber caution, red back off),
 hollow for a note without status, absent for no note. UP and DOWN or swipes (up, down, left,
-right; a swipe right on the first day leaves, as BACK does) move the frame from day to day, a tap anywhere in a day's column picks it, and the chosen
+right; a swipe right on the first day leaves, as BACK does) move the frame from day to day and, before today and after the last day, to the chart; a tap anywhere in a day's column picks it, and the chosen
 day's headline shows below. From 18:00 the frame starts on tomorrow.
 
 **A day** opens with START, or a tap on the chosen day or below the strip: the status, the
@@ -54,7 +53,7 @@ note. Each line is wrapped to the width the round screen has at its height, and 
 whole screens: UP, DOWN, swipes, START or a tap turn a screen, and past the last screen comes the
 next day. A swipe left jumps straight to the next day. BACK or a swipe right returns to the week.
 
-**Stats** opens with a tap on the chart or the numbers above the strip, or from the menu. UP,
+**Stats** opens with START on the framed chart, a tap on the chart or the numbers above the strip, or from the menu. UP,
 DOWN or swipes turn its four pages, and a tap or START zooms the page out: 6 weeks → 3 months →
 6 months → 1 year. Each page keeps its own range. BACK or a swipe right returns to the week.
 
@@ -79,8 +78,9 @@ open. The whole year of activities is read once a week, in between only the last
 instead of five): the week screen loads it after its own refresh when the stored copy is from an earlier day or
 older than 3 hours, so the stats show at once. MENU on the stats screen loads the whole year again.
 
-MENU (hold UP) opens **Talk to coach** (only when Voice Notes is installed), **Stats** and
-**Refresh**.
+MENU (hold UP) opens **Talk to coach** (only when Voice Notes is installed), **Stats**,
+**Refresh** and **Sign out**; without a sign-in **Sign in** and **Sample data**. Everything works with the buttons alone,
+on a watch without a touch screen or with touch switched off.
 
 The glance in the widget loop shows a status dot, form in its zone colour, a 14-day sparkline and
 today's headline, from 18:00 tomorrow's. It reads a small summary stored with each refresh, not
@@ -91,8 +91,6 @@ for watch faces that show one.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| API key | empty | Not needed since 1.1.0: sign in on the watch. A key entered earlier works until then. `demo` shows sample data without an account |
-| Athlete id | `0` | `0` means yourself |
 | Check for a new coach note, minutes | 30 | How often the background looks for today's note in the morning, 15 to 240 |
 | Notify on new coach note | on | A notification when today's or tomorrow's note changes |
 
@@ -151,7 +149,7 @@ rewriting today's note.
 
 ## Screenshots
 
-From the simulator (fēnix 9 Pro 51 mm) with the sample data of the API key `demo`:
+From the simulator (fēnix 9 Pro 51 mm) with the sample data (MENU, Sample data):
 
 <img src="store/screenshots/01-week.png" width="180" alt="The week: fitness and form, HRV, and seven days as bars">
 <img src="store/screenshots/02-today.png" width="180" alt="Today: status, headline, floor, plan and ceiling">
@@ -178,7 +176,7 @@ watches such as the fēnix 6 or Forerunner 245, most of which give background wo
 ## Development
 
 `just build coach-glance`, `just test coach-glance` (the note parser and feed tests),
-`just screenshot coach-glance`. With the API key `demo` the app shows the sample feed from
+`just screenshot coach-glance`. MENU, Sample data shows the feed from
 `source/Demo.mc`, which is how the screenshots are made.
 
 ## More apps

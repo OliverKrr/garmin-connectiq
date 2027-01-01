@@ -3,10 +3,10 @@ import Toybox.System;
 import Toybox.Time;
 import Toybox.WatchUi;
 
-// On the week: UP/DOWN and swipes up/down or left/right move the frame from day to day (a swipe
-// right on the first day leaves, as BACK does), START opens the day, a tap on the strip picks that
-// day, a tap on the picked day or below the strip opens it, and a tap on the chart above the strip
-// opens the stats screen. MENU (hold UP) opens the menu, as START does while there is no data yet;
+// On the week: UP/DOWN and swipes up/down or left/right move the frame from day to day and to the
+// chart (a swipe right on the first day or the chart leaves, as BACK does), START opens what is framed,
+// a tap on the strip picks that day, a tap on the picked day or below the strip opens it, and a tap on
+// the chart above the strip opens the stats screen. MENU (hold UP) opens the menu, as START does while there is no data yet;
 // without any access START opens the sign-in.
 class CoachDelegate extends WatchUi.BehaviorDelegate {
     private var _view as CoachView;
@@ -26,7 +26,7 @@ class CoachDelegate extends WatchUi.BehaviorDelegate {
         return true;
     }
 
-    // START opens the chosen day. It is handled as a key, not as onSelect: on a touch screen the
+    // START opens the framed day or chart. It is handled as a key, not as onSelect: on a touch screen the
     // select behaviour also fires for every tap, before onTap, so an onSelect here would swallow
     // the tap and its coordinates (seen in the simulator, 2026-12-19).
     function onKey(evt as WatchUi.KeyEvent) as Boolean {
@@ -38,11 +38,15 @@ class CoachDelegate extends WatchUi.BehaviorDelegate {
 
     function open() as Boolean {
         if (!_view.hasFeed()) {
-            if (Access.header() == null) {
+            if (!Access.any()) {
                 SignInView.open();
                 return true;
             }
             return onMenu();
+        }
+        if (_view.day == CoachView.CHART) {
+            Charts.open();
+            return true;
         }
         var day = new DayView(_view, _view.day);
         WatchUi.pushView(day, new DayDelegate(day), WatchUi.SLIDE_LEFT);
@@ -85,10 +89,14 @@ class CoachDelegate extends WatchUi.BehaviorDelegate {
         if (_view.hasFeed()) {
             menu.addItem(new WatchUi.MenuItem("Stats", "fitness, load, HRV", :stats, null));
         }
-        menu.addItem(new WatchUi.MenuItem("Refresh", "from Intervals.icu", :refresh, null));
+        if (Access.token() != null) {
+            menu.addItem(new WatchUi.MenuItem("Refresh", "from Intervals.icu", :refresh, null));
+        }
         var refused = Refusal.waiting(Time.now().value());
         if (Access.token() == null) {
-            menu.addItem(new WatchUi.MenuItem("Sign in", Access.key() == null ? "with Intervals.icu" : "replaces the API key", :signIn, null));
+            menu.addItem(new WatchUi.MenuItem("Sign in", "with Intervals.icu", :signIn, null));
+            menu.addItem(Access.demo() ? new WatchUi.MenuItem("End sample data", null, :noSample, null)
+                : new WatchUi.MenuItem("Sample data", "no account needed", :sample, null));
         } else {
             if (refused == 401 || refused == 403) {
                 menu.addItem(new WatchUi.MenuItem("Sign in again", "with Intervals.icu", :signIn, null));
@@ -116,6 +124,12 @@ class CoachMenuDelegate extends WatchUi.Menu2InputDelegate {
             Charts.open();
         } else if (item.getId() == :signIn) {
             SignInView.open();
+        } else if (item.getId() == :sample) {
+            Account.sample(true);
+            _view.refresh();
+        } else if (item.getId() == :noSample) {
+            Account.sample(false);
+            WatchUi.requestUpdate();
         } else if (item.getId() == :signOut) {
             WatchUi.pushView(new WatchUi.Confirmation("Sign out?"), new SignOutDelegate(), WatchUi.SLIDE_UP);
         } else {

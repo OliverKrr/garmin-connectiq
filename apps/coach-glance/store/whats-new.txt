@@ -1,3 +1,8 @@
+Version 1.2.0 - 2027-01-01
+- Everything works with the buttons alone: on the week, UP and DOWN now also reach the chart, and START opens the stats there.
+- The API key and the athlete id are gone from the settings. If you still used a key, press START once to sign in.
+- Sample data without an account: MENU, Sample data (before: demo as the API key).
+
 Version 1.1.0 - 2027-01-01
 - Sign in with your Intervals.icu account instead of an API key: press START, then open the notification on your phone. The app gets read access to activities, wellness and calendar only, straight from Intervals.icu, with no server in between.
 - An API key entered before keeps working until you sign in (MENU, Sign in); it is then deleted from the settings.
@@ -32,14 +37,9 @@ Version 0.3.0 - 2026-12-19
 - Touch: a tap picks a day, a second tap opens it, swipes step through the days. Faster redraws.
 
 Version 0.2.0 - 2026-12-15
-- New start screen: the load chart and numbers with the coming week as dots coloured by each day's coach note. UP and DOWN pick a day; from 18:00 it starts on tomorrow.
-- One screen per day: status, headline, floor, plan, ceiling and the note's text, wrapped to the round screen and turned a whole screen per swipe, button or tap. A tap no longer closes the text by accident.
-- Notes and planned workouts for seven days instead of two.
-- The glance reads a small summary instead of the whole feed, so it shows sooner in the widget loop; from 18:00 it shows tomorrow's headline.
+- New start screen with the coming week; UP and DOWN pick a day, from 18:00 it starts on tomorrow.
+- One screen per day: status, headline, floor, plan, ceiling and the note's text, turned a whole screen at a time.
+- Notes and planned workouts for seven days instead of two. The glance shows sooner.
 
 Version 0.1.0 - 2026-12-13
-- First beta: Today, Workout range, Tomorrow and Load pages, a reader for the whole note, a glance and a Form complication.
-- Reads Intervals.icu with your API key: fitness, fatigue, form, ramp, HRV, resting HR, and the day's NOTE event with status, floor, plan and ceiling.
-- Background refresh every 30 minutes (a setting) and a notification when the coach's note changes.
-- Talk to coach: opens Voice Notes recording a note addressed to the coach.
-- API key demo shows sample data.
+- First beta: the day's coach note from Intervals.icu with status, floor, plan and ceiling, the load numbers, a glance, a Form complication, a notification when the note changes, and Talk to coach.

@@ -127,9 +127,7 @@ class SignIn {
         Application.Storage.deleteValue(VERIFIER_KEY);
         Account.changed();
         Application.Storage.setValue(Access.TOKEN_KEY, t);
-        if (Access.demo()) {
-            Application.Properties.setValue("apiKey", "");
-        }
+        Application.Storage.deleteValue(Access.DEMO_KEY);
         state = IDLE;
         if (shown) {
             WatchUi.popView(WatchUi.SLIDE_DOWN);
@@ -141,13 +139,13 @@ class SignIn {
     // Ends the access at Intervals.icu too. Without a connection nothing changes, so that no token
     // stays valid unnoticed; any answer counts, because an unknown token is gone already.
     function signOut() as Void {
-        var h = Access.header();
-        if (Access.token() == null || h == null) {
+        var t = Access.token();
+        if (t == null) {
             return;
         }
         Communications.makeWebRequest("https://intervals.icu/api/v1/disconnect-app", null, {
             :method => Communications.HTTP_REQUEST_METHOD_DELETE,
-            :headers => {"Authorization" => h},
+            :headers => {"Authorization" => "Bearer " + t},
             :responseType => Communications.HTTP_RESPONSE_CONTENT_TYPE_JSON
         }, method(:onSignedOut));
     }
@@ -185,6 +183,16 @@ class SignIn {
 
 // Everything stored belongs to one account, so a sign-in or sign-out starts empty.
 module Account {
+    // Sample data for a look without an account. A sign-in ends it too.
+    function sample(on as Boolean) as Void {
+        changed();
+        if (on) {
+            Application.Storage.setValue(Access.DEMO_KEY, true);
+        } else {
+            Application.Storage.deleteValue(Access.DEMO_KEY);
+        }
+    }
+
     function changed() as Void {
         var keys = [Feed.KEY, Feed.TIME_KEY, Feed.STATUS_KEY, Summary.KEY, Stats.KEY, Publish.SEEN_KEY];
         for (var i = 0; i < keys.size(); i++) {
