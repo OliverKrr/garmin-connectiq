@@ -21,7 +21,7 @@ Each app keeps its Store files with the app:
 | `apps/<app>/store/description.txt` | Description paste file, authored; serves both listings |
 | `apps/<app>/store/whats-new.txt` | Beta What's New paste file, regenerated from the changelog |
 | `apps/<app>/store/whats-new-public.txt` | Public What's New paste file, authored: one folded entry per public milestone. Only apps with a public listing have it |
-| `apps/<app>/store/cover.png`, `hero.png`, `screenshots/` | Listing images: cover 500x500, hero 1440x720 (the dashboard rejects other sizes); `cover.svg` and `hero.svg` are the sources (`just store-images <app>`) |
+| `apps/<app>/store/cover.png`, `hero.png`, `screenshots/` | Listing images: cover 500x500, hero 1440x720 (the dashboard rejects other sizes); `cover.svg` and `hero.svg` are the sources (`just store-images <app>` renders the hero) |
 
 `just validate-store-text [app]` checks the text files against the Store's limits (4000 printable
 ASCII characters, no `<` or `>`) and regenerates `whats-new.txt`; the package recipes run it.

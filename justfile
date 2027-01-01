@@ -114,11 +114,9 @@ sideload app="run-cockpit" watch="/Volumes/GARMIN": (build app)
 clean:
     rm -rf bin
 
-# Regenerate an app's Store listing images (cover 500x500, hero 1440x720) from apps/<app>/store/*.svg
+# Render an app's hero.png (1440x720) from apps/<app>/store/hero.svg, after a change to it or to its screenshots (needs Chrome)
 store-images app="run-cockpit":
-    rsvg-convert -w 500 -h 500 apps/{{app}}/store/cover.svg -o apps/{{app}}/store/cover.png
-    rsvg-convert -w 1440 -h 720 apps/{{app}}/store/hero.svg -o apps/{{app}}/store/hero.png
-    @echo "apps/{{app}}/store/{cover,hero}.png regenerated"
+    uv run --quiet --script tools/render_hero.py {{app}}
 
 # description.txt and whats-new-public.txt are checked as-is (authored); whats-new.txt is
 # regenerated from the app's CHANGELOG.md. All must stay within the Store's 4000-char
