@@ -2,15 +2,15 @@
 
 ![Run Cockpit — a full-screen running data field for Garmin](store/hero.png)
 
-Screens, buttons and every setting with pictures: [oliverkrr.de/projects/run-cockpit](https://oliverkrr.de/projects/run-cockpit/)
-
 **Run Cockpit** is a full-screen [Garmin Connect IQ](https://developer.garmin.com/connect-iq/)
 **data field** for running. One glanceable page shows current / lap / average **pace or power** —
 coloured by training zone — **heart rate** with a fractional zone number, a live **time-in-zone**
 bar chart, plus distance, duration, average power, and the clock. On climbs it switches from pace to
 power - or to grade-adjusted pace (GAP) - automatically, and back on the flat.
 
-**[Get it on the Connect IQ Store](https://apps.garmin.com/apps/6eef6c69-8051-43f7-b2e2-db88d8d5d76c)** · **[Settings & full feature docs](store/description.txt)** · **[Changelog](CHANGELOG.md)**
+**[Get it on the Connect IQ Store](https://apps.garmin.com/apps/6eef6c69-8051-43f7-b2e2-db88d8d5d76c)** · **[Every setting with pictures](https://oliverkrr.de/projects/run-cockpit/)** · **[Changelog](CHANGELOG.md)**
+
+![Your run gives the sensor data, one screen shows it coloured by zone, and the activity file keeps the grade-adjusted pace](store/flow.svg)
 
 ## Features
 
@@ -32,7 +32,22 @@ power - or to grade-adjusted pace (GAP) - automatically, and back on the flat.
 - Large, bold numbers and high-contrast zone colours tuned for the sunlight (MIP) display, with a
   brighter palette on dark / AMOLED backgrounds.
 
-Full setup and per-setting documentation: [store/description.txt](store/description.txt). Build, test and release with the [repository README](../../README.md) and [RELEASING.md](../../RELEASING.md).
+Build, test and release with the [repository README](../../README.md) and [RELEASING.md](../../RELEASING.md).
+
+## Settings
+
+Garmin Connect app, then Activity and App Settings, then this data field. [With pictures](https://oliverkrr.de/projects/run-cockpit/).
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Threshold pace (m:ss per km) | empty | Your threshold running pace, e.g. `3:41`. The pace zones are calculated from it; pace has no colour until it is set. Example: `4:00` with 80/20 Run puts your threshold at the zone 4/5 edge, zone 1 slower than 5:16/km and zone 7 faster than 3:29/km |
+| Pace zone model | 80/20 Run | 80/20 Run, Joe Friel Run, CTS Run, MyProCoach Run, Custom (your own boundaries) or Off (no pace colours). 80/20 Run labels its seven zones 1, 2, X, 3, Y, 4, 5; X and Y are the easy "avoid" zones, shown in grey |
+| Custom pace boundaries (s/km) | empty | Only for Custom: 4 paces (5 zones) or 6 paces (7 zones), slow to fast. Example: `360,320,280,250` gives edges at 6:00, 5:20, 4:40 and 4:10 per km |
+| Climb metric | Grade-adjusted pace (GAP) | What takes the place of pace on climbs (labels GP, GL or PW, LP) and fills the bottom-right cell. GAP needs only altitude, best from a barometric altimeter; Power needs running power from the wrist or a sensor |
+| Show climb metric | Auto | Auto switches with the grade; Never keeps pace; Always keeps the climb metric. Average pace is always shown |
+| Grade to show the climb metric (%) | 3 | In Auto, the grade at which the current and lap cells switch |
+
+Heart rate zones come from your watch's user profile (running zones).
 
 ## Recorded data (FIT developer fields)
 

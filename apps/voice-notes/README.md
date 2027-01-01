@@ -2,15 +2,13 @@
 
 ![Voice Notes — record on the watch, read on your own server](store/hero.png)
 
-Screens, buttons and every setting with pictures: [oliverkrr.de/projects/voice-notes](https://oliverkrr.de/projects/voice-notes/)
-
 A watch app that records voice notes and uploads them to a server you run
 ([voice-notes](https://github.com/OliverKrr/voice-notes)), which transcribes
 them and lists them on a web page. It needs the microphone API of Connect IQ
 6.0.3 (SDK 9.3). Notes upload through the phone; LTE upload is built but switched off (see
 "Open questions").
 
-**[Get it on the Connect IQ Store](https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479)** · **[Store description](store/description.txt)** · **[Changelog](CHANGELOG.md)** · **[Privacy](PRIVACY.md)**
+**[Get it on the Connect IQ Store](https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479)** · **[Every setting with pictures](https://oliverkrr.de/projects/voice-notes/)** · **[Changelog](CHANGELOG.md)** · **[Privacy](PRIVACY.md)**
 
 ![You speak into the watch, your server writes it down, and the first word sorts it to mail, calendar or an agent](store/flow.svg)
 
