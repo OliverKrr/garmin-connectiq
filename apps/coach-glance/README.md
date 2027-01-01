@@ -143,9 +143,10 @@ if your legs feel heavy after the warm-up, take the floor.
 
 MENU, Talk to coach opens Voice Notes (the watch asks to confirm) addressed to the coach: it starts
 recording at once, shows "for coach", and uploads the note with `target=coach`. A
-[voice-notes](https://github.com/OliverKrr/voice-notes) server files such a note into the coach's
-inbox without needing a keyword, where an agent can pick it up and answer, for instance by
-rewriting today's note.
+[voice-notes](https://github.com/OliverKrr/voice-notes) server passes such a note to the coach without
+needing a keyword: into the journal of a [coaching-mcp](https://github.com/OliverKrr/coaching-mcp) server, or
+into a folder an agent reads. The coach can then answer, for instance by rewriting today's note.
+[How to set it up](https://github.com/OliverKrr/voice-notes#talk-to-an-ai-coach).
 
 ## Screenshots
 
