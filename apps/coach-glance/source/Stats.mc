@@ -398,14 +398,14 @@ class StatsFetch {
     // all = read the whole year of activities, also when a recent copy could serve.
     function start(all as Boolean) as Void {
         _all = all;
-        if ("demo".equals(Application.Properties.getValue("apiKey"))) {
+        if (Access.demo()) {
             Stats.save(Stats.demo());
             _done.invoke(true, "ok");
             return;
         }
-        var opts = Fetcher.options();
+        var opts = Access.options();
         if (opts == null) {
-            _done.invoke(false, "no API key");
+            _done.invoke(false, "not signed in");
             return;
         }
         if (Refusal.waiting(Time.now().value()) == 429) {
@@ -444,9 +444,9 @@ class StatsFetch {
 
     // The activities of CHUNK weeks from _from on.
     private function activities() as Void {
-        var opts = Fetcher.options();
+        var opts = Access.options();
         if (opts == null) {
-            _done.invoke(false, "no API key");
+            _done.invoke(false, "not signed in");
             return;
         }
         Communications.makeWebRequest(Fetcher.url("/activities"), {

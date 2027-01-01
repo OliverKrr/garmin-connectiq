@@ -23,6 +23,7 @@ class CoachApp extends Application.AppBase {
     function getInitialView() as [WatchUi.Views] or [WatchUi.Views, WatchUi.InputDelegates] {
         schedule(false);
         var view = new CoachView();
+        SignIn.it().start(view);
         return [view, new CoachDelegate(view)];
     }
 

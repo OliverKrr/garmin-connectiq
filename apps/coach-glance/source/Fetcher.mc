@@ -1,7 +1,6 @@
 import Toybox.Application;
 import Toybox.Communications;
 import Toybox.Lang;
-import Toybox.StringUtil;
 import Toybox.Time;
 
 // Up to three small Intervals.icu requests, each narrowed with `fields`: wellness for the last 42
@@ -25,14 +24,14 @@ class Fetcher {
 
     // what = Due.FULL or Due.NOTES.
     function start(what as Number) as Void {
-        if ("demo".equals(Application.Properties.getValue("apiKey"))) {
+        if (Access.demo()) {
             Feed.save(Demo.feed());
             finish(true, "ok");
             return;
         }
-        var opts = options();
+        var opts = Access.options();
         if (opts == null) {
-            finish(false, "no API key: set it in Garmin Connect");
+            finish(false, "not signed in");
             return;
         }
         if (Refusal.waiting(Time.now().value()) == 429) {
@@ -123,10 +122,13 @@ class Fetcher {
             "newest" => Feed.day(Feed.WEEK - 1),
             "category" => category,
             "fields" => fields
-        }, options(), done);
+        }, Access.options(), done);
     }
 
     private function finish(ok as Boolean, msg as String) as Void {
+        if (ok) {
+            Refusal.keyChanged();
+        }
         Feed.setStatus(msg);
         _done.invoke(ok, msg);
     }
@@ -139,8 +141,11 @@ class Fetcher {
     // The message for a failed request; also makes the next ones wait when Intervals.icu refused it.
     static function failed(what as String, code as Number) as String {
         Refusal.note(code);
+        if (code == 401 && Access.token() != null) {
+            Refusal.ended();
+        }
         if (code == 401 || code == 403) {
-            return "key refused (" + code + ")";
+            return Access.refused(code);
         }
         if (code == 429) {
             return LIMITED;
@@ -154,21 +159,5 @@ class Fetcher {
     static function athlete() as String {
         var a = Application.Properties.getValue("athleteId");
         return a instanceof String && a.length() > 0 ? a : "0";
-    }
-
-    static function options() as Dictionary? {
-        var key = Application.Properties.getValue("apiKey");
-        if (!(key instanceof String) || key.length() == 0) {
-            return null;
-        }
-        var b64 = StringUtil.convertEncodedString("API_KEY:" + key, {
-            :fromRepresentation => StringUtil.REPRESENTATION_STRING_PLAIN_TEXT,
-            :toRepresentation => StringUtil.REPRESENTATION_STRING_BASE64
-        });
-        return {
-            :method => Communications.HTTP_REQUEST_METHOD_GET,
-            :headers => {"Authorization" => "Basic " + b64},
-            :responseType => Communications.HTTP_RESPONSE_CONTENT_TYPE_JSON
-        };
     }
 }

@@ -1,3 +1,4 @@
+import Toybox.Application;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
@@ -69,6 +70,9 @@ class CoachView extends WatchUi.View {
         syncing = false;
         _fetcher = null;
         if (ok) {
+            if (Access.token() != null && Access.key() != null && !Access.demo()) {
+                Application.Properties.setValue("apiKey", "");  // the sign-in works: the old key is not needed
+            }
             Publish.after(false);  // the user is looking already: record, don't buzz
             prefetch();
         }
@@ -241,9 +245,12 @@ class CoachView extends WatchUi.View {
         var w = dc.getWidth();
         var h = dc.getHeight();
         var st = Feed.status();
+        if (Access.header() == null) {
+            st = "Press START to sign in with Intervals.icu.";
+        }
         dc.setColor(Style.TEXT, Graphics.COLOR_TRANSPARENT);
         dc.drawText(w / 2, h * 40 / 100, Graphics.FONT_MEDIUM, "Coach Glance", Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-        Pages.text(dc, syncing ? "Syncing with Intervals.icu…" : (st == null ? "Add your Intervals.icu API key in the app settings (Garmin Connect)." : st),
+        Pages.text(dc, syncing ? "Syncing with Intervals.icu…" : (st == null ? "START, Refresh loads your data." : st),
             Style.SOFT, [Graphics.FONT_SMALL, Graphics.FONT_XTINY], w * 15 / 100, h * 50 / 100, w * 70 / 100, h * 30 / 100);
     }
 

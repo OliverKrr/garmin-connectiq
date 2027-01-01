@@ -1,11 +1,13 @@
 import Toybox.Lang;
 import Toybox.System;
+import Toybox.Time;
 import Toybox.WatchUi;
 
 // On the week: UP/DOWN and swipes up/down or left/right move the frame from day to day (a swipe
 // right on the first day leaves, as BACK does), START opens the day, a tap on the strip picks that
 // day, a tap on the picked day or below the strip opens it, and a tap on the chart above the strip
-// opens the stats screen. MENU (hold UP) opens the menu, as START does while there is no data yet.
+// opens the stats screen. MENU (hold UP) opens the menu, as START does while there is no data yet;
+// without any access START opens the sign-in.
 class CoachDelegate extends WatchUi.BehaviorDelegate {
     private var _view as CoachView;
 
@@ -36,6 +38,10 @@ class CoachDelegate extends WatchUi.BehaviorDelegate {
 
     function open() as Boolean {
         if (!_view.hasFeed()) {
+            if (Access.header() == null) {
+                SignInView.open();
+                return true;
+            }
             return onMenu();
         }
         var day = new DayView(_view, _view.day);
@@ -80,6 +86,15 @@ class CoachDelegate extends WatchUi.BehaviorDelegate {
             menu.addItem(new WatchUi.MenuItem("Stats", "fitness, load, HRV", :stats, null));
         }
         menu.addItem(new WatchUi.MenuItem("Refresh", "from Intervals.icu", :refresh, null));
+        var refused = Refusal.waiting(Time.now().value());
+        if (Access.token() == null) {
+            menu.addItem(new WatchUi.MenuItem("Sign in", Access.key() == null ? "with Intervals.icu" : "replaces the API key", :signIn, null));
+        } else {
+            if (refused == 401 || refused == 403) {
+                menu.addItem(new WatchUi.MenuItem("Sign in again", "with Intervals.icu", :signIn, null));
+            }
+            menu.addItem(new WatchUi.MenuItem("Sign out", "ends the access", :signOut, null));
+        }
         WatchUi.pushView(menu, new CoachMenuDelegate(_view), WatchUi.SLIDE_UP);
         return true;
     }
@@ -99,6 +114,10 @@ class CoachMenuDelegate extends WatchUi.Menu2InputDelegate {
             Talk.open();
         } else if (item.getId() == :stats) {
             Charts.open();
+        } else if (item.getId() == :signIn) {
+            SignInView.open();
+        } else if (item.getId() == :signOut) {
+            WatchUi.pushView(new WatchUi.Confirmation("Sign out?"), new SignOutDelegate(), WatchUi.SLIDE_UP);
         } else {
             _view.refresh();
         }

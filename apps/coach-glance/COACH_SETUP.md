@@ -20,13 +20,13 @@ Settings, Garmin Connect.
 
 1. Install [Coach Glance from the Connect IQ Store](https://apps.garmin.com/apps/89c26703-facc-46fc-81ab-c012d02f5a10):
    open the link on the phone, or search for it in the Connect IQ app. (Building it from source is for developers: a copied app
-   gets no settings page on the phone, so the key has to go into
-   `resources/settings/properties.xml` before the build.)
-2. In Intervals.icu open Settings, Developer Settings and create an API key.
-3. In the Connect IQ app open Coach Glance's settings and enter that key. Athlete id stays `0`.
+   gets no settings page on the phone.)
+2. On the watch, open Coach Glance and press START twice. The phone shows a notification from Garmin Connect.
+3. Open it, sign in to Intervals.icu and allow activities, wellness and calendar.
 
-Keep the key out of the conversation: the watch needs it, you do not. Done when the watch shows the
-person's fitness and fatigue. Without an account, the key `demo` shows sample data.
+Done when the watch shows the person's fitness and fatigue. Without an account, `demo` as the API key in the app's
+settings (Connect IQ app on the phone) shows sample data. Version 1.0.1 and older have no sign-in: there the person
+puts an API key from Intervals.icu (Settings, Developer Settings) into that field, never into this conversation.
 
 ### 2. Your access to the calendar
 
@@ -201,6 +201,7 @@ https://raw.githubusercontent.com/OliverKrr/garmin-connectiq/main/apps/coach-gla
 - **An old note shows:** the watch looks for today's note every 30 minutes from 5:00 to 11:00 until there is one, then every
   two hours, not at night, and needs the phone nearby.
   MENU, Refresh loads it at once.
-- **No numbers at all:** the API key is missing or wrong in the app's settings on the phone.
+- **No numbers at all:** the watch is not signed in, or the access was ended in Intervals.icu: MENU, Sign in. If only some
+  numbers are missing, sign out, sign in again and allow all three.
 
 This is training guidance from an assistant, not medical advice. Tell the person so once.

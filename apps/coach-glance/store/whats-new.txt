@@ -1,3 +1,9 @@
+Version 1.1.0 - 2027-01-01
+- Sign in with your Intervals.icu account instead of an API key: press START, then open the notification on your phone. The app gets read access to activities, wellness and calendar only, straight from Intervals.icu, with no server in between.
+- An API key entered before keeps working until you sign in (MENU, Sign in); it is then deleted from the settings.
+- MENU, Sign out ends the access at Intervals.icu and deletes the loaded values from the watch.
+- When the access was ended in Intervals.icu, the watch stops asking in the background and says so.
+
 Version 1.0.1 - 2026-12-29
 - Fixed: a notification showed only "Coach, today" and never the headline. Now it starts with the headline, and opening it shows the plan and the reason.
 - Far fewer requests: about 30 a day in the background instead of 144, and none at night. Load and HRV are fetched when they can have changed (new day, after an activity, in the morning until HRV is there), and in between only the coach's notes. Everything still shows at once from the watch.
@@ -13,21 +19,17 @@ Version 0.6.0 - 2026-12-28
 - Small screens: the numbers on the week no longer run into the HRV line, and a day's title is never cut off.
 
 Version 0.5.0 - 2026-12-28
-- Stats: a new page with the hours per week by sport (run, bike, gym, other) and each sport's weekly average.
-- Every stats page zooms with a tap or START: 6 weeks, 3 months, 6 months, 1 year. Swipes, UP and DOWN turn the pages.
-- Fixed: from the clock change in March to the one in October, the stats before March would have stayed empty.
-- Titles and hints on the stats pages are no longer cut off by the round screen.
-- New icon in the look all our apps share.
+- Stats: a new page with the hours per week by sport, and every page zooms from 6 weeks to a year with a tap or START.
+- Fixed: after a clock change the older stats would have stayed empty.
+- Titles and hints are no longer cut off by the round screen. New icon.
 
 Version 0.4.0 - 2026-12-19
-- Stats screen: tap the chart on the week (or MENU, Stats). Fitness and fatigue over 6 weeks, 3 months, 6 months or a year (tap to zoom), with form in its zones; training load per week for 12 weeks with this week's planned rest and the 4-week average; HRV and resting HR against their normal range.
-- The year comes from Intervals.icu in one small request when the app is open, never in the background; it is kept on the watch, so the screen shows at once and refreshes while you look.
+- Stats screen: tap the chart on the week (or MENU, Stats) for fitness, fatigue and form, training load per week, HRV and resting HR against their normal range. Loaded in one small request, only while the app is open.
 
 Version 0.3.0 - 2026-12-19
-- Coach notes can offer alternatives: up to three option lines, shown on the day as "or ...".
-- The week is a strip of bars: height = planned training load, colour = sport (run, bike, strength), the dot above = the coach's status (hollow when the note has none).
-- Touch works: a tap on a day picks it (before, every tap opened the day already chosen), a tap on the picked day opens it. Swipe left and right step through the days; on a day, a swipe left jumps to the next one.
-- Faster redraws after a swipe or tap: the week is kept in memory instead of being read again each time.
+- Coach notes can offer alternatives, shown on the day as "or ...".
+- The week is a strip of bars: height = planned load, colour = sport, the dot above = the coach's status.
+- Touch: a tap picks a day, a second tap opens it, swipes step through the days. Faster redraws.
 
 Version 0.2.0 - 2026-12-15
 - New start screen: the load chart and numbers with the coming week as dots coloured by each day's coach note. UP and DOWN pick a day; from 18:00 it starts on tomorrow.

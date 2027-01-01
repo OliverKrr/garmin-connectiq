@@ -1,3 +1,8 @@
+Version 1.1.0 - 2027-01-01
+- Sign in with your Intervals.icu account instead of an API key: press START, then open the notification on your phone. Read access only, with no server in between.
+- An API key entered before keeps working until you sign in (MENU, Sign in); it is then deleted.
+- MENU, Sign out ends the access and deletes the loaded values from the watch.
+
 Version 1.0.1 - 2026-12-29
 - Fixed: a notification about a new coach note showed no headline. Now it starts with the headline, and opening it shows the plan and the reason.
 - Easier on the battery and on Intervals.icu: about 30 requests a day in the background instead of 144, and none at night. The screens still show at once from the watch.

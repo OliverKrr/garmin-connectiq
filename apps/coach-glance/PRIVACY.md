@@ -15,13 +15,17 @@ author runs no server for this app and receives none of your data. There are no 
 AI processing and no AI training in the app. If you use an AI assistant to write your notes, you connect it to
 Intervals.icu yourself, under that assistant's own terms.
 
-**What is stored.** The last loaded values and your access key or sign-in stay in the app's storage and
-settings on your watch and phone. New values replace old ones, and removing the app removes them.
+**Sign-in.** You sign in on Intervals.icu's own page on your phone; the app never sees your password. Intervals.icu
+then gives the watch an access token for reading activities, wellness and calendar, and nothing else. (Versions before 1.1.0
+used an API key from the app settings; it still works until you sign in and is then deleted.)
 
-**Stopping access.** Remove the app, and delete or renew the API key in Intervals.icu under Settings,
-Developer Settings. If you signed in with your Intervals.icu account, remove Coach Glance under Settings, Apps.
+**What is stored.** The last loaded values and the access token stay in the app's storage on your watch. New values
+replace old ones; signing out or removing the app removes them.
+
+**Stopping access.** MENU, Sign out ends the access at Intervals.icu and deletes the loaded values. Or remove Coach Glance
+in Intervals.icu under Settings, Apps. If you used an API key, delete or renew it there under Developer Settings.
 
 **Contact.** Questions: [open an issue](https://github.com/OliverKrr/garmin-connectiq/issues) (it is public, so leave
 out personal data), or use "Contact Developer" on the app's Connect IQ Store page.
 
-Last changed: 2026-12-28.
+Last changed: 2027-01-01.

@@ -91,6 +91,12 @@ module Refusal {
         }
     }
 
+    // The sign-in was ended at Intervals.icu: the background stops asking. An opened app still tries, and
+    // a success or a new sign-in clears this (keyChanged).
+    function ended() as Void {
+        Application.Storage.setValue(KEY, [Time.now().value() + 30 * 86400, 401]);
+    }
+
     // The code of a refusal that still holds, or 0.
     function waiting(now as Number) as Number {
         var w = Application.Storage.getValue(KEY);

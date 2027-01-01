@@ -8,16 +8,18 @@ the note your coach left for today: a headline, a go/caution/back-off status, a 
 floor to ceiling and a few lines of why. The coach can be a person or an agent; anything that can
 write an Intervals.icu calendar note can drive it.
 
-It reads Intervals.icu only, with your own API key, and writes nothing there: the key stays on your phone and watch. See the [privacy notice](PRIVACY.md). A note to the coach
+You sign in with your Intervals.icu account. The app only reads there and has no server of its own; the access stays on your watch. See the [privacy notice](PRIVACY.md). A note to the coach
 goes through the [Voice Notes](../voice-notes) app (see "Talk to coach").
 
 ## Set up
 
 1. **Data.** Your watch's activities, HRV and resting HR have to reach
    [Intervals.icu](https://intervals.icu) (free): connect Garmin Connect in its Settings.
-2. **API key.** In Intervals.icu, Settings, Developer Settings, create an API key.
-3. **App.** Install [Coach Glance from the Connect IQ Store](https://apps.garmin.com/apps/89c26703-facc-46fc-81ab-c012d02f5a10), open its settings in the Connect IQ app on the phone and enter the
-   key. The week and the stats fill at the next refresh. To look around first, enter `demo`.
+2. **App.** Install [Coach Glance from the Connect IQ Store](https://apps.garmin.com/apps/89c26703-facc-46fc-81ab-c012d02f5a10).
+3. **Sign in.** Open the app on the watch and press START twice. A notification on the phone opens Intervals.icu's
+   sign-in; allow activities, wellness and calendar. The week and the stats then fill by themselves. To look around
+   first, enter `demo` as the API key in the app's settings (Connect IQ app on the phone). Version 1.0.1 and older
+   have no sign-in: create an API key in Intervals.icu (Settings, Developer Settings) and enter it there.
 4. **A coach (optional).** The week and the stats need none. For the daily note, any person with
    access to your calendar can write it, or your AI assistant can. Paste this into Claude (chat or
    Claude Code), or another assistant that can open links:
@@ -89,8 +91,8 @@ for watch faces that show one.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| Intervals.icu API key | empty | From Intervals.icu, Settings, Developer Settings. `demo` shows sample data without an account |
-| Athlete id | `0` | `0` means the key's own athlete |
+| API key | empty | Not needed since 1.1.0: sign in on the watch. A key entered earlier works until then. `demo` shows sample data without an account |
+| Athlete id | `0` | `0` means yourself |
 | Check for a new coach note, minutes | 30 | How often the background looks for today's note in the morning, 15 to 240 |
 | Notify on new coach note | on | A notification when today's or tomorrow's note changes |
 
