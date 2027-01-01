@@ -7,7 +7,7 @@ HOW IT WORKS
 - BACK switches phase: heat, cool-down, heat (next round). Each phase is a lap. Press BACK again within 3 s to undo it.
 - UP / DOWN switch pages: cockpit, heat table, rest table and an all-black page.
 - START again pauses: Resume, Settings, Save or Discard.
-- MENU (hold UP) opens the settings on the watch, before or during a session.
+- MENU (hold UP) opens the settings, also during a session. Two-button watches: hold the start screen, or START, Settings; swipe up/down for pages.
 - A touch only brightens the screen, so wet fingers and towels cannot switch phases.
 
 SCREEN
@@ -21,7 +21,7 @@ COCKPIT
 
 ALERTS (vibration, beep and light are optional)
 - End of the heat phase and of the cool-down: three short taps.
-- Watch temperature pre-warning, default 42 C: two long buzzes, cover the watch with your hand. It warns again if the reading drops 1 C and climbs back.
+- Watch temperature pre-warning, default 42 C: two long buzzes, cover the watch with your hand.
 - Watch temperature alert, default 44 C: long-short-long, leave the sauna.
 - Optional heart-rate alert: long-short-long.
 
@@ -32,15 +32,14 @@ PER ROUND
 
 AFTER THE SESSION
 - Summary pages Heat, Rest and Recovery. Recovery shows Body Battery at start and end and your stress level.
-- History of the last 50 sessions on the watch, with 7- and 30-day totals. MENU on a session deletes it.
+- History of the last 50 sessions on the watch, with 7- and 30-day totals. MENU or a long press on a session deletes it.
 - The activity is saved to Garmin Connect with extra fields per lap and session. GPS stays off.
 
 SETTINGS (on the watch or in Garmin Connect)
 - Heat and cool-down target (default 12 and 15 min), each with or without alert.
 - Watch temperature pre-warning (42 C) and alert (44 C); 0 turns either off.
 - Heart-rate alert (off by default).
-- Screen during heat and during rest: Normal or Dim (default Dim).
-- Dim brightness: 10, 20, 30 or 40 % (default 30).
+- Screen during heat and during rest: Normal or Dim (default Dim, at 30 %; 10 to 40 %).
 - Alert by vibration, beep and screen light.
 - Save as activity in Garmin Connect.
 - Record as: Other (default; calories counted, the session stays out of stress statistics) or Meditation (Garmin keeps measuring stress during the session, no calories).

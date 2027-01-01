@@ -1,6 +1,6 @@
 Your coach's notes for the week and the load numbers Garmin does not show, on the watch: fitness, fatigue and form from Intervals.icu, HRV against its baseline, and a workout range from floor to ceiling. Open source: https://github.com/OliverKrr/garmin-connectiq
 WHAT YOU NEED
-A free Intervals.icu account that receives your Garmin activities, HRV and resting HR. Open the app, press START and sign in to Intervals.icu on your phone. The app only reads activities, wellness and calendar, and has no server of its own; MENU, Sign out ends the access. To look around first, hold UP (MENU) and choose Sample data.
+A free Intervals.icu account that receives your Garmin activities, HRV and resting HR. Open the app, press START and sign in to Intervals.icu on your phone. The app only reads activities, wellness and calendar, and has no server of its own; MENU, Sign out ends the access. To look around first, hold UP (MENU) or press and hold the screen, and choose Sample data.
 SCREENS
 - The week: six weeks of fitness and fatigue, form, ramp rate, HRV and resting HR, and the coming seven days as bars: height for the planned training load, colour for the sport, a dot above in the colour of the coach's status. Tap a day to pick it, tap again to open it. From 18:00 it starts on tomorrow.
 - Stats: tap the chart, or go there with UP and DOWN and press START. Four pages, each from 6 weeks to a year: fitness, fatigue and form; training load per week against your 4-week average and the plan; hours per week by sport; HRV and resting HR against their normal range.

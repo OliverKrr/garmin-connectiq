@@ -229,7 +229,7 @@ class CoachView extends WatchUi.View {
             dc.drawText(x, labelY, Graphics.FONT_XTINY, weekday(i).substring(0, 2) as String,
                 Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
         }
-        var line = "START: stats";
+        var line = noUpKey() ? "hold: menu" : "START: stats";
         if (day != CHART) {
             var d = days[day];
             var n = d[0] as Dictionary?;
@@ -243,6 +243,12 @@ class CoachView extends WatchUi.View {
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
+    // Without an UP key to hold, the screen names the long press. It opens the menu on all of these
+    // watches, also where MENU is another key (hold BACK on Venu 2 and 3, a key of its own on Approach S70).
+    static function noUpKey() as Boolean {
+        return (System.getDeviceSettings().inputButtons & System.BUTTON_INPUT_UP) == 0;
+    }
+
     // Short weekday name of today + offset in the watch's language, e.g. "Mon".
     static function weekday(offset as Number) as String {
         var m = Time.today().add(new Time.Duration(offset * 86400));
@@ -254,7 +260,8 @@ class CoachView extends WatchUi.View {
         var h = dc.getHeight();
         var st = Feed.status();
         if (!Access.any()) {
-            st = "Press START to sign in with Intervals.icu.";
+            st = noUpKey() ? "START: sign in with Intervals.icu. Hold the screen: menu."
+                : "Press START to sign in with Intervals.icu.";
         }
         dc.setColor(Style.TEXT, Graphics.COLOR_TRANSPARENT);
         dc.drawText(w / 2, h * 40 / 100, Graphics.FONT_MEDIUM, "Coach Glance", Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);

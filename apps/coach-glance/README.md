@@ -18,7 +18,7 @@ goes through the [Voice Notes](../voice-notes) app (see "Talk to coach").
 2. **App.** Install [Coach Glance from the Connect IQ Store](https://apps.garmin.com/apps/89c26703-facc-46fc-81ab-c012d02f5a10).
 3. **Sign in.** Open the app on the watch and press START twice. A notification on the phone opens Intervals.icu's
    sign-in; allow activities, wellness and calendar. The week and the stats then fill by themselves. To look around
-   first, hold UP (MENU) and choose Sample data. Version 1.0.1 and older have no sign-in: update the app.
+   first, hold UP (MENU; on a watch with two buttons press and hold the screen) and choose Sample data. Version 1.0.1 and older have no sign-in: update the app.
 4. **A coach (optional).** The week and the stats need none. For the daily note, any person with
    access to your calendar can write it, or your AI assistant can. Paste this into Claude (chat or
    Claude Code), or another assistant that can open links:
@@ -76,9 +76,9 @@ The year comes from small Intervals.icu requests (`/totals`, summed per week on 
 and `/activities` in four pieces with only date, sport and time) that run only while the app is
 open. The whole year of activities is read once a week, in between only the last five weeks (two requests
 instead of five): the week screen loads it after its own refresh when the stored copy is from an earlier day or
-older than 3 hours, so the stats show at once. MENU on the stats screen loads the whole year again.
+older than 3 hours, so the stats show at once. MENU or a long press on the stats screen loads the whole year again.
 
-MENU (hold UP) opens **Talk to coach** (only when Voice Notes is installed), **Stats**,
+MENU (hold UP, or press and hold the screen, the way on watches with two buttons such as the Venu 4) opens **Talk to coach** (only when Voice Notes is installed), **Stats**,
 **Refresh** and **Sign out**; without a sign-in **Sign in** and **Sample data**. Everything works with the buttons alone,
 on a watch without a touch screen or with touch switched off.
 

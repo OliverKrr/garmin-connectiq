@@ -603,7 +603,11 @@ class StatsDelegate extends WatchUi.BehaviorDelegate {
         return false;
     }
 
-    // MENU (hold UP) loads the year again.
+    // MENU (hold UP) or a long press on the screen loads the year again.
+    function onHold(evt as WatchUi.ClickEvent) as Boolean {
+        return onMenu();
+    }
+
     function onMenu() as Boolean {
         _view.fetch(true);
         return true;

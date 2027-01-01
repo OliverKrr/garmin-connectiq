@@ -1,5 +1,6 @@
 import Toybox.Lang;
 import Toybox.Graphics;
+import Toybox.System;
 import Toybox.WatchUi;
 import Toybox.Time;
 
@@ -20,6 +21,11 @@ class StartView extends WatchUi.View {
         _last = list.size() > 0 ? lastLine(list[0]) : "No sessions yet";
         var t = History.totalsSince(list, Time.now().value() - 7 * 86400);
         _week = "7 days: " + t[0] + "x, " + t[1] + (t[1] == 1 ? " round, " : " rounds, ") + Fmt.minutes(t[2]);
+    }
+
+    // Venu, vivoactive and Approach have no UP to hold; a long press on the screen opens the settings there.
+    private function noUpKey() as Boolean {
+        return (System.getDeviceSettings().inputButtons & System.BUTTON_INPUT_UP) == 0;
     }
 
     private function lastLine(e as Array) as String {
@@ -55,7 +61,7 @@ class StartView extends WatchUi.View {
 
         Theme.text(dc, cx, h * 63 / 100, Graphics.FONT_XTINY, _last, Theme.FG, Graphics.TEXT_JUSTIFY_CENTER);
         Theme.text(dc, cx, h * 71 / 100, Graphics.FONT_XTINY, _week, Theme.DIM, Graphics.TEXT_JUSTIFY_CENTER);
-        Theme.text(dc, cx, h * 84 / 100, Graphics.FONT_XTINY, "History v  Settings: hold UP", Theme.DIM, Graphics.TEXT_JUSTIFY_CENTER);
+        Theme.text(dc, cx, h * 84 / 100, Graphics.FONT_XTINY, noUpKey() ? "History ^  Settings: hold" : "History v  Settings: hold UP", Theme.DIM, Graphics.TEXT_JUSTIFY_CENTER);
     }
 }
 
@@ -90,7 +96,13 @@ class StartDelegate extends WatchUi.BehaviorDelegate {
         return true;
     }
 
-    // Wet fingers in the sauna: the screen ignores touches.
+    // Two-button watches (Venu 4, Venu X1, vivoactive 6) have no MENU key: a long press opens the
+    // settings. Only here, not during a session, where START, Settings does it and touch stays ignored.
+    function onHold(evt as WatchUi.ClickEvent) as Boolean {
+        return onMenu();
+    }
+
+    // Wet fingers in the sauna: the screen ignores taps.
     function onTap(evt as WatchUi.ClickEvent) as Boolean {
         return true;
     }

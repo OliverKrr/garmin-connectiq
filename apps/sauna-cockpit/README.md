@@ -25,7 +25,12 @@ support.
 | BACK | Exit | Switch phase: heat → cool-down → heat (next round). Again within 3 s: undo the switch |
 | UP / DOWN | DOWN opens the history | Cycle the pages: cockpit, heat table, rest table, black. On a dimmed screen the first press only brightens it |
 | MENU (hold UP) | Settings | Settings, while the session keeps running |
+| Press and hold the screen | Settings | ignored |
 | Touch | ignored | only brightens the screen, so wet fingers and towels cannot switch phases |
+
+**Watches without UP and DOWN** (Venu, vívoactive, Approach): swipe up and down instead. The Venu 4, Venu X1,
+vívoactive 6 and Approach S72 have no MENU key at all: press and hold the screen on the start screen for the
+settings, and during a session press START, then Settings, so that no towel opens them.
 
 **Undo.** A phase switch stays undoable for 3 s ("BACK again: undo"): the closed phase reopens
 with the seconds since added to it, as if BACK had never been pressed. The FIT lap is written
@@ -76,7 +81,7 @@ at start and end, stress before and, when recorded as Meditation, after the sess
 table).
 
 **History.** The last 50 sessions are kept on the watch with their round tables, under 7- and
-30-day totals (sessions, rounds, heat minutes). MENU on a session deletes it.
+30-day totals (sessions, rounds, heat minutes). MENU or a long press on a session deletes it.
 
 **Recording.** Sessions save as an activity named Sauna, by default of type "Other": Garmin counts
 calories and the session stays out of stress and meditation statistics, but Garmin stops measuring

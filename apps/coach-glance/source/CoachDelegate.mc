@@ -7,7 +7,8 @@ import Toybox.WatchUi;
 // chart (a swipe right on the first day or the chart leaves, as BACK does), START opens what is framed,
 // a tap on the strip picks that day, a tap on the picked day or below the strip opens it, and a tap on
 // the chart above the strip opens the stats screen. MENU (hold UP) opens the menu, as START does while there is no data yet;
-// without any access START opens the sign-in.
+// without any access START opens the sign-in. Two-button watches (Venu 4, vivoactive 6, Approach S72) have
+// no MENU key, so a long press on the screen opens the menu too, on every watch.
 class CoachDelegate extends WatchUi.BehaviorDelegate {
     private var _view as CoachView;
 
@@ -79,6 +80,10 @@ class CoachDelegate extends WatchUi.BehaviorDelegate {
             return true;
         }
         return open();
+    }
+
+    function onHold(evt as WatchUi.ClickEvent) as Boolean {
+        return onMenu();
     }
 
     function onMenu() as Boolean {

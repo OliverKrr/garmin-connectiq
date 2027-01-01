@@ -116,6 +116,11 @@ class SummaryDelegate extends WatchUi.BehaviorDelegate {
         return onBack();
     }
 
+    // The way to delete on watches without a MENU key; the confirmation guards it.
+    function onHold(evt as WatchUi.ClickEvent) as Boolean {
+        return onMenu();
+    }
+
     function onMenu() as Boolean {
         if (_index >= 0) {
             WatchUi.pushView(new WatchUi.Confirmation("Delete session?"), new DeleteDelegate(_v, _index), WatchUi.SLIDE_IMMEDIATE);
