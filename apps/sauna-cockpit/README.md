@@ -9,6 +9,14 @@ support.
 
 **[Get it on the Connect IQ Store](https://apps.garmin.com/apps/c5f36f7b-e69a-4011-b20f-05c4dcfb1681)** · **[Store description](store/description.txt)** · **[Changelog](CHANGELOG.md)**
 
+## Screens
+
+<img src="store/screenshots/01-heat.png" width="180" alt="A heat phase">
+<img src="store/screenshots/02-cool-down.png" width="180" alt="A cool-down phase">
+<img src="store/screenshots/03-heat-summary.png" width="180" alt="Summary of the heat phases">
+<img src="store/screenshots/04-rest-summary.png" width="180" alt="Summary of the rest phases">
+<img src="store/screenshots/05-recovery-summary.png" width="180" alt="Recovery after each round">
+
 ## Using it
 
 | Button | Start screen | During a session |

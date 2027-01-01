@@ -10,6 +10,13 @@ them and lists them on a web page. It needs the microphone API of Connect IQ
 
 **[Get it on the Connect IQ Store](https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479)** · **[Store description](store/description.txt)** · **[Changelog](CHANGELOG.md)** · **[Privacy](PRIVACY.md)**
 
+## Screens
+
+<img src="store/screenshots/01-recording.png" width="180" alt="Recording: time, save, pause and discard">
+<img src="store/screenshots/02-uploaded.png" width="180" alt="Ready to record, all notes uploaded">
+<img src="store/screenshots/03-note-playback.png" width="180" alt="One note with its play button">
+<img src="store/screenshots/04-settings.png" width="180" alt="Settings on the watch">
+
 ## Controls
 
 The app always opens on the record screen.
