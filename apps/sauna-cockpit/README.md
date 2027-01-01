@@ -137,16 +137,18 @@ no API for the LED; the screen lights up instead.
 
 ## Heat and the watch
 
-Garmin specifies the fēnix 9 / 9 Pro, fēnix 8 and Enduro 3 for **-20 to 45 °C operating and
-storage, 0 to 45 °C charging** ([fēnix 9 manual, Specifications](https://www8.garmin.com/manuals/webhelp/GUID-708A8F4D-9A78-49CF-9528-DE109BBCC472/EN-US/GUID-253A367D-45BE-4ACD-B939-7DC713DE41F8.html)).
-A Finnish sauna runs at 80-100 °C. Garmin publishes no sauna guidance beyond that rating, so any
-use in a sauna is outside spec, and the Sauna Timer author's own advice is to leave the watch
-outside.
+**The limit depends on the model, so look yours up in its manual.** Garmin specifies the fēnix 9 / 9 Pro,
+fēnix 8 and Enduro 3 for -20 to 45 °C operating and storage, 0 to 45 °C charging ([fēnix 9 manual, Specifications](https://www8.garmin.com/manuals/webhelp/GUID-708A8F4D-9A78-49CF-9528-DE109BBCC472/EN-US/GUID-253A367D-45BE-4ACD-B939-7DC713DE41F8.html)),
+and the Forerunner 970 for -20 to 60 °C operating ([manual](https://www8.garmin.com/manuals/webhelp/GUID-025D75CF-3445-49E1-8D81-1AA74AB4E00F/EN-US/GUID-DEC2B782-96E8-4287-8C8A-5907CC9D3B35.html)).
+A Finnish sauna runs at 80-100 °C, so its air is outside spec for all of them. Garmin offers no sauna mode for that
+reason and advises taking the watch off ([report of its answer, 2026-12-31](https://garminrumors.com/garmin-sauna-mode/)).
+The defaults of 42 and 44 °C fit the 45 °C watches; change them for yours.
 
 **What the temperature reading means.** The sensor sits inside the case next to the battery. The
 wrist cools it and the case's thermal mass delays it, so it reads far below the air (users report
 about 48 °C in an 85 °C sauna) and lags. It is a poor sauna thermometer but a fair measure of what
-the battery and seals experience. The 44 °C alert therefore means "leave now": the inside keeps
+the battery experiences. **It is one spot, not the whole watch:** glass, bezel and the
+side away from the wrist face the hot air and can be much hotter. The 44 °C alert therefore means "leave now": the inside keeps
 warming for a while after the alert. The 42 °C pre-warning gives the headroom: cover the watch
 with your other hand, which pulls the reading back down, and leave once the 44 °C alert comes
 anyway.

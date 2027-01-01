@@ -7,6 +7,7 @@ short and plain ASCII. The public listing's What's New is `store/whats-new-publi
 by hand, one folded entry per public milestone.
 
 ## [Unreleased]
+- The temperature setting no longer names 45 C as the limit of every watch: it depends on the model.
 
 ## [1.1.0] - 2027-01-01
 - Two-button watches (Venu 4, Venu X1, vivoactive 6): hold the start screen for the settings, and a session in the history to delete it. During a session: START, Settings.
