@@ -1,3 +1,6 @@
+Version 1.4.1 - 2027-01-01
+- 4 more supported watches (99 in total): Enduro 4, MARQ Gen 3 and Approach S72 in both sizes.
+
 Version 1.4.0 - 2026-12-28
 - Records its grade-adjusted pace (GAP) in your activity: current GAP, the grade and the climb metric shown every second, plus lap and average GAP, as Connect IQ fields in Garmin Connect and the exported FIT file. The app asks for the FIT Contributor permission for this.
 - New icon in the look all our apps share.

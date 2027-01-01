@@ -7,8 +7,9 @@ short and plain ASCII. The public listing's What's New is `store/whats-new-publi
 by hand, one folded entry per public milestone.
 
 ## [Unreleased]
-- Watches with two buttons (Venu 4, Venu X1, vivoactive 6): press and hold the screen to open the settings on the start screen and to delete a session in the history. During a session press START, then Settings; touch stays ignored there.
-- The start screen names the right control on watches without an UP button.
+
+## [1.1.0] - 2027-01-01
+- Two-button watches (Venu 4, Venu X1, vivoactive 6): hold the start screen for the settings, and a session in the history to delete it. During a session: START, Settings.
 - 8 more supported watches (83 in total): Enduro 4, MARQ Gen 3, Forerunner 70, Approach S50, S70 and S72.
 
 ## [1.0.3] - 2026-12-29

@@ -16,6 +16,8 @@ compact old entries before adding new ones. `just validate-store-text` fails the
 paste file or the Store description exceeds the limit.
 
 ## [Unreleased]
+
+## [1.4.1] - 2027-01-01
 - 4 more supported watches (99 in total): Enduro 4, MARQ Gen 3, Approach S72 43 / 47 mm.
 
 ## [1.4.0] - 2026-12-28

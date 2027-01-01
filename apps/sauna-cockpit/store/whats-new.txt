@@ -1,3 +1,7 @@
+Version 1.1.0 - 2027-01-01
+- Two-button watches (Venu 4, Venu X1, vivoactive 6): hold the start screen for the settings, and a session in the history to delete it. During a session: START, Settings.
+- 8 more supported watches (83 in total): Enduro 4, MARQ Gen 3, Forerunner 70, Approach S50, S70 and S72.
+
 Version 1.0.3 - 2026-12-29
 - Less battery on watches that give apps no live temperature: the temperature history is read every 10 seconds instead of every second.
 

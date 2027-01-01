@@ -1,3 +1,6 @@
+Version 1.2.1 - 2027-01-01
+- Watches with two buttons (Venu 4, vivoactive 6, Approach S72): press and hold the screen to open the menu, for Talk to coach, Refresh, Sample data and Sign out. This works on every watch with touch.
+
 Version 1.2.0 - 2027-01-01
 - Sign in with your Intervals.icu account instead of an API key: press START, then open the notification on your phone. Read access only, with no server in between. After this update, sign in once; the API key setting is gone.
 - MENU, Sign out ends the access and deletes the loaded values from the watch.

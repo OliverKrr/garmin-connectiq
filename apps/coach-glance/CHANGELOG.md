@@ -5,6 +5,8 @@ first. `just package-beta coach-glance` regenerates the beta listing's What's Ne
 (`store/whats-new.txt`) from the released history below, so keep entries short and plain ASCII.
 
 ## [Unreleased]
+
+## [1.2.1] - 2027-01-01
 - Watches with two buttons (Venu 4, vivoactive 6, Approach S72): press and hold the screen to open the menu, for Talk to coach, Refresh, Sample data and Sign out. This works on every watch with touch.
 
 ## [1.2.0] - 2027-01-01

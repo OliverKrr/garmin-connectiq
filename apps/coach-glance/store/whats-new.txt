@@ -1,3 +1,6 @@
+Version 1.2.1 - 2027-01-01
+- Watches with two buttons (Venu 4, vivoactive 6, Approach S72): press and hold the screen to open the menu, for Talk to coach, Refresh, Sample data and Sign out. This works on every watch with touch.
+
 Version 1.2.0 - 2027-01-01
 - Everything works with the buttons alone: on the week, UP and DOWN now also reach the chart, and START opens the stats there.
 - The API key and the athlete id are gone from the settings. If you still used a key, press START once to sign in.
