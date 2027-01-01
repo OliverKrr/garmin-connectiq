@@ -1,50 +1,26 @@
-Sauna Cockpit times your sauna rounds and shows what each round does to your heart: a countdown per heat and cool-down phase, live heart rate in your own zones, and watch-temperature alerts that tell you when to cover the watch and when to leave. Open source: https://github.com/OliverKrr/garmin-connectiq
+Times your sauna rounds and shows what each one does to your heart: a countdown for heat and cool-down, live heart rate, and alerts when the watch gets too hot.
 
 IMPORTANT: Garmin rates its watches for -20 to 45 C. A sauna is far hotter, so wearing the watch there is at your own risk and may void the warranty. Garmin's own advice is to leave the watch outside. The watch temperature is measured inside the case and reads far below the air temperature; the alerts are a guard for the watch, not a sauna thermometer.
 
-HOW IT WORKS
-- START starts a session in the heat phase, round 1.
-- BACK switches phase: heat, cool-down, heat (next round). Each phase is a lap. Press BACK again within 3 s to undo it.
-- UP / DOWN switch pages: cockpit, heat table, rest table and an all-black page.
-- START again pauses: Resume, Settings, Save or Discard.
-- MENU (hold UP) opens the settings, also during a session. Two-button watches: hold the start screen, or START, Settings; swipe up/down for pages.
-- A touch only brightens the screen, so wet fingers and towels cannot switch phases.
+Screens, buttons and every setting explained with pictures: https://oliverkrr.de/projects/sauna-cockpit/
+Open source: https://github.com/OliverKrr/garmin-connectiq
 
-SCREEN
-- Between button presses the screen dims (Dim brightness, 30 % by default). A button press, a touch or an alert shows it at full brightness for 10 s. Heat and rest each have a setting: Normal or Dim.
-- For a screen that is off, page to the all-black page; alerts still show there.
+WHAT YOU GET
+- START begins, BACK switches between heat and cool-down. Each phase is a lap, and a second BACK within 3 s undoes it.
+- A ring and a big countdown, heart rate in your own zones with a graph, watch temperature, total time and clock.
+- Alerts by vibration, beep or light: end of a phase, watch temperature (42 C: cover the watch, 44 C: leave the sauna), and heart rate if you want it.
+- For each round: time, average and highest heart rate, recovery in the first minute, and HRV from the optical sensor. Wrist HRV is noisy: compare your sessions with each other.
+- A history of the last 50 sessions on the watch, and an activity in Garmin Connect with extra fields per lap. GPS stays off.
 
-COCKPIT
-- A ring around the screen fills toward the phase target; the big number counts down, then counts up as overtime.
-- Heart rate in your Garmin heart-rate zone colours, with a graph of the current phase and its low and high.
-- Watch temperature: yellow at the pre-warning, red at the alert. Total time and a large clock.
+GOOD TO KNOW
+- The screen dims between button presses, and a touch only brightens it, so wet fingers and towels cannot switch phases.
+- Targets (12 and 15 min), alerts, brightness and the activity type can be changed on the watch or in Garmin Connect.
+- Two-button watches: hold the start screen for the settings, swipe up and down for the pages.
 
-ALERTS (vibration, beep and light are optional)
-- End of the heat phase and of the cool-down: three short taps.
-- Watch temperature pre-warning, default 42 C: two long buzzes, cover the watch with your hand.
-- Watch temperature alert, default 44 C: long-short-long, leave the sauna.
-- Optional heart-rate alert: long-short-long.
+MORE FREE APPS
+- Run Cockpit, a full-screen running data field: https://apps.garmin.com/apps/6eef6c69-8051-43f7-b2e2-db88d8d5d76c
+- Voice Notes, speak into the watch and read it later: https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479
+- Coach Glance, your coach's note and training load: https://apps.garmin.com/apps/89c26703-facc-46fc-81ab-c012d02f5a10
 
-PER ROUND
-- Heat: time, average and maximum heart rate, peak watch temperature, and the heart-rate rise (peak minus the heart rate when the round started).
-- Rest: time, average and lowest heart rate, heart-rate recovery (the drop in the first minute) and how far the watch temperature fell.
-- HRV (RMSSD) for each heat and rest phase, from the beat-to-beat intervals of the optical sensor. Wrist HRV is noisy: compare your sessions with each other.
-
-AFTER THE SESSION
-- Summary pages Heat, Rest and Recovery. Recovery shows Body Battery at start and end and your stress level.
-- History of the last 50 sessions on the watch, with 7- and 30-day totals. MENU or a long press on a session deletes it.
-- The activity is saved to Garmin Connect with extra fields per lap and session. GPS stays off.
-
-SETTINGS (on the watch or in Garmin Connect)
-- Heat and cool-down target (default 12 and 15 min), each with or without alert.
-- Watch temperature pre-warning (42 C) and alert (44 C); 0 turns either off.
-- Heart-rate alert (off by default).
-- Screen during heat and during rest: Normal or Dim (default Dim, at 30 %; 10 to 40 %).
-- Alert by vibration, beep and screen light.
-- Save as activity in Garmin Connect.
-- Record as: Other (default; calories counted, the session stays out of stress statistics) or Meditation (Garmin keeps measuring stress during the session, no calories).
-
-MORE FREE APPS: Run Cockpit https://apps.garmin.com/apps/6eef6c69-8051-43f7-b2e2-db88d8d5d76c, Voice Notes https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479, Coach Glance https://apps.garmin.com/apps/89c26703-facc-46fc-81ab-c012d02f5a10
-AI ASSISTANT: give yours the GitHub link.
-Voluntary tips (unlock nothing): https://ko-fi.com/oliverkrr
-Questions, ideas: https://github.com/OliverKrr/garmin-connectiq/issues or a review here
+Questions, bugs, ideas: https://github.com/OliverKrr/garmin-connectiq/issues or hello@oliverkrr.de
+The app is free. If you like it, you can leave a voluntary tip (it unlocks nothing extra): https://ko-fi.com/oliverkrr

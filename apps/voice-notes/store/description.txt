@@ -1,33 +1,31 @@
-Record a voice note on the watch, mid-run or anywhere, and find it later as audio and text on your own server. Open source: https://github.com/OliverKrr/garmin-connectiq
+Speak into the watch, mid-run or anywhere, and read it later as text on your own server. The recording is there too.
 
-This app needs a server that receives the notes. It is built for voice-notes, a small open-source service you run yourself (https://github.com/OliverKrr/voice-notes, setup in four steps); without it notes stay on the watch, where you can play them (DOWN, then START), but no text is made. Set the upload URL and token in the app settings (Connect IQ app on the phone); the other settings can also be changed on the watch (MENU, Settings).
+IMPORTANT: this app needs a server that receives the notes. It is built for voice-notes, a small open-source service you run yourself: https://github.com/OliverKrr/voice-notes. Without it, notes stay on the watch, where you can play them, but no text is made.
+
+Screens, buttons and every setting explained with pictures: https://oliverkrr.de/projects/voice-notes/
+Open source: https://github.com/OliverKrr/garmin-connectiq
 
 HOW IT WORKS
-- START records, START again stops and saves (green check). UP (orange button) pauses and resumes the same note; the microphone is off meanwhile and nothing uploads until you save. While paused, BACK leaves the app and the note stays paused, so you can finish it later. The red X (DOWN, or BACK while recording) asks "Discard recording?" and keeps recording until you answer.
-- It uploads through the phone when one is connected; without one, notes wait on the watch until the phone is back.
-- A note leaves the watch only after the server confirms the whole recording, so nothing is lost when the connection drops.
-- Notes that could not go up retry in the background every 15 minutes (a setting) and after every activity.
-- DOWN and UP step through past notes; START plays one on the watch's speaker. The app always opens on the record screen.
-- Uploaded notes stay on the watch for playback for 7 days and within 1 MB (settings); notes not uploaded yet are never deleted automatically.
-- A glance in the widget loop shows how many notes wait, or that one is paused.
-- MENU: upload now, delete the notes still waiting, change settings, or delete the note on screen.
+- START records, START again saves. UP pauses. DOWN or BACK discards, after a question.
+- Notes upload through the phone. Without it they wait on the watch, and go up later by themselves.
+- A note leaves the watch only after the server confirms the whole recording.
+- DOWN and UP step through past notes, START plays one on the watch's speaker.
+- A note can be 10 minutes long, and an uploaded one stays on the watch for 7 days; both are settings.
+- Your server can pass a note on by its first words, for example to your mail, your calendar or an AI coach.
 
-SETTINGS
-- Upload URL and upload token: from your server.
-- Upload piece size in KB (default 16).
-- Longest note in minutes (default 10).
-- Keep uploaded notes on the watch for N days (default 7; 0 = delete right after upload).
-- Watch space for notes in KB (default 1024).
-- Retry waiting notes every N minutes (default 15, 5 to 60).
+SETUP
+Enter the upload URL and token from your server in the app settings (Connect IQ app on the phone). The other settings can also be changed on the watch.
 
-Requires a watch with a microphone and Connect IQ 6.0.3: fenix 8 and 9 (all sizes, Pro and Solar), Forerunner 570 and 970, Venu 4, Venu X1, D2 Air X15, MARQ Gen 3, D2 Mach 2 and 2 Pro, Approach S72. On Venu 4, Venu X1 and Approach S72 (two buttons), swipe up and down step through notes, swipe down pauses a recording, and a long press opens the menu.
+WATCHES
+It needs a microphone and Connect IQ 6.0.3: fenix 8 and 9 (all sizes, Pro and Solar), Forerunner 570 and 970, Venu 4, Venu X1, D2 Air X15, MARQ Gen 3, D2 Mach 2 and 2 Pro, Approach S72. With two buttons (Venu 4, Venu X1, Approach S72), swipe to step through notes or to pause, and press long for the menu.
+
+PRIVACY
+Your recordings go only to your own server: https://github.com/OliverKrr/garmin-connectiq/blob/main/apps/voice-notes/PRIVACY.md
 
 MORE FREE APPS
-- Run Cockpit https://apps.garmin.com/apps/6eef6c69-8051-43f7-b2e2-db88d8d5d76c
-- Sauna Cockpit https://apps.garmin.com/apps/c5f36f7b-e69a-4011-b20f-05c4dcfb1681
-- Coach Glance https://apps.garmin.com/apps/89c26703-facc-46fc-81ab-c012d02f5a10
+- Run Cockpit, a full-screen running data field: https://apps.garmin.com/apps/6eef6c69-8051-43f7-b2e2-db88d8d5d76c
+- Sauna Cockpit, a sauna timer with heart rate: https://apps.garmin.com/apps/c5f36f7b-e69a-4011-b20f-05c4dcfb1681
+- Coach Glance, your coach's note and training load: https://apps.garmin.com/apps/89c26703-facc-46fc-81ab-c012d02f5a10
 
-PRIVACY: your recordings go only to your own server: https://github.com/OliverKrr/garmin-connectiq/blob/main/apps/voice-notes/PRIVACY.md
-AI ASSISTANT: give yours the two GitHub links and it can help with setup and settings. An assistant that coaches you can also get your notes: the server files them into a folder it reads.
-TIPS: this app is free. If you like it, you can leave a voluntary tip (it unlocks nothing extra): https://ko-fi.com/oliverkrr
-QUESTIONS, BUGS, IDEAS: open an issue at https://github.com/OliverKrr/garmin-connectiq/issues (best for a conversation), write a review here, or use Contact Developer.
+Questions, bugs, ideas: https://github.com/OliverKrr/garmin-connectiq/issues or hello@oliverkrr.de
+The app is free. If you like it, you can leave a voluntary tip (it unlocks nothing extra): https://ko-fi.com/oliverkrr

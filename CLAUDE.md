@@ -77,8 +77,9 @@ or editing anything in an app's `store/`.
 
 - Update `apps/<app>/store/description.txt` in the same change as any setting, feature or default it
   documents. It is the Store description, pasted verbatim, so a release with a stale description
-  is incomplete. It holds plain text only, with the pitch and repo link first, since about 400
-  characters show before the fold.
+  is incomplete. It holds plain text only, with the pitch first, since about 400 characters show before the fold.
+  Keep it short: what the app does, what it needs, its limits and warnings. The full list of settings and buttons
+  is on `https://oliverkrr.de/projects/<app>/`, linked right below the pitch.
 - Store text fields take at most 4000 printable ASCII characters and reject `<` and `>`.
   `just validate-store-text` enforces this, and `just package` runs it. When the generated
   What's New grows too long, compact the app's old `CHANGELOG.md` entries rather than raising the limit.

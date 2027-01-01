@@ -1,27 +1,34 @@
-Your coach's notes for the week and the load numbers Garmin does not show, on the watch: fitness, fatigue and form from Intervals.icu, HRV against its baseline, and a workout range from floor to ceiling. Open source: https://github.com/OliverKrr/garmin-connectiq
+Your coach's note for today, and the load numbers Garmin does not show: fitness, fatigue and form from Intervals.icu, HRV against its normal range, and a workout range from floor to ceiling.
+
+Screens and every setting explained with pictures: https://oliverkrr.de/projects/coach-glance/
+Open source: https://github.com/OliverKrr/garmin-connectiq
+
 WHAT YOU NEED
-A free Intervals.icu account that receives your Garmin activities, HRV and resting HR. Open the app, press START and sign in to Intervals.icu on your phone. The app only reads activities, wellness and calendar, and has no server of its own; MENU, Sign out ends the access. To look around first, hold UP (MENU) or press and hold the screen, and choose Sample data.
-SCREENS
-- The week: six weeks of fitness and fatigue, form, ramp rate, HRV and resting HR, and the coming seven days as bars: height for the planned training load, colour for the sport, a dot above in the colour of the coach's status. Tap a day to pick it, tap again to open it. From 18:00 it starts on tomorrow.
-- Stats: tap the chart, or go there with UP and DOWN and press START. Four pages, each from 6 weeks to a year: fitness, fatigue and form; training load per week against your 4-week average and the plan; hours per week by sport; HRV and resting HR against their normal range.
-- A day: go, caution or back-off status, headline, floor, plan and ceiling, the alternatives (or ...), and the coach's text, wrapped to the round screen and turned a screen at a time.
-- Every screen works with the buttons alone, without touch.
-- A glance with form and today's headline, and a Form complication for watch faces.
-THE COACH NOTE
-A calendar event in the NOTE category on Intervals.icu. Its name is the headline; its description may start with the lines status: green, amber or red; floor:; plan:; ceiling:; up to three option: lines for alternatives; followed by free text. Anyone or anything that can write such a note can coach you through this app. Without a coach, the week, the planned workouts and the stats still work.
-LET CLAUDE WRITE IT
-Claude (chat or Claude Code) or another AI assistant can write the note every morning from your HRV, load and plan. Give it this link and ask it to set up your watch note:
+A free Intervals.icu account that receives your Garmin activities, HRV and resting heart rate. Press START and sign in on your phone. To look around first, hold UP (MENU) or press the screen long, and choose Sample data.
+
+WHAT YOU SEE
+- The week: fitness, fatigue and form, HRV, resting heart rate, and the coming seven days as bars.
+- A day: go, caution or back off, a headline, floor, plan and ceiling, alternatives, and your coach's words.
+- Stats: load, hours by sport, HRV and resting heart rate, from 6 weeks to a year.
+- A glance with today's headline, and your form for watch faces (complication).
+- Everything works with the buttons alone, too.
+
+WHO WRITES THE NOTE
+A person or an AI assistant such as Claude, as a calendar note in Intervals.icu. Give your assistant this link and ask it to set up your watch note:
 https://github.com/OliverKrr/garmin-connectiq/blob/main/apps/coach-glance/COACH_SETUP.md
-It also points to two open source projects for a coach that remembers your goals and training: coachctl and coaching-mcp.
-SETTINGS
-- Check for a new coach note every N minutes in the morning (default 30); later in the day every two hours, at night never. Opening the app updates it.
-- Notify when the coach's note changes (default on; needs Connect IQ 5.1 or newer).
-TALK TO COACH
-With the Voice Notes app (https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479) installed, MENU, Talk to coach records a voice note addressed to your coach.
+Without a coach, the week, the planned workouts and the stats still work.
+
 GOOD TO KNOW
-Works on 69 round watches with Connect IQ 5.0 or newer. Training guidance, not medical advice. Not affiliated with Intervals.icu; some values may come from Garmin devices. Privacy: https://github.com/OliverKrr/garmin-connectiq/blob/main/apps/coach-glance/PRIVACY.md Questions, bugs, ideas: https://github.com/OliverKrr/garmin-connectiq/issues or a review here
-TIPS
-This app is free. If you like it, you can leave a voluntary tip (it unlocks nothing extra): https://ko-fi.com/oliverkrr
+- It looks for a new note every 30 minutes in the morning, every two hours later in the day and never at night. You can change the first, and switch off the notification (Connect IQ 5.1 or newer).
+- With Voice Notes installed, MENU, Talk to coach records an answer to your coach.
+- Works on 69 round watches with Connect IQ 5.0 or newer.
+- Training guidance, not medical advice. Not affiliated with Intervals.icu; some values may come from Garmin devices.
+- It only reads activities, wellness and calendar, and has no server of its own. MENU, Sign out ends the access. Privacy: https://github.com/OliverKrr/garmin-connectiq/blob/main/apps/coach-glance/PRIVACY.md
+
 MORE FREE APPS
-Run Cockpit, a full-screen running data field: https://apps.garmin.com/apps/6eef6c69-8051-43f7-b2e2-db88d8d5d76c
-Sauna Cockpit, a sauna timer with heart rate: https://apps.garmin.com/apps/c5f36f7b-e69a-4011-b20f-05c4dcfb1681
+- Run Cockpit, a full-screen running data field: https://apps.garmin.com/apps/6eef6c69-8051-43f7-b2e2-db88d8d5d76c
+- Sauna Cockpit, a sauna timer with heart rate: https://apps.garmin.com/apps/c5f36f7b-e69a-4011-b20f-05c4dcfb1681
+- Voice Notes, speak into the watch and read it later: https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479
+
+Questions, bugs, ideas: https://github.com/OliverKrr/garmin-connectiq/issues or hello@oliverkrr.de
+The app is free. If you like it, you can leave a voluntary tip (it unlocks nothing extra): https://ko-fi.com/oliverkrr

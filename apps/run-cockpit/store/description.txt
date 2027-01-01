@@ -1,32 +1,29 @@
-Every running metric on one screen: current, lap, and average pace or power - coloured by training zone - heart rate with zone numbers, a live heart-rate time-in-zone chart, distance, duration, and average power. On climbs it switches from pace to power - or to grade-adjusted pace (GAP) - automatically, and back on the flat.
+Every running number on one screen, coloured by training zone. On climbs it switches from pace to power or grade-adjusted pace (GAP), and back on the flat.
 
-Source, documentation and support: https://github.com/OliverKrr/garmin-connectiq
+Screens and every setting explained with pictures: https://oliverkrr.de/projects/run-cockpit/
+Open source: https://github.com/OliverKrr/garmin-connectiq
 
-FEATURES:
-- Pace or power as current / lap / average, coloured by training zone; current pace is a 10-second rolling pace.
-- Terrain-adaptive: on climbs the current and lap cells switch from pace to power or GAP, and back to pace on the flat (or force either).
-- Grade-adjusted pace (GAP) as an alternative to power: the flat pace your effort on a hill is worth, with pace-zone colours and zone numbers. Calibrated to Garmin's own GAP.
-- Heart rate as current / lap / average, coloured by HR zone with a fractional zone number.
-- Heart-rate time-in-zone bar chart; each bar grows with the time spent in that zone, drawn in that zone's colour.
-- Distance, duration, and average power (or average GAP) always on screen.
-- Records its GAP in your activity: current GAP, grade and the climb metric shown every second, plus lap and average GAP (in m/s), as Connect IQ fields in Garmin Connect and the exported FIT file. This is what the FIT Contributor permission is for.
-- Pace zones derived from your threshold pace using a training model you choose: 80/20 Run, Joe Friel Run, CTS Run, MyProCoach Run, or your own custom boundaries.
-- Large, bold numbers and high-contrast zone colours tuned for the sunlight (MIP) display, with a brighter palette on dark/AMOLED backgrounds.
+WHAT YOU SEE
+- Pace or power as current, lap and average, coloured by zone. Current pace is a 10-second rolling pace.
+- Heart rate as current, lap and average, with colour and zone number, and a live chart of the time in each zone.
+- GAP: the flat pace your effort on a hill is worth, calibrated to Garmin's own.
+- Distance, duration, average power or GAP, and the clock.
+- Large numbers and strong colours, for sunlight (MIP) and AMOLED displays, light or dark.
 
-SETUP:
-1. Add the field to a running activity as a full-screen data field (1-field layout).
-2. Open Garmin Connect, then Activity and App Settings, then this data field, and set your threshold pace. Pace colouring stays off until it is set.
-3. HR zones come from your watch user profile (running zones).
+SETUP
+1. Add it to a running activity as a full-screen data field (1-field layout).
+2. In Garmin Connect, open the field's settings and enter your threshold pace. Pace has no colour until then.
+3. Heart rate zones come from your watch's user profile.
 
-SETTINGS:
-- Climb metric: Grade-adjusted pace (GAP, default) or Power. It takes the place of pace in the current and lap cells on climbs (labels GP, GL or PW, LP) and fills the bottom-right cell (average GAP or average power). GAP uses pace-zone colours and numbers and needs only altitude, best from a barometric altimeter; power needs running power (native wrist power or a power sensor).
-- Show climb metric: Auto (by grade, default) shows pace on the flat and downhill and switches to the climb metric on climbs; or Never (always pace) / Always. Average pace is always shown.
-- Grade to show the climb metric (%): in Auto, the grade at which the current and lap cells switch (default 3).
-- Pace zone model: how pace zones are defined. Off disables pace colouring. The presets (80/20 Run, Joe Friel Run, CTS Run, MyProCoach Run) derive zones from your threshold pace. Custom uses your own boundaries. The 80/20 Run model labels its seven zones 1, 2, X, 3, Y, 4, 5 - X and Y are the easy "avoid" zones and are shown in grey.
-- Threshold pace (m:ss per km): your threshold running pace, e.g. 3:41. The chosen preset scales its zones from this. Example: threshold pace 4:00 with 80/20 Run puts your threshold at the zone 4/5 edge, zone 1 slower than 5:16/km, and zone 7 faster than 3:29/km.
-- Custom pace boundaries (s/km): only for the Custom model. Enter 4 paces (5 zones) or 6 paces (7 zones), slow to fast. Example: 360,320,280,250 gives five zones with edges at 6:00, 5:20, 4:40, and 4:10 per km.
+GOOD TO KNOW
+- Pace zones come from a model you choose: 80/20 Run, Joe Friel Run, CTS Run, MyProCoach Run, or your own limits.
+- You choose what climbs show (GAP or power) and from which grade (default 3 %). GAP needs altitude, best from a barometric altimeter; power needs running power from the wrist or a sensor.
+- It records GAP, grade and the climb metric in your activity, for Garmin Connect and the FIT file. That is what the FIT Contributor permission is for.
 
-MORE FREE APPS: Sauna Cockpit https://apps.garmin.com/apps/c5f36f7b-e69a-4011-b20f-05c4dcfb1681, Voice Notes https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479, Coach Glance https://apps.garmin.com/apps/89c26703-facc-46fc-81ab-c012d02f5a10
-AI: give your assistant the GitHub link for help. Free AI running coach setup there too.
-Voluntary tips (unlock nothing): https://ko-fi.com/oliverkrr
-Questions, bugs, ideas: https://github.com/OliverKrr/garmin-connectiq/issues or a review here
+MORE FREE APPS
+- Sauna Cockpit, a sauna timer with heart rate: https://apps.garmin.com/apps/c5f36f7b-e69a-4011-b20f-05c4dcfb1681
+- Voice Notes, speak into the watch and read it later: https://apps.garmin.com/apps/e931390f-b18c-4461-b535-8c3c7205a479
+- Coach Glance, your coach's note and training load: https://apps.garmin.com/apps/89c26703-facc-46fc-81ab-c012d02f5a10
+
+Questions, bugs, ideas: https://github.com/OliverKrr/garmin-connectiq/issues or hello@oliverkrr.de
+The app is free. If you like it, you can leave a voluntary tip (it unlocks nothing extra): https://ko-fi.com/oliverkrr
