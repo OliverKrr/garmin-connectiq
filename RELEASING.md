@@ -128,7 +128,7 @@ so this runs in a signed-in browser, never as a script:
 
 1. `just package-beta <app>` or `just package-public <app>` (or `just release` for both), commit, push with `--no-follow-tags`.
 2. In the browser, the listing's **Upload New Version** (a new app: **Upload an App** with "This
-   app is for testing purposes only" ticked): attach `bin/<app>-beta.iq` (public: `bin/<app>.iq`), enter the version,
+   app is for testing purposes only" ticked; the form opens directly at `…/developer/<developer id>/apps/<page id>/update`): attach `bin/<app>-beta.iq` (public: `bin/<app>.iq`), enter the version,
    continue. The green box must say Status and Signature: Verified, with the app id of that listing.
 3. Replace Description and What's New with `store/description.txt` and `store/whats-new.txt` (public:
    `store/whats-new-public.txt`), then Submit. A public version then shows "Version update pending" until Garmin approves it. The listing page shows the new What's New.
