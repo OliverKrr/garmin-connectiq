@@ -54,6 +54,7 @@ class NotesApp extends Application.AppBase {
     }
 
     function startAddressed() as Void {
+        if (_start != null) { (_start as Timer.Timer).stop(); }  // frees its place among the three timers
         _start = null;  // held only so the one-shot timer is not collected before it fires
         if (_notes == null) { return; }
         var notes = _notes as Notes;

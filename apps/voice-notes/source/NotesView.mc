@@ -24,6 +24,8 @@ class Notes {
     var target as String? = null;
     var recTarget as String? = null;
     private var _closing as Boolean = false;  // the app is leaving: start no upload
+    // A watch runs three timers at most and ends the app at the fourth. Recording needs the
+    // recorder's, _tick and, after a discard question, _unanswered: _boot has to rest meanwhile.
     private var _tick as Timer.Timer = new Timer.Timer();
     private var _ticks as Number = 0;
     private var _boot as Timer.Timer = new Timer.Timer();
@@ -45,14 +47,14 @@ class Notes {
             // The last run died inside a request: report it, and upload only when asked (MENU).
             status = "stopped at " + trace;
             Queue.setTrace(null);
-        } else {
-            _boot.start(method(:upload), 1500, false);
         }
         if (Recorder.supported() && recorder.restore()) {
             status = "";
             var to = (Queue.suspended() as Dictionary)["to"];
             recTarget = to instanceof String ? to : null;
             _tick.start(method(:onTick), 1000, true);
+        } else if (trace == null) {
+            _boot.start(method(:upload), 1500, false);
         }
     }
 
@@ -110,13 +112,19 @@ class Notes {
         if (err != null) {
             status = err;
         } else {
-            status = "";
-            recTarget = target;
-            target = null;
-            if (recTarget != null) { Queue.tagCurrent(recTarget as String); }
-            _tick.start(method(:onTick), 1000, true);
+            onStarted();
         }
         WatchUi.requestUpdate();
+    }
+
+    // The recorder runs, its timer included. Apart from toggle() so the test needs no microphone.
+    function onStarted() as Void {
+        _boot.stop();  // the upload follows the recording
+        status = "";
+        recTarget = target;
+        target = null;
+        if (recTarget != null) { Queue.tagCurrent(recTarget as String); }
+        _tick.start(method(:onTick), 1000, true);
     }
 
     // UP, a swipe down or the orange cue while recording. The short vibration tells an unintended
