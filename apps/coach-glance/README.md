@@ -4,6 +4,8 @@
 
 Screens, buttons and every setting with pictures: [oliverkrr.de/projects/coach-glance](https://oliverkrr.de/projects/coach-glance/)
 
+Why the note holds a range, in pictures: [Floor, plan, ceiling: a training note that fits on a watch](https://oliverkrr.de/posts/floor-plan-ceiling/)
+
 A watch app with a glance for runners coached through [Intervals.icu](https://intervals.icu): the
 numbers Garmin does not show (Intervals' fitness, fatigue and form, HRV against its baseline), plus
 the note your coach left for today: a headline, a go/caution/back-off status, a workout range from
